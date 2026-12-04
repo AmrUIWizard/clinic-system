@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Phase** | 1 · Analysis |
-| **Version** | 0.2 (Draft) |
+| **Version** | 0.4 (Draft) |
 | **Author** | Business Analyst |
 | **Approver** | Clinic Owner (Sponsor) |
 | **Related issue** | #5 |
@@ -91,7 +91,7 @@ Business rules are the policies and constraints the clinic follows, independent 
 | BR-DSC-03 | Standard discount is 30%; up to 50% if the patient is very upset. | ✅ | R2 | Receptionists |
 | BR-DSC-04 | Every discount requires a written reason. | ✅ | R2 | Receptionists |
 | BR-DSC-05 | An apology discount applies once, to a single visit. | ✅ | R2 | Receptionists |
-| BR-DSC-06 | Does the 30–50% range also apply to new-patient discounts? | ❓ | R2 | To ask — accountant |
+| BR-DSC-06 | New-patient discounts follow the same range as apology discounts: 30% standard, up to 50%. | ✅ | R2 | Accountant (2026-12-05) |
 
 ## 8. Insurance
 
@@ -100,35 +100,37 @@ Business rules are the policies and constraints the clinic follows, independent 
 | BR-INS-01 | For an insured patient, record the insurance company name and the amount paid by the patient. | ✅ | R2 | #19 |
 | BR-INS-02 | An insured patient pays only their share; coverage differs per company (e.g. 80% or 100%). | ✅ | R2 | #19 |
 | BR-INS-03 | The insurer's share is followed up manually by the accountant, outside the system. | ✅ | R2 | #19 |
-| BR-INS-04 | Is the "insurance discount" (BR-DSC-01) the same as the insurer's coverage, or an extra discount? | ❓ | R2 | To ask — accountant |
+| BR-INS-04 | The insurance discount (BR-DSC-01) is separate from coverage and applied **first**: insured patients get 30% off the list price, then the insurer's coverage % is applied to the discounted price. *Example: 1,000 EGP visit, 80% coverage → discounted price 700; patient pays 140 (20%), insurer owes 560 (80%).* | ✅ | R2 | Accountant (2026-12-05) |
 
 ## 9. Doctor compensation
 
 | ID | Rule | Status | Release | Source |
 |---|---|---|---|---|
 | BR-CMP-01 | A doctor earns a base salary plus about 20% per visit. The system provides per-doctor revenue; payroll stays outside. | ✅ | R2 | Accountant |
-| BR-CMP-02 | Is the 20% share calculated before or after discount? | ❓ | R2 | #21 |
+| BR-CMP-02 | The doctor's ~20% share is calculated on the amount **after any discount**. | ✅ | R2 | #21 |
+| BR-CMP-03 | For insured patients, the doctor's share is calculated on the **price after the insurance discount** (BR-INS-04), regardless of how it is split between patient and insurer. *Example: 1,000 EGP visit → 700 after discount → doctor's share 20% × 700 = 140.* | ✅ | R2 | Accountant (2026-12-05), #21 |
 
 ## 10. Access & privacy
 
 | ID | Rule | Status | Release | Source |
 |---|---|---|---|---|
-| BR-ACC-01 | Revenue figures are visible only to the owner and the accountant. | ✅ | R2 | Doctors |
-| BR-ACC-02 | Can each doctor see their own visit and revenue figures? | ❓ | R2 | #18 |
+| BR-ACC-01 | Clinic-wide revenue and other doctors' figures are visible only to the owner and the accountant. | ✅ | R2 | Doctors, #18 |
+| BR-ACC-02 | Each doctor can see their own visits and earnings at any time (daily, weekly, monthly). | ✅ | R2 | #18 |
 | BR-ACC-03 | No medical or clinical notes are stored. | ✅ | R1 | Owner |
 | BR-ACC-04 | Every change to an appointment or payment records who made it and when. | 🟡 | R1 | Problem Statement §7 (audit trail) |
-| BR-ACC-05 | Legal retention and protection rules for patient data. | ❓ | R1 | #22 |
+| BR-ACC-05 | Patient data must comply with Egypt's Personal Data Protection Law No. 151 of 2020 (PDPL); specific obligations are defined as NFRs in the SRS. | ✅ | R1 | #22 |
 | BR-ACC-06 | Only a **Receptionist Admin** can manage settings: doctor accounts, schedules, breaks and leave. Other receptionists handle day-to-day operations only. | ✅ | R1 | Owner (2026-12-05) |
 | BR-ACC-07 | Doctor accounts are created by the Receptionist Admin using the doctor's email. | ✅ | R1 | Owner (2026-12-05) |
 | BR-ACC-08 | Visits are marked completed by the doctor, or by the nurse using the doctor's account; there is no separate nurse role. | ✅ | R1 | Owner (2026-12-05) |
 | BR-ACC-09 | The price list is maintained by the Receptionist Admin. | 🟡 | R2 | BA — owner said "settings etc."; confirm |
+| BR-ACC-10 | Nurses must not see the doctor's earnings. Because nurses may use the doctor's account (BR-ACC-08), the earnings page is protected by a separate **earnings PIN** known only to the doctor and different from the account password. | ✅ | R2 | Owner (2026-12-05), #18 |
 
 ## 11. Organization
 
 | ID | Rule | Status | Release | Source |
 |---|---|---|---|---|
 | BR-ORG-01 | The clinic can have multiple branches; doctors, receptionists and schedules belong to a branch. | 🟡 | R1 | Problem Statement C-04 |
-| BR-ORG-02 | Each doctor belongs to exactly one field. | 🟡 | R1 | #23 |
+| BR-ORG-02 | Each doctor belongs to exactly one field. Current fields: Internal Medicine, Orthopedics, Dentistry. | ✅ | R1 | #23 |
 
 ## 12. Traceability to interview notes
 
@@ -158,3 +160,5 @@ Rules added from process modelling (#4) trace to the [TO-BE process models](02-t
 |---|---|---|---|---|
 | 0.1 | 2026-12-04 | Initial catalog from M0 interviews and #16, #17, #19, #20 | #1, #20 | — |
 | 0.2 | 2026-12-05 | Added BR-SCH-07, BR-ATT-03, BR-PAY-09, BR-ACC-06 … 09; confirmed BR-BKG-06; updated BR-ATT-02, BR-PAY-04, BR-PAY-07 from process-modelling answers | #4 | — |
+| 0.3 | 2026-12-05 | Answers to #18, #21, #22, #23: BR-ACC-01, 02, 05, BR-CMP-02, BR-ORG-02 updated; BR-CMP-03 and BR-ACC-10 added as open | #18, #21, #22, #23 | — |
+| 0.4 | 2026-12-05 | Resolved BR-INS-04, BR-DSC-06, BR-CMP-03, BR-ACC-10 | #18, #21 | — |
