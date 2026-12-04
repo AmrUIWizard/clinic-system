@@ -45,7 +45,7 @@ Documents are added phase by phase. ✅ = baselined · 📝 = draft / working do
 | 0 · Planning | Milestones & Timeline | BA / PM | ⏳ |
 | 1 · Analysis | AS-IS / TO-BE Process Models | BA | ⏳ |
 | 1 · Analysis | Business Rules Catalog | BA | ⏳ |
-| 1 · Analysis | Business Requirements Document (BRD) | BA | ⏳ |
+| 1 · Analysis | [Business Rules Catalog](docs/product/analysis/03-business-rules-catalog.md) | BA | 📝 v0.1 |
 | 1 · Analysis | Software Requirements Specification (SRS) | BA | ⏳ |
 | 2 · UX | User Journeys & Wireframes | Designer | ⏳ |
 | 3 · Design | Technical Design Doc | Tech Lead | ⏳ |
