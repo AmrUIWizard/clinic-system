@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Phase** | 1 · Analysis |
-| **Version** | 0.1 (Draft) |
+| **Version** | 0.2 (Draft) |
 | **Author** | Business Analyst |
 | **Approver** | Clinic Owner (Sponsor) |
 | **Related issue** | #5 |
@@ -38,6 +38,7 @@ Business rules are the policies and constraints the clinic follows, independent 
 | BR-SCH-04 | A doctor cannot have two appointments with overlapping times. | ✅ | R1 | Receptionists |
 | BR-SCH-05 | Doctor lateness, leave or absence must be recorded as soon as it is reported, and all affected appointments identified. | ✅ | R1 | Receptionists, Doctors |
 | BR-SCH-06 | The exact time of the 30-minute break is set per doctor and shift. | 🟡 | R1 | BA — confirm with doctors |
+| BR-SCH-07 | Each doctor must be scheduled for at least 8 hours per week; within that, the schedule is agreed between the doctor and reception. | ✅ | R1 | Owner (2026-12-05) |
 
 ## 3. Visit types & durations
 
@@ -56,7 +57,7 @@ Business rules are the policies and constraints the clinic follows, independent 
 | BR-BKG-03 | Walk-ins are booked into a free slot of the requested field or doctor on the same day, or into a later date if none is free. | ✅ | R1 | Receptionists |
 | BR-BKG-04 | When a doctor becomes unavailable, every affected patient must be contacted and rescheduled. | ✅ | R1 | Receptionists |
 | BR-BKG-05 | A patient may be moved to another doctor only if that doctor is in the same field, is free, and the patient approves. | ✅ | R1 | Receptionists |
-| BR-BKG-06 | Patients may cancel or reschedule at any time without a fee. | 🟡 | R1 | BA — not covered in interviews |
+| BR-BKG-06 | Patients may cancel or reschedule at any time, without a fee or limit. | ✅ | R1 | Receptionists (2026-12-05) |
 | BR-BKG-07 | The clinic does not handle emergencies. | ✅ | R1 | Receptionists |
 
 ## 5. Attendance
@@ -64,7 +65,8 @@ Business rules are the policies and constraints the clinic follows, independent 
 | ID | Rule | Status | Release | Source |
 |---|---|---|---|---|
 | BR-ATT-01 | Reception verifies the booking when the patient arrives (check-in). | ✅ | R1 | #20 |
-| BR-ATT-02 | Every appointment ends as **Attended** or **No-show**. | ✅ | R1 | Receptionists |
+| BR-ATT-02 | Appointments not checked in by the end of the day are marked **No-show** during the end-of-day review. | ✅ | R1 | Receptionists (2026-12-05) |
+| BR-ATT-03 | A patient who arrives very late (e.g. about 1 hour) is rescheduled to the earliest free slot; reception judges what counts as very late. | ✅ | R1 | Receptionists (2026-12-05) |
 
 ## 6. Pricing & payment
 
@@ -73,11 +75,12 @@ Business rules are the policies and constraints the clinic follows, independent 
 | BR-PAY-01 | Prices come from a price list per **field × visit type**; all doctors in the same field charge the same price. | ✅ | R2 | Accountant |
 | BR-PAY-02 | Procedures are charged from the price list according to what was performed. | ✅ | R2 | Accountant |
 | BR-PAY-03 | The visit fee is paid **in full at check-in**, before the visit. | ✅ | R2 | #20 |
-| BR-PAY-04 | Extra charges are determined after the visit from the price list; the **doctor has the final say**. | ✅ | R2 | #20 |
+| BR-PAY-04 | Extra charges are determined after the visit from the price list; the **doctor has the final say**, and reception enters the services from the doctor's list. | ✅ | R2 | #20, Owner (2026-12-05) |
 | BR-PAY-05 | Accepted payment methods: cash, card, bank transfer. | ✅ | R2 | Accountant |
 | BR-PAY-06 | Only **extra charges** can be split, with **at least 50%** paid immediately. | ✅ | R2 | #20 |
-| BR-PAY-07 | The remaining amount of a split payment is due on the patient's **next visit date**. | ✅ | R2 | #20 |
+| BR-PAY-07 | The remaining amount of a split payment is due at the patient's **next booked appointment**. | ✅ | R2 | #20, Accountant (2026-12-05) |
 | BR-PAY-08 | All payments and outstanding amounts of the day are reported to the accountant at end of day. | ✅ | R2 | Accountant, #20 |
+| BR-PAY-09 | A split payment is allowed only if the patient has booked a next appointment. | ✅ | R2 | Accountant (2026-12-05) |
 
 ## 7. Discounts
 
@@ -115,6 +118,10 @@ Business rules are the policies and constraints the clinic follows, independent 
 | BR-ACC-03 | No medical or clinical notes are stored. | ✅ | R1 | Owner |
 | BR-ACC-04 | Every change to an appointment or payment records who made it and when. | 🟡 | R1 | Problem Statement §7 (audit trail) |
 | BR-ACC-05 | Legal retention and protection rules for patient data. | ❓ | R1 | #22 |
+| BR-ACC-06 | Only a **Receptionist Admin** can manage settings: doctor accounts, schedules, breaks and leave. Other receptionists handle day-to-day operations only. | ✅ | R1 | Owner (2026-12-05) |
+| BR-ACC-07 | Doctor accounts are created by the Receptionist Admin using the doctor's email. | ✅ | R1 | Owner (2026-12-05) |
+| BR-ACC-08 | Visits are marked completed by the doctor, or by the nurse using the doctor's account; there is no separate nurse role. | ✅ | R1 | Owner (2026-12-05) |
+| BR-ACC-09 | The price list is maintained by the Receptionist Admin. | 🟡 | R2 | BA — owner said "settings etc."; confirm |
 
 ## 11. Organization
 
@@ -143,8 +150,11 @@ Business rules are the policies and constraints the clinic follows, independent 
 | CBR-14 | BR-PAY-06 |
 | CBR-15 | BR-PAY-07 |
 
+Rules added from process modelling (#4) trace to the [TO-BE process models](02-to-be-processes.md#points-resolved-during-to-be-modelling).
+
 ## Revision history
 
 | Version | Date | Change | Source | Approved by |
 |---|---|---|---|---|
 | 0.1 | 2026-12-04 | Initial catalog from M0 interviews and #16, #17, #19, #20 | #1, #20 | — |
+| 0.2 | 2026-12-05 | Added BR-SCH-07, BR-ATT-03, BR-PAY-09, BR-ACC-06 … 09; confirmed BR-BKG-06; updated BR-ATT-02, BR-PAY-04, BR-PAY-07 from process-modelling answers | #4 | — |
