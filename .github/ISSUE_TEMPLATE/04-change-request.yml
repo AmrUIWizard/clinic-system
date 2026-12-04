@@ -1,0 +1,60 @@
+name: Change request
+description: Propose a change to a baselined (signed-off, v1.0+) requirements document.
+title: "CR: "
+labels: ["change-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this only for documents that are **signed off (v1.0+)**. Drafts (v0.x) can be updated directly through a PR.
+
+  - type: input
+    id: document
+    attributes:
+      label: Affected document and version
+      placeholder: e.g. Business Rules Catalog v1.0
+    validations:
+      required: true
+
+  - type: textarea
+    id: current
+    attributes:
+      label: Current requirement
+      description: Quote the requirement ID and current text.
+      placeholder: e.g. BR-07 Cancellation allowed up to 24h before the appointment.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: Reason and source
+      description: Why the change is needed and where it came from (stakeholder, interview, incident).
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact analysis
+      value: |
+        - Documents affected:
+        - Stories / issues affected:
+        - ADRs / decisions affected:
+        - Schedule / effort impact:
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: approval
+    attributes:
+      label: Approval
+      options:
+        - label: Approved by the sponsor before opening the PR (record approval in a comment)

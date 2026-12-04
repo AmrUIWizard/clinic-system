@@ -1,0 +1,63 @@
+name: Decision needed
+description: Conflicting views or a choice that needs the decision owner. Architectural outcomes become an ADR.
+title: "Decision: "
+labels: ["decision"]
+body:
+  - type: textarea
+    id: decision
+    attributes:
+      label: Decision needed
+      placeholder: e.g. Should doctors have a mandatory 5-minute buffer between patients?
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Background, and where the conflict or choice came from.
+    validations:
+      required: true
+
+  - type: textarea
+    id: options
+    attributes:
+      label: Options and viewpoints
+      description: Each option or stakeholder view, with pros and cons.
+      value: |
+        **Option A:**
+        - Pros:
+        - Cons:
+
+        **Option B:**
+        - Pros:
+        - Cons:
+    validations:
+      required: true
+
+  - type: dropdown
+    id: owner
+    attributes:
+      label: Decision owner
+      options:
+        - Clinic owner (sponsor)
+        - Tech lead
+        - Product owner / BA
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type of decision
+      options:
+        - Business / requirements (update docs)
+        - Architectural (record as ADR)
+    validations:
+      required: true
+
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: Leave empty when opening. Record the decision, who made it and the date, then link the updated doc or ADR.
