@@ -19,13 +19,13 @@
 | E-04 + E-09 | Doctors | 2026-12-04 | [doctors](2026-12-04-doctors.md) |
 | E-05 + E-09 | Accountant | 2026-12-04 | [accountant](2026-12-04-accountant.md) |
 | Follow-up | Receptionists — payments | 2026-12-04 | [#20 answer](https://github.com/AmrUIWizard/clinic-system/issues/20#issuecomment-7423954525) |
-| Follow-up | Owner, Accountant — M1 open items | 2026-12-05 | [#18](https://github.com/AmrUIWizard/clinic-system/issues/18#issuecomment-7426594437), [#21](https://github.com/AmrUIWizard/clinic-system/issues/21#issuecomment-7426600450), [#22](https://github.com/AmrUIWizard/clinic-system/issues/22#issuecomment-7426606809), [#23](https://github.com/AmrUIWizard/clinic-system/issues/23#issuecomment-7426609816) |
+| Follow-up | Owner, Accountant — M1 open items | 2026-12-05 | [#18](https://github.com/AmrUIWizard/clinic-system/issues/18#issuecomment-7426594437), [#21](https://github.com/AmrUIWizard/clinic-system/issues/21#issuecomment-7426600450), [#22](https://github.com/AmrUIWizard/clinic-system/issues/22#issuecomment-7426606809), [#23](https://github.com/AmrUIWizard/clinic-system/issues/23#issuecomment-7426609816), [#23 confirmation](https://github.com/AmrUIWizard/clinic-system/issues/23#issuecomment-7427487784) |
 
 ## 2. Open questions from the Problem Statement
 
 | ID | Question | Status | Answer |
 |---|---|---|---|
-| Q-01 | Doctors, receptionists, branches | ⚠️ | 5 doctors, 2 receptionists, 1 branch; +2–3 branches in 2 years. **[#23](https://github.com/AmrUIWizard/clinic-system/issues/23#issuecomment-7426609816) says 3 doctors — to confirm** |
+| Q-01 | Doctors, receptionists, branches | ✅ | 3 doctors today (rooms for up to 5), 2 receptionists, 4 nurses, 1 branch; +2–3 branches in 2 years — [#23](https://github.com/AmrUIWizard/clinic-system/issues/23#issuecomment-7427487784) |
 | Q-02 | Slot length rules | ✅ | New & procedure 30 min, follow-up 15 min; doctor can request longer for procedures |
 | Q-03 | Walk-ins & emergencies | ✅ | Walk-ins fill free slots or book later; no emergencies |
 | Q-04 | Doctor absence / lateness | ✅ | Doctor or nurse informs reception; reception reschedules, swaps doctor (with consent) or offers discounted reschedule |
@@ -84,7 +84,7 @@ Formalized in the [Business Rules Catalog](../../analysis/03-business-rules-cata
 | Feedback tracking | New need, not in scope | Owner | ✅ [Future release](https://github.com/AmrUIWizard/clinic-system/issues/17#issuecomment-7421012539) |
 | Insurance | Discount only, or claims too? | Owner + Accountant | ✅ [Manual recording](https://github.com/AmrUIWizard/clinic-system/issues/19#issuecomment-7421013251) |
 | Payment recording | Accountant says reception collects; receptionists didn't mention it | Receptionists | ✅ [Answered](https://github.com/AmrUIWizard/clinic-system/issues/20#issuecomment-7423954525) |
-| Number of doctors | Q-01 says 5 doctors; #23 says 3 doctors | Owner | ⏳ [#23](https://github.com/AmrUIWizard/clinic-system/issues/23#issuecomment-7426609816) |
+| Number of doctors | Q-01 says 5 doctors; #23 says 3 doctors | Owner | ✅ [3 active, capacity 5](https://github.com/AmrUIWizard/clinic-system/issues/23#issuecomment-7427487784) |
 
 ## 6. Open items
 
@@ -99,7 +99,7 @@ Tracked as GitHub issues. ✅ links go to the answer comment.
 | Open question | How does reception record payments and partial payments today? | [#20](https://github.com/AmrUIWizard/clinic-system/issues/20) | ✅ [Answered](https://github.com/AmrUIWizard/clinic-system/issues/20#issuecomment-7423954525) |
 | Open question | Is the doctor's 20% share calculated before or after discount? | [#21](https://github.com/AmrUIWizard/clinic-system/issues/21) | ✅ [After discount](https://github.com/AmrUIWizard/clinic-system/issues/21#issuecomment-7426600450) |
 | Open question | Verify legal data-protection requirements for patient data | [#22](https://github.com/AmrUIWizard/clinic-system/issues/22) | ✅ [PDPL — Law 151/2020](https://github.com/AmrUIWizard/clinic-system/issues/22#issuecomment-7426606809) |
-| Open question | Number of nurses and list of fields / specialties | [#23](https://github.com/AmrUIWizard/clinic-system/issues/23) | ⚠️ [Answered — doctor count to confirm](https://github.com/AmrUIWizard/clinic-system/issues/23#issuecomment-7426609816) |
+| Open question | Number of nurses and list of fields / specialties | [#23](https://github.com/AmrUIWizard/clinic-system/issues/23) | ✅ [3 fields, 3 doctors (capacity 5), 4 nurses](https://github.com/AmrUIWizard/clinic-system/issues/23#issuecomment-7427487784) |
 
 ## 7. Impact on discovery documents
 
@@ -108,4 +108,4 @@ Tracked as GitHub issues. ✅ links go to the answer comment.
 - **Problem Statement:** partial payments, WhatsApp channel, feedback need, multi-branch constraint; double booking marked rare / high-impact; budget & deadline constraints; updated scope.
 - **Stakeholder Register:** Nurse (SH-06) confirmed; privacy rule for revenue visibility.
 
-⏳ Pending: if [#23](https://github.com/AmrUIWizard/clinic-system/issues/23) confirms 3 doctors, both baselined documents need a **change request**.
+✅ Doctor count corrected through change request [#29](https://github.com/AmrUIWizard/clinic-system/issues/29) — Problem Statement v1.1 and Stakeholder Register v1.1.
