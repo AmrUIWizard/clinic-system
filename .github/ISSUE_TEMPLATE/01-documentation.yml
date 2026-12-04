@@ -1,0 +1,53 @@
+name: Documentation task
+description: Write or update a project document (product, planning, architecture, ADR).
+title: "Write "
+labels: ["documentation"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Product (BA)
+        - Planning
+        - Architecture
+        - ADR
+        - Frontend
+        - Backend
+    validations:
+      required: true
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Document and purpose
+      description: Which document, and why it is needed now.
+      placeholder: e.g. Business Rules Catalog — capture slot, cancellation and payment rules found in interviews.
+    validations:
+      required: true
+
+  - type: textarea
+    id: deliverables
+    attributes:
+      label: Deliverables
+      description: Checklist of what the document must contain.
+      value: |
+        - [ ]
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: Inputs / sources
+      description: Interview notes, issues or docs this work is based on.
+      placeholder: e.g. docs/product/discovery/notes/, #1
+
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of done
+      value: |
+        - [ ] Reviewed in a PR
+        - [ ] Version and revision history updated
+        - [ ] README documentation map updated

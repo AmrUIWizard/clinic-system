@@ -1,0 +1,55 @@
+name: Open question
+description: A question that needs an answer from a stakeholder before work can continue.
+title: "Q: "
+labels: ["question"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      placeholder: e.g. Are appointment slots a fixed length or different per doctor?
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why this matters and what depends on the answer.
+
+  - type: dropdown
+    id: ask
+    attributes:
+      label: Who should answer
+      multiple: true
+      options:
+        - Clinic owner
+        - Receptionists
+        - Doctors
+        - Accountant / cashier
+        - Development team
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: blocking
+    attributes:
+      label: Is this blocking other work?
+      options:
+        - "No"
+        - "Yes"
+    validations:
+      required: true
+
+  - type: input
+    id: related
+    attributes:
+      label: Related document or issue
+      placeholder: e.g. Problem Statement Q-02, #4
+
+  - type: textarea
+    id: answer
+    attributes:
+      label: Answer
+      description: Leave empty when opening. Fill in (or comment) once answered, then update the related document.

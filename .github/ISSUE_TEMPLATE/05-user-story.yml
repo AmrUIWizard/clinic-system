@@ -1,0 +1,56 @@
+name: User story
+description: A piece of user-facing functionality, written from the user's point of view.
+title: "Story: "
+labels: ["story"]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      value: |
+        **As a**
+        **I want**
+        **so that**
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Include negative cases (what must NOT happen).
+      value: |
+        **Scenario 1:**
+        - **Given**
+        - **When**
+        - **Then**
+    validations:
+      required: true
+
+  - type: input
+    id: trace
+    attributes:
+      label: Traces to
+      description: Requirement, business rule or use case IDs.
+      placeholder: e.g. UC-02, BR-07
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - Frontend (web)
+        - Backend (api)
+        - Database
+        - Shared UI
+
+  - type: checkboxes
+    id: ready
+    attributes:
+      label: Definition of Ready
+      options:
+        - label: Story is small enough to finish in one sprint
+        - label: Acceptance criteria are clear and testable
+        - label: Dependencies and open questions are resolved
+        - label: Designs / wireframes are available (if UI)
