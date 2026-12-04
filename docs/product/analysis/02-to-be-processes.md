@@ -36,7 +36,7 @@ How the clinic will work **with the system**. 🟩 Green steps are done by the s
 | **Accountant** | Payments, outstanding balances, daily and monthly reports | R2 |
 | **Owner** | Reports | R2 |
 
-Doctor access to own revenue figures is still open — [#18](https://github.com/AmrUIWizard/clinic-system/issues/18).
+Each doctor sees only their own earnings ([#18](https://github.com/AmrUIWizard/clinic-system/issues/18)). Whether a nurse using the doctor's account may see them is still open (BR-ACC-10).
 
 ### Appointment status
 
