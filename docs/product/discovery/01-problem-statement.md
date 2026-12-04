@@ -4,7 +4,7 @@
 |---|---|
 | **Document** | Problem Statement & Vision |
 | **Phase** | 0 · Discovery |
-| **Version** | 1.0 (Baselined) |
+| **Version** | 1.1 (Baselined) |
 | **Author** | Business Analyst |
 | **Approver** | Clinic Owner (Sponsor) |
 | **Status** | Approved — changes now require a Change request issue |
@@ -15,7 +15,7 @@
 
 ## 1. Background
 
-The clinic (1 branch, 5 doctors, 2 receptionists) manages appointments, doctor schedules and payments on paper:
+The clinic (1 branch, 3 doctors with rooms for up to 5, 2 receptionists, 4 nurses) manages appointments, doctor schedules and payments on paper:
 
 - Patients book mostly through **WhatsApp and social media**, also by phone and as walk-ins.
 - Receptionists write appointments on a paper sheet.
@@ -139,3 +139,4 @@ Priority order decided by the sponsor in #16.
 |---|---|---|---|---|
 | 0.1 | 2026-12-02 | Initial draft | — | — |
 | 1.0 | 2026-12-04 | Updated with interview findings; priorities, release scope, insurance and feedback decisions; constraints and risks | #1, #16, #17, #19 | Clinic owner |
+| 1.1 | 2026-12-05 | Corrected doctor count: 3 active doctors, capacity 5; added nurse count | #23, #29 | Clinic owner |
