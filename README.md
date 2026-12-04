@@ -2,35 +2,50 @@
 
 > Replacing paper-and-phone appointment handling with a single digital source of truth for doctor schedules, appointments, visits and payments.
 
-**Status:** 🟡 Phase 0 — Discovery
+**Status:** 🟡 Phase 1 — Analysis
 
 ---
 
 ## Why this project exists
 
-Today the clinic runs on phone calls, paper appointment books and the receptionists' memory. This causes:
+Today the clinic runs on WhatsApp messages, phone calls, paper appointment sheets and the receptionists' memory. This causes:
 
-- **Double bookings** — two patients booked in the same slot with the same doctor.
-- **Bookings with unavailable doctors** — patients booked when the doctor is off-schedule or absent.
-- **No visibility** — we cannot tell how many patients came, or how many each doctor saw.
-- **No financial trail** — payments are not linked to visits, so revenue per doctor/day is unknown.
-- **Knowledge lives in people's heads** — schedules depend on receptionists remembering them.
+- **Double bookings** — rare, but each one damages the clinic's reputation through public reviews.
+- **Bookings with unavailable doctors** — when a doctor is late or absent, every patient must be called and rescheduled by hand.
+- **No visibility** — we cannot tell how many patients came, which services they had, or how many each doctor saw.
+- **No financial trail** — payments, payment methods and partial payments are not organized, so revenue and outstanding balances are unknown.
+- **Knowledge lives in people's heads** — schedules and discount rules depend on memory.
+
+Details: [Problem Statement](docs/product/discovery/01-problem-statement.md)
+
+---
+
+## Scope at a glance
+
+| Release | Focus |
+|---|---|
+| **R1 · MVP** | Doctor schedules, booking without double bookings, check-in / no-show, daily visit lists |
+| **R2** | Payments, partial payments, discounts, insurance (manual), revenue reports |
+| **Future** | Patient feedback, insurance automation, HR |
+
+Full scope: [Problem Statement §7](docs/product/discovery/01-problem-statement.md#7-scope)
 
 ---
 
 ## Documentation map
 
-Documents are added phase by phase. ✅ = available · ⏳ = planned
+Documents are added phase by phase. ✅ = baselined · 📝 = draft / working doc · ⏳ = planned
 
 | Phase | Document | Owner | Status |
 |---|---|---|---|
-| 0 · Discovery | Problem Statement & Vision | BA | ⏳ |
-| 0 · Discovery | Stakeholder Register | BA | ⏳ |
-| 0 · Discovery | Elicitation Plan & Interview Guides | BA | ⏳ |
+| 0 · Discovery | [Problem Statement & Vision](docs/product/discovery/01-problem-statement.md) | BA | ✅ v1.0 |
+| 0 · Discovery | [Stakeholder Register](docs/product/discovery/02-stakeholder-register.md) | BA | ✅ v1.0 |
+| 0 · Discovery | [Elicitation Plan & Interview Guides](docs/product/discovery/03-elicitation-plan.md) | BA | 📝 Completed |
+| 0 · Discovery | [Interview Notes](docs/product/discovery/notes/README.md) | BA | 📝 Completed |
 | 0 · Planning | Milestones & Timeline | BA / PM | ⏳ |
 | 1 · Analysis | AS-IS / TO-BE Process Models | BA | ⏳ |
-| 1 · Analysis | Business Requirements Document (BRD) | BA | ⏳ |
 | 1 · Analysis | Business Rules Catalog | BA | ⏳ |
+| 1 · Analysis | Business Requirements Document (BRD) | BA | ⏳ |
 | 1 · Analysis | Software Requirements Specification (SRS) | BA | ⏳ |
 | 2 · UX | User Journeys & Wireframes | Designer | ⏳ |
 | 3 · Design | Technical Design Doc | Tech Lead | ⏳ |
@@ -82,17 +97,17 @@ pnpm build
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for commit, branch and pull request conventions.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for commit, branch, issue and pull request conventions.
 
 ---
 
 ## Roadmap
 
-| Milestone | Goal |
-|---|---|
-| M0 · Discovery | Validate problem, stakeholders, baselines |
-| M1 · Analysis | BRD, business rules, SRS |
-| M2 · UX | Journeys, wireframes, prototype |
-| M3 · Design | Technical design, ADRs |
-| M4 · Backlog Ready | Stories, MVP slice, release plan |
-| R1 · MVP | First release (defined at end of M4) |
+| Milestone | Goal | Status |
+|---|---|---|
+| M0 · Discovery | Validate problem, stakeholders, priorities | ✅ Done |
+| M1 · Analysis | Processes, business rules, BRD, SRS | 🟡 In progress |
+| M2 · UX | Journeys, wireframes, prototype | ⏳ |
+| M3 · Design | Technical design, ADRs | ⏳ |
+| M4 · Backlog Ready | Stories, MVP slice, release plan | ⏳ |
+| R1 · MVP | Scheduling release | ⏳ |

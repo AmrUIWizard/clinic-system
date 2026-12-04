@@ -83,17 +83,16 @@ To be confirmed and formalized in the Business Rules Catalog (M1).
 
 To be opened as GitHub issues:
 
-| Type | Title |
-|---|---|
-| Decision needed | Can each doctor see their own revenue figures? |
-| Decision needed | MVP priority: scheduling vs. visit & revenue tracking |
-| Decision needed | Is patient feedback tracking in scope for release 1? |
-| Open question | Insurance: discount only, or claims to insurers? |
-| Open question | How does reception record payments and partial payments today? |
-| Open question | Is the doctor's 20% share calculated before or after discount? |
-| Open question | Verify legal data-protection requirements for patient data |
-| Open question | Number of nurses and list of fields / specialties |
-
+| Type | Title | Issue |
+|---|---|---|
+| Decision needed | Can each doctor see their own revenue figures? | #18 |
+| Decision needed | MVP priority: scheduling vs. visit & revenue tracking | #16 ✅ |
+| Decision needed | Is patient feedback tracking in scope for release 1? | #17 ✅ |
+| Open question | Insurance: discount only, or claims to insurers? | #19 ✅ |
+| Open question | How does reception record payments and partial payments today? | #20 |
+| Open question | Is the doctor's 20% share calculated before or after discount? | #21 |
+| Open question | Verify legal data-protection requirements for patient data | #22 |
+| Open question | Number of nurses and list of fields / specialties | #23 |
 ## 7. Impact on discovery documents
 
 To be applied in #3 (Problem Statement v1.0):

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Phase** | 0 · Discovery |
-| **Version** | 0.2 (Draft) |
+| **Version** | 1.0 (Completed) |
 | **Author** | Business Analyst |
 
 [← Back to README](../../../README.md)
@@ -21,7 +21,7 @@
 | E-05 | Interview | Accountant / Cashier | 45 min | Payment flow, pricing, reconciliation | ✅ Done — [notes](notes/2026-12-04-accountant.md) |
 | E-06 | **Document analysis** | Paper books, receipts | 2 h | Volumes, fields actually recorded, data quality | ⏸️ Not done (simulated project) |
 | E-07 | Baseline measurement | Receptionists (tally sheet) | 2 weeks | Count double bookings & unavailable-doctor incidents | ⚠️ Replaced — stakeholders report double bookings are **rare**; no tally run |
-| E-08 | Review workshop | All key stakeholders | 90 min | Play back findings, resolve conflicts | ⏳ Pending |
+| E-08 | Review workshop | All key stakeholders | 90 min | Play back findings, resolve conflicts | ⚠️ Replaced — findings approved by sponsor in #3; conflicts resolved via #16, #17, #19 |
 | E-09 | Follow-up round | Owner, Doctors, Accountant / Reception | 20 min each | Close gaps from E-01 … E-05 (see [2.5](#25-follow-up-round)) | ✅ Done — included in each notes file |
 
 > 💡 Observation (E-02) usually reveals more than interviews — people describe how things *should* work, not how they *do*.
@@ -88,7 +88,7 @@ Questions asked in E-09 to close gaps from the first interviews:
 | Q-08 | Legal data rules? | Owner | 🟡 Owner's understanding only — must be verified |
 | Baseline | How often do double bookings happen? | Owner | ✅ Answered — rare |
 
-Still open after E-09 → tracked as issues (see [notes index](notes/README.md#6-open-items)).
+Still open after E-09 → tracked as issues in M1 Analysis: #18, #20, #21, #22, #23.
 
 ## 3. Output of elicitation
 
@@ -114,3 +114,4 @@ Still open after E-09 → tracked as issues (see [notes index](notes/README.md#6
 |---|---|---|---|---|
 | 0.1 | 2026-12-02 | Initial draft | — | — |
 | 0.2 | 2026-12-04 | Added status per activity, follow-up round (E-09), new questions for Q-02/06/07/08 and baseline; fixed notes path and README link | #1 | — |
+| 1.0 | 2026-12-04 | Discovery completed; E-08 replaced by sponsor sign-off; open items linked to issues | #3 | — |
