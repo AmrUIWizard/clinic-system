@@ -6,7 +6,7 @@
 | **Version** | 0.1 (Draft) |
 | **Author** | Business Analyst |
 
-[← Back to README](../../README.md)
+[← Back to README](../../../README.md)
 
 ---
 

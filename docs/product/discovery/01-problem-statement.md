@@ -9,7 +9,7 @@
 | **Approver** | Clinic Owner (Sponsor) |
 | **Status** | Draft — to be validated in stakeholder interviews |
 
-[← Back to README](../../README.md)
+[← Back to README](../../../README.md)
 
 ---
 
