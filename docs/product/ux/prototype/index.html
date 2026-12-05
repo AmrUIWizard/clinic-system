@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinic Wireframes</title>
+<!--
+  VOICE   Plain, calm words a receptionist uses at the desk. Short labels, no jargon.
+  IDEA    A clickable wireframe of the clinic system: every screen W-01 … W-20 from the UX docs,
+          with sample data, so staff and readers can try the real tasks (T1 … T5).
+  PICTURE Clean work screens: white cards on a pale green background, one strong green for the main action.
+  COLOUR  Green brand (#1E7A4C), mint tint for selected things; amber = needs attention, red = problem,
+          blue = booked. Same meaning everywhere. Dark theme keeps the same roles.
+  TYPE    System UI fonts (Segoe UI / Tahoma also cover Arabic). 15px body, 16px inputs, bold labels.
+  LAYOUT  Top bar (clinic, search, role, language), role menu on the side (top on phones),
+          screen content in cards. Arabic switches the whole page to right-to-left.
+-->
+<style>
+:root{
+  --bg:#F2F7F3;--surface:#FFFFFF;--surface2:#F7FBF8;--ink:#13261B;--muted:#56695D;--line:#D3E2D8;
+  --brand:#1E7A4C;--brand-strong:#145C38;--on-brand:#FFFFFF;--brand-soft:#E1F2E7;
+  --warn:#8A5200;--warn-soft:#FFF1D6;--danger:#B3261E;--danger-soft:#FCE6E4;
+  --info:#245F84;--info-soft:#E2EEF6;--gray-soft:#ECEFED;
+  --radius:10px;--shadow:0 1px 2px rgba(10,40,25,.06),0 4px 14px rgba(10,40,25,.06);
+  font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Sans",system-ui,sans-serif;
+}
+[data-theme=dark]{
+  --bg:#0E1611;--surface:#15211A;--surface2:#1A2920;--ink:#E3EEE6;--muted:#9AB2A3;--line:#2B3D32;
+  --brand:#47BE85;--brand-strong:#7FDDAE;--on-brand:#06200F;--brand-soft:#1B3A29;
+  --warn:#F0B357;--warn-soft:#3A2B12;--danger:#F2928A;--danger-soft:#3D1E1B;
+  --info:#8EC5EA;--info-soft:#17303F;--gray-soft:#22302A;--shadow:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+a{color:var(--brand-strong)}
+h1{font-size:24px;margin:4px 0 16px}
+h2{font-size:18px;margin:0 0 12px}
+h3{font-size:15px;margin:16px 0 8px}
+p{margin:0 0 10px}
+small,.muted{color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.grow{flex:1}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.between{justify-content:space-between}
+.row.end{justify-content:flex-end}
+.stack>*+*{margin-top:8px}
+.mt{margin-top:16px}
+/* top bar */
+.top{display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-height:44px}
+.brand small{display:block;font-size:12px}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--brand);color:var(--on-brand);display:grid;place-items:center;font-weight:800;font-size:22px}
+.search{flex:1;min-width:200px;max-width:420px}
+.search input{width:100%}
+.tools{display:flex;gap:8px;align-items:center;margin-inline-start:auto;flex-wrap:wrap}
+.proto{background:var(--brand-soft);color:var(--brand-strong);font-size:13px;padding:6px 16px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.linkbtn{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;min-height:32px;padding:0}
+/* frame */
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 100px)}
+nav.side{background:var(--surface);border-inline-end:1px solid var(--line);padding:12px 8px}
+nav.side a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:8px;color:inherit;text-decoration:none;font-weight:500}
+nav.side a:hover{background:var(--surface2)}
+nav.side a.on{background:var(--brand-soft);color:var(--brand-strong);font-weight:700}
+nav.side .count{margin-inline-start:auto;background:var(--warn-soft);color:var(--warn);border-radius:99px;padding:0 8px;font-size:12px;font-weight:700}
+nav.side .r2tag{margin-inline-start:auto;font-size:11px;color:var(--muted)}
+nav.side hr{border:0;border-top:1px solid var(--line);margin:8px 4px}
+main{padding:20px 24px 60px;width:100%;max-width:1240px}
+main.bare{margin:0 auto}
+.shead{margin-bottom:4px}
+.wid{font:600 12px ui-monospace,Menlo,Consolas,monospace;background:var(--gray-soft);padding:2px 7px;border-radius:5px}
+.rel{font-size:12px;font-weight:700;padding:2px 7px;border-radius:5px;background:var(--brand-soft);color:var(--brand-strong)}
+.rel.r2{background:var(--warn-soft);color:var(--warn)}
+.refs{color:var(--muted);font-size:13px}
+/* controls */
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;justify-content:center;text-decoration:none}
+.btn:hover:not(:disabled){border-color:var(--brand)}
+.btn.primary{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.btn.primary:hover:not(:disabled){background:var(--brand-strong);border-color:var(--brand-strong)}
+.btn.danger{color:var(--danger);border-color:var(--danger)}
+.btn.dangerfill{background:var(--danger);color:#fff;border-color:var(--danger)}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,.srow:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=checkbox],input[type=radio]{min-height:0;width:20px;height:20px;accent-color:var(--brand);margin:0}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.field label{font-weight:600}
+.radio,.check{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--surface)}
+.radio.on,.check.on{border-color:var(--brand);background:var(--brand-soft)}
+.check.plain{border:0;padding:0;background:none}
+/* cards and alerts */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:16px;box-shadow:var(--shadow)}
+.alert{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-radius:8px;margin-bottom:12px;font-weight:500}
+.alert.warn{background:var(--warn-soft);color:var(--warn)}
+.alert.danger{background:var(--danger-soft);color:var(--danger)}
+.alert.info{background:var(--info-soft);color:var(--info)}
+.alert.ok{background:var(--brand-soft);color:var(--brand-strong)}
+.alert .btn{margin-inline-start:auto}
+.st{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.st.booked{background:var(--info-soft);color:var(--info)}
+.st.arrived{background:var(--warn-soft);color:var(--warn)}
+.st.completed{background:var(--brand-soft);color:var(--brand-strong)}
+.st.cancelled{background:var(--gray-soft);color:var(--muted)}
+.st.noshow{background:var(--danger-soft);color:var(--danger)}
+.st.resolved{background:var(--brand-soft);color:var(--brand-strong)}
+.st.open{background:var(--warn-soft);color:var(--warn)}
+.flag{font-size:12px;font-weight:700;color:var(--warn)}
+.flag.money{color:var(--danger)}
+/* board */
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:12px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.col-h{padding:12px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:2px;background:var(--surface2)}
+.ds{align-self:flex-start;margin-top:6px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px}
+.ds.free{background:var(--brand);color:var(--on-brand)}
+.ds.with{background:var(--info-soft);color:var(--info)}
+.ds.late,.ds.break{background:var(--warn-soft);color:var(--warn)}
+.ds.absent{background:var(--danger-soft);color:var(--danger)}
+.srow{display:flex;gap:10px;align-items:flex-start;width:100%;min-height:44px;padding:9px 12px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.srow:hover{background:var(--surface2)}
+.srow .tm{font-variant-numeric:tabular-nums;font-weight:700;min-width:44px}
+.srow .nm{font-weight:600}
+.srow.cancelled .nm,.srow.noshow .nm{text-decoration:line-through;color:var(--muted)}
+.srow.free{color:var(--brand-strong);background:repeating-linear-gradient(-45deg,transparent 0 8px,var(--brand-soft) 8px 10px)}
+.srow.brk{color:var(--muted);cursor:default;font-style:italic}
+.vt{font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--muted)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--muted);align-items:center}
+/* tables */
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+.tbl th{font-size:13px;color:var(--muted);font-weight:600}
+.num{text-align:end!important;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr.total td{font-weight:800;font-size:17px;border-top:2px solid var(--ink)}
+/* tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.tab{min-height:44px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font:inherit;font-weight:600;cursor:pointer}
+.tab.on{color:var(--brand-strong);border-bottom-color:var(--brand)}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;min-width:70px;padding:0 12px;border:1px solid var(--brand);border-radius:8px;background:var(--surface);color:var(--brand-strong);font:inherit;font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums}
+.chip.on{background:var(--brand);color:var(--on-brand)}
+.slotgroup{display:grid;grid-template-columns:140px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:16px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px}
+.tile b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.tile.big b{font-size:28px;color:var(--brand-strong)}
+/* index */
+.hero{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-strong) 100%);color:var(--on-brand);border-radius:14px;padding:28px;margin-bottom:20px}
+[data-theme=dark] .hero{background:linear-gradient(135deg,#1B5E3C 0%,#123F29 100%);color:#E9F7EF}
+.hero h1{font-size:28px;margin:0 0 8px}
+.hero p{max-width:720px;opacity:.95}
+.hero .btn{background:#fff;color:#145C38;border-color:#fff}
+.hero .btn.ghostw{background:transparent;color:inherit;border-color:rgba(255,255,255,.6)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.scard{display:flex;flex-direction:column;gap:6px;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;cursor:pointer;font:inherit;color:inherit;min-height:44px;box-shadow:var(--shadow)}
+.scard:hover{border-color:var(--brand)}
+.scard .t{font-weight:700;font-size:16px}
+.task{border-inline-start:4px solid var(--brand)}
+/* modal, toast */
+.overlay{position:fixed;inset:0;background:rgba(5,20,12,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.dialog{background:var(--surface);border-radius:12px;max-width:460px;width:100%;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:8px;z-index:60;max-width:90vw;font-weight:600}
+/* phone, print previews */
+.phone{width:360px;max-width:100%;border:10px solid #1B2A21;border-radius:30px;overflow:hidden;background:var(--bg);margin:0 auto}
+.phone .ph-top{background:var(--surface);padding:12px;font-weight:700;border-bottom:1px solid var(--line)}
+.phone .ph-card{background:var(--surface);margin:10px;border-radius:10px;padding:12px;border:1px solid var(--line)}
+.now{border-inline-start:5px solid var(--brand)!important}
+.receipt{width:302px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#fff;color:#000;padding:16px;border:1px dashed #888;margin:0 auto}
+.receipt .c{text-align:center}
+.receipt .l{display:flex;justify-content:space-between;gap:8px}
+.receipt hr{border:0;border-top:1px dashed #000;margin:6px 0}
+.a4{max-width:560px;aspect-ratio:1/1.414;background:#fff;color:#000;padding:28px;border:1px solid #bbb;margin:0 auto;font-size:13px;box-shadow:var(--shadow);overflow:hidden}
+.a4 table{width:100%;border-collapse:collapse}
+.a4 td,.a4 th{border:1px solid #555;padding:4px 6px;text-align:start}
+.pinbox{display:flex;gap:10px;justify-content:center;margin:12px 0}
+.pinbox span{width:44px;height:52px;border:2px solid var(--line);border-radius:8px;display:grid;place-items:center;font-size:24px}
+.pinbox span.f{border-color:var(--brand)}
+.pad{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center}
+.pad button{height:56px;font-size:20px}
+@media (max-width:760px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  nav.side{display:flex;overflow-x:auto;border-inline-end:0;border-bottom:1px solid var(--line);padding:6px;gap:4px}
+  nav.side a{white-space:nowrap}
+  nav.side hr{display:none}
+  main{padding:16px 14px 60px}
+  .search{order:5;flex-basis:100%;max-width:none}
+  .slotgroup{grid-template-columns:1fr}
+  .hero{padding:20px}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<noscript>This prototype needs JavaScript.</noscript>
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const $root = document.getElementById('root');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let LANG = 'en';
+const T = s => (LANG === 'ar' && AR[s]) ? AR[s] : s;
+const tm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+const mn = s => { const [h, m] = String(s).split(':').map(Number); return h * 60 + (m || 0); };
+const money = p => (p / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const egp = p => money(p) + ' ' + T('EGP');
+const digits = s => String(s).replace(/\D/g, '');
+const toP = v => Math.round((parseFloat(String(v).replace(/,/g, '')) || 0) * 100);
+const NOW = 16 * 60 + 20; // the prototype's clock: Sat 12 Dec, 16:20
+const DAYS = ['Sat 12 Dec','Sun 13 Dec','Mon 14 Dec','Tue 15 Dec','Wed 16 Dec','Thu 17 Dec','Fri 18 Dec'];
+const DSHORT = ['Sat','Sun','Mon','Tue','Wed','Thu','Fri'];
+const FIELDS = {im:'Internal Medicine', ortho:'Orthopedics', dent:'Dentistry'};
+const TYPES = {N:{label:'New', dur:30}, FU:{label:'Follow-up', dur:15}, P:{label:'Procedure', dur:30}};
+const STLABEL = {booked:'BOOKED', arrived:'ARRIVED', completed:'COMPLETED', cancelled:'CANCELLED', noshow:'NO-SHOW'};
+const DEAD = a => a.status === 'cancelled' || a.status === 'noshow';
+const wk = (off, s, e, b) => [0,1,2,3,4,5,6].map(i => off.includes(i) ? null : {s, e, b});
+const ap = (id, pid, doc, day, t, type, status, extra) => Object.assign({id, pid, doc, day, t: mn(t), type, dur: TYPES[type].dur, status, hist: ['05 Dec 11:02 — ' + 'Booked by Nour (WhatsApp)']}, extra || {});
+
+/* ---------- sample data ---------- */
+const SEED = () => ({
+  role: 'rec', closed: false, conflictDone: false, counted: null, cashConfirmed: false, lastReceipt: null, refundLines: [],
+  doctors: [
+    {id:'hassan', name:'Dr. Hassan', field:'im',    week: wk([6],   '16:00','21:00','18:30'), late:0,       absent:false, early:0, inRoom:'a2', share:20},
+    {id:'mona',   name:'Dr. Mona',   field:'ortho', week: wk([6],   '16:00','21:00','19:00'), late:17*60,   absent:false, early:0, inRoom:null, share:20},
+    {id:'tamer',  name:'Dr. Tamer',  field:'ortho', week: wk([5,6], '16:00','22:00','19:30'), late:0,       absent:false, early:0, inRoom:null, share:20},
+    {id:'karim',  name:'Dr. Karim',  field:'dent',  week: wk([2,6], '16:00','22:00','19:00'), late:0,       absent:false, early:0, inRoom:null, share:20},
+  ],
+  patients: [
+    {id:'p1', name:'Mariam Adel',   phone:'0100 123 4567', ins:'misr',    last:'02 Dec', consent:true},
+    {id:'p2', name:'Adel Mahmoud',  phone:'0100 123 4567', ins:null,      last:'15 Nov', consent:true, balance:30000, due:'a10'},
+    {id:'p3', name:'Youssef Ali',   phone:'0101 234 5678', ins:null,      last:'28 Nov', consent:true},
+    {id:'p4', name:'Rania Samy',    phone:'0102 345 6789', ins:'allianz', last:'—',      consent:true},
+    {id:'p5', name:'Nadia Fouad',   phone:'0103 456 7890', ins:null,      last:'20 Nov', consent:true},
+    {id:'p6', name:'Omar Saleh',    phone:'0100 777 8888', ins:null,      last:'01 Dec', consent:true},
+    {id:'p7', name:'Hana Mostafa',  phone:'0111 222 3333', ins:'misr',    last:'29 Nov', consent:true},
+    {id:'p8', name:'Ali Nabil',     phone:'0112 333 4444', ins:null,      last:'30 Nov', consent:true},
+    {id:'p9', name:'Karim Lotfy',   phone:'0114 555 6666', ins:null,      last:'27 Nov', consent:true},
+    {id:'p10',name:'Laila Fathy',   phone:'0122 555 0101', ins:'misr',    last:'—',      consent:false},
+    {id:'p11',name:'Samir Zaki',    phone:'0127 888 9999', ins:null,      last:'03 Dec', consent:true},
+    {id:'p12',name:'Sara Gamal',    phone:'0155 111 2222', ins:null,      last:'25 Nov', consent:true},
+    {id:'p13',name:'Mostafa Hamdy', phone:'0106 999 0000', ins:null,      last:'—',      consent:true},
+    {id:'p14',name:'Heba Kamal',    phone:'0109 444 5555', ins:'allianz', last:'22 Nov', consent:true},
+    {id:'p15',name:'Mahmoud Reda',  phone:'0128 000 1111', ins:null,      last:'—',      consent:true},
+  ],
+  appts: [
+    ap('a1','p1','hassan',0,'16:00','FU','completed'),
+    ap('a2','p3','hassan',0,'16:15','FU','arrived'),
+    ap('a3','p4','hassan',0,'17:00','N','booked'),
+    ap('a4','p5','hassan',0,'17:30','FU','booked'),
+    ap('a5','p13','hassan',0,'19:00','N','booked'),
+    ap('a6','p6','mona',0,'16:00','FU','booked'),
+    ap('a7','p7','mona',0,'16:15','FU','arrived'),
+    ap('a8','p8','mona',0,'16:30','FU','booked'),
+    ap('a9','p9','mona',0,'16:45','FU','booked'),
+    ap('a20','p1','mona',0,'17:00','N','arrived', {apology:true}),
+    ap('a10','p2','mona',0,'18:30','FU','booked', {hist:['05 Dec 11:02 — Booked by Nour (WhatsApp)','06 Dec 09:40 — Rescheduled 17:00 → 18:30 by Ahmed']}),
+    ap('a11','p10','karim',0,'16:00','N','booked'),
+    ap('a12','p11','karim',0,'17:00','P','booked', {dur:60}),
+    ap('a13','p12','karim',0,'20:00','FU','booked'),
+    ap('a14','p14','tamer',0,'17:30','N','booked'),
+    ap('a15','p12','mona',1,'17:00','N','booked'),
+    ap('a16','p3','tamer',1,'16:00','FU','booked'),
+  ],
+  calls: [
+    {id:'c1', appt:'a6', state:'open'}, {id:'c2', appt:'a7', state:'open'},
+    {id:'c3', appt:'a8', state:'open'}, {id:'c4', appt:'a9', state:'open'},
+  ],
+  users: [
+    {name:'Salma', email:'salma@clinic.example', role:'ra', field:'', active:true},
+    {name:'Nour', email:'nour@clinic.example', role:'rec', field:'', active:true},
+    {name:'Ahmed', email:'ahmed@clinic.example', role:'rec', field:'', active:true},
+    {name:'Dr. Hassan', email:'hassan@clinic.example', role:'doc', field:'im', active:true},
+    {name:'Dr. Mona', email:'mona@clinic.example', role:'doc', field:'ortho', active:true},
+    {name:'Dr. Tamer', email:'tamer@clinic.example', role:'doc', field:'ortho', active:true},
+    {name:'Dr. Karim', email:'karim@clinic.example', role:'doc', field:'dent', active:true},
+    {name:'Mr. Tarek', email:'tarek@clinic.example', role:'acc', field:'', active:true},
+  ],
+  insurers: [
+    {id:'misr', name:'Misr Insurance', disc:30, cov:80, since:'01 Jan 2027', active:true},
+    {id:'allianz', name:'Allianz', disc:20, cov:100, since:'01 Jan 2027', active:true},
+  ],
+  prices: {im:{N:50000, FU:30000, P:50000}, ortho:{N:100000, FU:60000, P:100000}, dent:{N:60000, FU:40000, P:60000}},
+  services: [{n:'X-ray knee', p:40000}, {n:'Joint injection', p:60000}, {n:'Filling', p:45000}, {n:'Blood test', p:25000}],
+  balances: [
+    {name:'Adel Mahmoud', amt:30000, since:'10 Dec 2025', over:true, state:'open'},
+    {name:'Samir Zaki', amt:45000, since:'02 Oct 2026', over:false, state:'open'},
+    {name:'Heba Kamal', amt:20000, since:'14 Nov 2026', over:false, state:'open'},
+  ],
+  ui: {},
+});
+let S = SEED();
+let seq = 100;
+const nid = p => p + (++seq);
+const P = id => S.patients.find(p => p.id === id);
+const D = id => S.doctors.find(d => d.id === id);
+const A = id => S.appts.find(a => a.id === id);
+const INS = id => S.insurers.find(i => i.id === id);
+const ME = () => ROLES[S.role].name;
+
+/* ---------- roles and screens ---------- */
+const ROLES = {
+  rec: {name:'Nour',       label:'Receptionist',       nav:['today','book','patients','late','eod','|','fee','extras','cash','prints']},
+  ra:  {name:'Salma',      label:'Receptionist Admin', nav:['today','book','patients','late','eod','|','schedule','accounts','prices','refund','prints']},
+  doc: {name:'Dr. Hassan', label:'Doctor',             nav:['myday','earnings']},
+  acc: {name:'Mr. Tarek',  label:'Accountant',         nav:['cash','reports']},
+  own: {name:'Dr. Amal',   label:'Owner',              nav:['reports','owner','accounts']},
+};
+const NAVLABEL = {today:'Today', book:'Book', patients:'Patients', late:'Doctor late / absent', eod:'End of day',
+  schedule:'Doctors & schedules', accounts:'Accounts', prices:'Price list', refund:'Refunds', prints:'Printouts',
+  myday:'My day', earnings:'My earnings', fee:'Visit fee', extras:'Extras / split', cash:'Daily cash', reports:'Reports', owner:'Share % & insurers'};
+const SCREENS = {
+  screens:     {bare:true, render:()=>scIndex()},
+  signin:      {w:'W-01', title:'Sign in', rel:'R1', role:'rec', users:'All', refs:'UC-01 · NFR-SEC-03 · FR-USR-04', bare:true, render:()=>scSignin()},
+  today:       {w:'W-02', title:'Today', rel:'R1', role:'rec', users:'Receptionists', refs:'UC-05, UC-08 · FR-ATT-04, FR-BKG-05 · J-01, J-03', render:()=>scToday()},
+  patients:    {w:'W-03', title:'Find or create patient', rel:'R1', role:'rec', users:'Receptionists', refs:'UC-05 · FR-BKG-02 · BR-BKG-08 · FR-DPR-01 · J-01', render:()=>scPatients()},
+  book:        {w:'W-04', title:'Book an appointment', rel:'R1', role:'rec', users:'Receptionists', refs:'UC-05, UC-06 · FR-BKG-03, 04, 07 · J-01, J-03', render:()=>scBook()},
+  appointment: {w:'W-05', title:'Appointment details', rel:'R1', role:'rec', users:'Receptionists', refs:'UC-06, UC-07 · FR-BKG-08, 10 · FR-AUD-01', render:()=>scAppointment()},
+  checkin:     {w:'W-06', title:'Check-in', rel:'R1', role:'rec', users:'Receptionists', refs:'UC-08 · FR-DPR-01 · BR-ATT-03 · J-03', render:()=>scCheckin()},
+  late:        {w:'W-07', title:'Doctor late or absent', rel:'R1', role:'rec', users:'Receptionists', refs:'UC-04 · FR-BKG-09 · FR-SCH-05 · J-02, J-08', render:()=>scLate()},
+  eod:         {w:'W-08', title:'End-of-day review', rel:'R1', role:'ra', users:'Receptionists, Receptionist Admin', refs:'UC-10 · FR-ATT-06 · BR-ATT-06 · J-04', render:()=>scEod()},
+  schedule:    {w:'W-09', title:'Doctor schedule', rel:'R1', role:'ra', users:'Receptionist Admin', refs:'UC-03 · FR-SCH-03, 05 · BR-OVR-03 · J-08', render:()=>scSchedule()},
+  accounts:    {w:'W-10', title:'Accounts', rel:'R1', role:'ra', users:'Receptionist Admin, Owner', refs:'UC-02 · FR-USR-03 · BR-ACC-07', render:()=>scAccounts()},
+  myday:       {w:'W-11', title:'My day', rel:'R1', role:'doc', users:'Doctor', refs:'UC-09 · FR-ATT-04 · BR-ACC-10 · J-05', render:()=>scMyday()},
+  earnings:    {w:'W-12', title:'My earnings', rel:'R2', role:'doc', users:'Doctor', refs:'UC-20 · NFR-SEC-05 · FR-RPT-06 · J-05', render:()=>scEarnings()},
+  fee:         {w:'W-13', title:'Visit fee at check-in', rel:'R2', role:'rec', users:'Receptionists', refs:'UC-14 · FR-PAY-03, 05 · J-03', render:()=>scFee()},
+  extras:      {w:'W-14', title:'Extra charges and split payment', rel:'R2', role:'rec', users:'Receptionists', refs:'UC-15, UC-16 · FR-PAY-06 · J-03', render:()=>scExtras()},
+  refund:      {w:'W-15', title:'Refund or correct a payment', rel:'R2', role:'ra', users:'Receptionist Admin', refs:'UC-17', render:()=>scRefund()},
+  cash:        {w:'W-16', title:'Daily cash', rel:'R2', role:'acc', users:'Receptionists, Accountant', refs:'UC-18 · J-06', render:()=>scCash()},
+  reports:     {w:'W-17', title:'Reports', rel:'R2', role:'acc', users:'Accountant, Owner', refs:'UC-19 · FR-RPT-02 … 05 · FR-PAY-08 · J-06, J-07', render:()=>scReports()},
+  owner:       {w:'W-18', title:"Doctors' share and insurance companies", rel:'R2', role:'own', users:'Owner', refs:'UC-21 · J-07', render:()=>scOwner()},
+  prices:      {w:'W-19', title:'Price list', rel:'R2', role:'ra', users:'Receptionist Admin', refs:'UC-13', render:()=>scPrices()},
+  prints:      {w:'W-20', title:'Printouts', rel:'R1 / R2', role:'ra', users:'Receptionists', refs:'Receipt 80 mm · consent form · paper fallback list · NFR-AVL-02', render:()=>scPrints()},
+};
+
+/* ---------- ui state helpers ---------- */
+function getUI(path){ return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), S.ui); }
+function setUI(path, v){
+  if (path === '$role'){ S.role = v; S.ui.pinOk = false; S.ui.pin = ''; const nav = ROLES[v].nav; if (!nav.includes(route())) go(nav[0]); return; }
+  if (path === 'sdoc') S.ui.draft = null;
+  const ks = path.split('.'); let o = S.ui;
+  ks.slice(0, -1).forEach(k => { if (o[k] == null || typeof o[k] !== 'object') o[k] = {}; o = o[k]; });
+  o[ks[ks.length - 1]] = v;
+}
+const def = (path, v) => { if (getUI(path) === undefined) setUI(path, v); return getUI(path); };
+const fid = path => 'f_' + path.replace(/\W/g, '_');
+const inp = (path, attrs = '') => `<input id="${fid(path)}" data-in="${path}" value="${esc(getUI(path) ?? '')}" ${attrs}>`;
+const radio = (path, value, label) => { const on = String(getUI(path)) === String(value);
+  return `<label class="radio ${on ? 'on' : ''}"><input type="radio" name="${path}" data-in="${path}" value="${esc(value)}" ${on ? 'checked' : ''}> ${label}</label>`; };
+const check = (path, label, dflt = false, cls = '') => { const v = getUI(path); const on = v === undefined ? dflt : v;
+  return `<label class="check ${cls} ${on ? 'on' : ''}"><input type="checkbox" data-in="${path}" ${on ? 'checked' : ''}> ${label}</label>`; };
+const sel = (path, opts, attrs = '') => `<select id="${fid(path)}" data-in="${path}" ${attrs}>${opts.map(([v, l]) => `<option value="${esc(v)}" ${String(getUI(path)) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+const field = (label, html, hint = '') => `<div class="field"><label>${label}</label>${html}${hint ? `<small>${hint}</small>` : ''}</div>`;
+const chip = st => `<span class="st ${st}">${T(STLABEL[st])}</span>`;
+const pname = p => esc(T(p.name));
+let toastTimer;
+function toast(msg){ S.toast = msg; clearTimeout(toastTimer); toastTimer = setTimeout(() => { S.toast = null; render(); }, 3200); }
+function go(r){ S.modal = null; if (location.hash.slice(1) === r) render(); else location.hash = r; }
+function route(){ const r = location.hash.slice(1); return SCREENS[r] ? r : 'screens'; }
+const reasonField = () => field(`${T('Reason')} <small>(${T('required')})</small>`, inp('mreason', 'autocomplete="off"'));
+
+/* ---------- scheduling engine ---------- */
+function docState(d){
+  if (d.absent) return ['absent', T('ABSENT')];
+  if (d.late && NOW < d.late) return ['late', T('LATE until') + ' ' + tm(d.late)];
+  if (d.inRoom) return ['with', T('WITH PATIENT')];
+  return ['free', T('FREE')];
+}
+function freeSlots(docId, day, dur, ignore){
+  const d = D(docId), w = d.week[day];
+  if (!w || (day === 0 && d.absent)) return [];
+  let s = mn(w.s), e = mn(w.e); const b = mn(w.b);
+  if (day === 0){ s = Math.max(s, Math.ceil(NOW / 15) * 15, d.late || 0); if (d.early) e = Math.min(e, d.early); }
+  const busy = S.appts.filter(a => a.doc === docId && a.day === day && a.id !== ignore && !DEAD(a)).map(a => [a.t, a.t + a.dur]);
+  busy.push([b, b + 30]);
+  const step = dur <= 15 ? 15 : 30, out = [];
+  for (let t = Math.ceil(s / step) * step; t + dur <= e; t += step) if (!busy.some(([x, y]) => t < y && t + dur > x)) out.push(t);
+  return out;
+}
+function whyNoSlots(d, day){
+  if (!d.week[day]) return T('Not working this day');
+  if (day === 0 && d.absent) return T('Absent today');
+  return T('Fully booked');
+}
+
+/* ---------- frame ---------- */
+function topbar(){
+  const showSearch = S.role === 'rec' || S.role === 'ra';
+  return `<header class="top">
+    <a class="brand" href="#screens"><span class="logo" aria-hidden="true">+</span><span><b>${T('Clinic Name')}</b><small>${T('Main branch')}</small></span></a>
+    ${showSearch ? `<form class="search" data-form="search" role="search"><label class="sr" for="tsearch">${T('Search patient by phone or name')}</label><input id="tsearch" name="q" type="search" placeholder="${T('Search patient by phone or name')}"></form>` : ''}
+    <div class="tools">
+      <label class="sr" for="${fid('$role')}">${T('Signed in as')}</label>
+      <select id="${fid('$role')}" data-in="$role" title="${T('Switch role to see other menus')}">${Object.entries(ROLES).map(([k, r]) => `<option value="${k}" ${S.role === k ? 'selected' : ''}>${esc(T(r.name))} (${T(r.label)})</option>`).join('')}</select>
+      <button class="btn ghost" data-act="lang" lang="${LANG === 'en' ? 'ar' : 'en'}">${LANG === 'en' ? 'عربي' : 'English'}</button>
+      <button class="btn ghost" data-act="theme">${document.documentElement.dataset.theme === 'dark' ? T('Light') : T('Dark')}</button>
+    </div></header>
+  <div class="proto"><b>${T('Clickable wireframe')}</b><span>${T('Sample data — nothing is saved.')}</span><a href="#screens">${T('All screens and tasks')}</a><button class="linkbtn" data-act="reset">${T('Reset sample data')}</button></div>`;
+}
+function badge(r){
+  if (r === 'late'){ const n = S.calls.filter(c => c.state !== 'resolved').length; return n ? `<span class="count">${n}</span>` : ''; }
+  return SCREENS[r].rel === 'R2' ? '<span class="r2tag">R2</span>' : '';
+}
+function nav(cur){
+  return `<nav class="side" aria-label="${T('Menu')}">${ROLES[S.role].nav.map(r => r === '|' ? '<hr>' :
+    `<a href="#${r}" class="${r === cur ? 'on' : ''}" ${r === cur ? 'aria-current="page"' : ''}>${T(NAVLABEL[r])}${badge(r)}</a>`).join('')}</nav>`;
+}
+function head(sc){
+  return `<div class="shead"><div class="row"><span class="wid">${sc.w}</span><span class="rel ${sc.rel === 'R2' ? 'r2' : ''}">${sc.rel}</span><span class="refs">${sc.refs}</span></div><h1>${T(sc.title)}</h1></div>`;
+}
+function modalHtml(){
+  const m = S.modal; if (!m) return '';
+  const dis = m.need && !String(getUI(m.need) || '').trim();
+  return `<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="dialog"><h2 id="mtitle">${m.title}</h2>${m.html || ''}${m.need ? reasonField() : ''}
+    <div class="row end mt"><button class="btn" data-act="closeModal">${T('Back')}</button>
+    <button class="btn ${m.danger ? 'dangerfill' : 'primary'}" data-act="${m.act}" data-arg="${esc(m.arg || '')}" ${dis ? 'disabled' : ''}>${m.ok}</button></div></div></div>`;
+}
+let lastRoute = null;
+function render(){
+  const r = route(), sc = SCREENS[r];
+  const ae = document.activeElement, focusId = ae && ae.id; let caret = null;
+  try { caret = ae && ae.selectionStart; } catch (e) {}
+  document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+  const body = sc.render();
+  let html = topbar();
+  if (sc.bare) html += `<main class="bare">${sc.w ? head(sc) : ''}${body}</main>`;
+  else html += `<div class="app">${nav(r)}<main id="main">${head(sc)}${body}</main></div>`;
+  html += modalHtml() + (S.toast ? `<div class="toast" role="status">${S.toast}</div>` : '');
+  $root.innerHTML = html;
+  if (r !== lastRoute){ window.scrollTo(0, 0); lastRoute = r; }
+  else if (focusId){ const el = document.getElementById(focusId); if (el){ el.focus(); try { if (caret != null) el.setSelectionRange(caret, caret); } catch (e) {} } }
+  if (S.modal){ const f = document.querySelector('.dialog input'); if (f && !focusId?.startsWith('f_m')) f.focus(); }
+}
+
+/* ---------- W-00 index ---------- */
+const TASKS = [
+  {id:'T1', title:'Book a returning patient', text:'Mariam Adel (0100 123 4567) asks on WhatsApp for any orthopedics doctor tomorrow. Book her and copy the time for WhatsApp.', goal:'Goal: under 60 seconds', start:'Start as Nour'},
+  {id:'T2', title:'Register a new walk-in', text:'A new patient walks in and wants Internal Medicine today. Register them (with consent) and book the first free time.', goal:'Goal: no help needed', start:'Start as Nour'},
+  {id:'T3', title:'Doctor 1 hour late', text:'Dr. Mona is late until 17:00. Four patients are affected; one is already here. Work through the call list.', goal:'Goal: every patient handled', start:'Start as Nour'},
+  {id:'T4', title:'Check in a first visit', text:'Laila Fathy arrived for Dr. Karim. It is her first visit. Check her in, then take the visit fee (Release 2).', goal:'Goal: consent form not missed', start:'Start as Nour'},
+  {id:'T5', title:'Close the day', text:'It is the end of the day. Some visits were not marked completed and some patients never came. Close the day.', goal:'Goal: day closed correctly', start:'Start as Salma'},
+];
+function scIndex(){
+  const card = r => { const s = SCREENS[r];
+    return `<button class="scard" data-act="open" data-arg="${r}"><span class="row"><span class="wid">${s.w}</span><span class="rel ${s.rel === 'R2' ? 'r2' : ''}">${s.rel}</span></span><span class="t">${T(s.title)}</span><small>${T('For')}: ${T(s.users)}</small><small class="refs">${s.refs}</small></button>`; };
+  const ids = Object.keys(SCREENS).filter(r => SCREENS[r].w);
+  return `<section class="hero"><h1>${T('Clinic system — clickable wireframes')}</h1>
+    <p>${T('Click through the screens the way the staff will use them. Every screen has its ID (W-xx) and the requirements it comes from, so you can trace it back to the SRS. The data is sample data and nothing is saved.')}</p>
+    <div class="row mt"><button class="btn" data-act="open" data-arg="today">${T('Open as receptionist')}</button><button class="btn ghostw" data-act="open" data-arg="signin">${T('Start from sign in')}</button></div></section>
+  <div class="card"><h2>${T('How to use it')}</h2><ul>
+    <li>${T('Use the role menu at the top to see what each user sees (receptionist, admin, doctor, accountant, owner).')}</li>
+    <li>${T('Press عربي to see the Arabic, right-to-left layout.')}</li>
+    <li>${T('R2 screens (payments, reports) come in Release 2; they are here so the whole flow can be checked.')}</li>
+    <li>${T('Reset sample data at the top brings everything back to the start.')}</li></ul></div>
+  <h2>${T('Usability tasks')}</h2><p class="muted">${T('These are the tasks receptionists try without help in the usability check (User Journeys §5).')}</p>
+  <div class="grid">${TASKS.map(t => `<button class="scard task" data-act="task" data-arg="${t.id}"><span class="wid">${t.id}</span><span class="t">${T(t.title)}</span><span>${T(t.text)}</span><small>${T(t.goal)}</small><b style="color:var(--brand-strong)">${T(t.start)} →</b></button>`).join('')}</div>
+  <h2 class="mt">${T('Release 1 screens')}</h2><div class="grid">${ids.filter(r => SCREENS[r].rel !== 'R2').map(card).join('')}</div>
+  <h2 class="mt">${T('Release 2 screens')}</h2><div class="grid">${ids.filter(r => SCREENS[r].rel === 'R2').map(card).join('')}</div>
+  <div class="legend mt"><b>${T('Statuses')}:</b> ${Object.keys(STLABEL).map(chip).join(' ')} <span>N = ${T('New')} 30 ${T('min')} · FU = ${T('Follow-up')} 15 ${T('min')} · P = ${T('Procedure')} 30+ ${T('min')}</span></div>`;
+}
+
+/* ---------- W-01 sign in ---------- */
+function scSignin(){
+  const tries = S.ui.tries || 0, locked = tries >= 5;
+  return `<div class="card" style="max-width:440px;margin:24px auto">
+    <div class="row between"><h2>${T('Clinic Name')}</h2><button class="btn ghost" data-act="lang">${LANG === 'en' ? 'عربي' : 'English'}</button></div>
+    ${locked ? `<div class="alert danger">${T('Too many tries. Try again in 15 minutes.')}</div>` : S.ui.loginErr ? `<div class="alert danger">${T('Email or password is wrong')}</div>` : ''}
+    ${field(T('Email'), inp('email', 'type="email" autocomplete="username"'))}
+    ${field(T('Password'), inp('pwd', 'type="password" autocomplete="current-password"'))}
+    <button class="btn primary" style="width:100%" data-act="signin" ${locked ? 'disabled' : ''}>${T('Sign in')}</button>
+    <p class="mt"><a href="#signin" data-act="forgot">${T('Forgot password?')}</a></p>
+    <hr style="border:0;border-top:1px solid var(--line)">
+    <p class="muted">${T('Prototype: pick a sample account. Any password works; leave it empty to see the error.')}</p>
+    <div class="chips">${[['nour','Nour'],['salma','Salma'],['hassan','Dr. Hassan'],['tarek','Mr. Tarek'],['amal','Dr. Amal']].map(([e, n]) => `<button class="chip" data-act="demoUser" data-arg="${e}">${T(n)}</button>`).join('')}</div>
+  </div>`;
+}
+
+/* ---------- W-02 today ---------- */
+function arow(a){
+  const p = P(a.pid);
+  const call = S.calls.find(c => c.appt === a.id && c.state !== 'resolved');
+  return `<button class="srow ${a.status}" data-act="openAppt" data-arg="${a.id}"><span class="tm">${tm(a.t)}</span><span class="grow">
+    <span class="nm">${pname(p)}</span> <span class="vt" title="${T(TYPES[a.type].label)}">${T(a.type)}</span>${a.dur > 30 ? ` <small>(${a.dur} ${T('min')})</small>` : ''}<br>
+    ${chip(a.status)}${call ? ` <span class="flag">⚠ ${a.status === 'arrived' ? T('ALREADY HERE') : T('call')}</span>` : ''}${p.balance && p.due === a.id ? ` <span class="flag money">R2 · ${T('owes')} ${money(p.balance)}</span>` : ''}</span></button>`;
+}
+function column(d){
+  const [k, label] = docState(d), w = d.week[0];
+  let h = `<section class="col" aria-label="${esc(T(d.name))}"><div class="col-h"><b>${T(d.name)}</b><small>${T(FIELDS[d.field])}</small><span class="ds ${k}">${label}</span></div><div>`;
+  if (!w){ return h + `<p class="muted" style="padding:12px">${T('Not working today')}</p></div></section>`; }
+  const items = S.appts.filter(a => a.doc === d.id && a.day === 0).map(a => ({k:'a', t:a.t, dur: DEAD(a) ? 0 : a.dur, a}));
+  items.push({k:'b', t: mn(w.b), dur: 30});
+  items.sort((x, y) => x.t - y.t || (x.k === 'a' ? -1 : 1));
+  const fromNow = Math.ceil(NOW / 15) * 15; let cur = mn(w.s); const end = d.early ? Math.min(mn(w.e), d.early) : mn(w.e);
+  const free = (a, b) => { const s = Math.max(a, fromNow, d.late || 0); if (b - s >= 15 && !d.absent && !S.closed)
+    h += `<button class="srow free" data-act="bookFree" data-arg="${d.id}|${s}"><span class="tm">${tm(s)}</span><span>${T('free')} · ${b - s} ${T('min')}</span></button>`; };
+  for (const it of items){
+    if (it.t > cur) free(cur, it.t);
+    h += it.k === 'b' ? `<div class="srow brk"><span class="tm">${tm(it.t)}</span><span>${T('Break')} · 30 ${T('min')}</span></div>` : arow(it.a);
+    cur = Math.max(cur, it.t + it.dur);
+  }
+  if (cur < end) free(cur, end);
+  return h + '</div></section>';
+}
+function scToday(){
+  const open = S.calls.filter(c => c.state !== 'resolved').length;
+  return `<div class="row between" style="margin-bottom:12px"><span class="muted">${T(DAYS[0])} · ${T('prototype clock')} ${tm(NOW)}</span>
+      <div class="row"><button class="btn primary" data-act="startBook" ${S.closed ? 'disabled' : ''}>+ ${T('Book')}</button><button class="btn" data-act="startBook" data-arg="walkin" ${S.closed ? 'disabled' : ''}>+ ${T('Walk-in')}</button></div></div>
+    ${S.closed ? `<div class="alert ok">✓ ${T('The day is closed.')}</div>` : ''}
+    ${open ? `<div class="alert warn">⚠ <span>${open} ${T('appointments are affected by a doctor being late or absent.')}</span><button class="btn" data-act="go" data-arg="late">${T('Open call list')}</button></div>` : ''}
+    <div class="board">${S.doctors.map(column).join('')}</div>
+    <div class="legend">${Object.keys(STLABEL).map(chip).join(' ')}<span>N = ${T('New')} · FU = ${T('Follow-up')} · P = ${T('Procedure')}</span><span>${T('Click an appointment to open it; click a free row to book that time.')}</span></div>`;
+}
+
+/* ---------- W-03 patients ---------- */
+function scPatients(){
+  const q = (def('q', '')).trim(), dq = digits(q);
+  const matches = q.length >= 3 ? S.patients.filter(p => p.name.toLowerCase().includes(q.toLowerCase()) || T(p.name).includes(q) || (dq.length >= 3 && digits(p.phone).includes(dq))) : [];
+  const samePhone = matches.length > 1 && matches.every(p => digits(p.phone) === digits(matches[0].phone));
+  if (S.ui.pid && !matches.some(p => p.id === S.ui.pid)) S.ui.pid = null;
+  let h = '';
+  if (S.ui.walkin) h += `<div class="alert info">${T('Walk-in: the booking will be for today.')}</div>`;
+  else if (S.ui.prefill) h += `<div class="alert info">${T('Booking')} ${T(D(S.ui.prefill.doc).name)} · ${tm(S.ui.prefill.t)} — ${T('choose the patient first.')}</div>`;
+  h += `<div class="card">${field(T('Find patient (phone or name)'), inp('q', `type="search" autocomplete="off" placeholder="${T('e.g. 0100 123 4567 or Mariam')}"`), T('Search starts after 3 characters.'))}`;
+  if (q.length >= 3){
+    h += samePhone ? `<p><b>${matches.length} ${T('patients use this number')}</b></p>` : `<p class="muted">${matches.length} ${T('found')}</p>`;
+    h += matches.map(p => `<label class="radio ${S.ui.pid === p.id ? 'on' : ''}" style="display:flex;margin-bottom:6px;padding:10px 12px;align-items:flex-start">
+      <input type="radio" name="pid" data-in="pid" value="${p.id}" ${S.ui.pid === p.id ? 'checked' : ''}>
+      <span class="grow"><b>${pname(p)}</b> · ${p.phone}<br><small>${T('Insured')}: ${p.ins ? esc(T(INS(p.ins).name)) : T('No')} · ${T('Last visit')} ${T(p.last)}</small>
+      ${p.balance ? `<br><small class="flag money">R2 · ${T('Owes')} ${egp(p.balance)}</small>` : ''}</span></label>`).join('');
+    if (!matches.length) h += `<p>${T('No patient found. Add a new patient.')}</p>`;
+  }
+  h += `<div class="row end mt"><button class="btn" data-act="newPatient">+ ${T('New patient')}</button>
+    <button class="btn primary" data-act="continueBook" ${S.ui.pid ? '' : 'disabled'}>${T('Continue to booking')}</button></div></div>`;
+  if (S.ui.newp){
+    def('np_name', ''); def('np_phone', dq.length >= 3 ? q : ''); def('np_ins', 'no'); def('np_ch', 'reception'); def('np_co', 'misr');
+    const ok = S.ui.np_name.trim() && digits(S.ui.np_phone).length >= 11 && S.ui.np_consent;
+    h += `<div class="card"><h2>${T('New patient')}</h2>
+      ${field(T('Name'), inp('np_name', 'autocomplete="off"'))}
+      ${field(T('Phone'), inp('np_phone', 'type="tel" inputmode="tel" autocomplete="off" placeholder="01xx xxx xxxx"'), T('11 digits. Several patients may share one number.'))}
+      <div class="field"><label>${T('Insured')}</label><div class="row">${radio('np_ins', 'no', T('No'))}${radio('np_ins', 'yes', T('Yes'))}
+        ${S.ui.np_ins === 'yes' ? sel('np_co', S.insurers.map(i => [i.id, T(i.name)])) : ''}</div></div>
+      <div class="field"><label>${T('Data consent')}</label>${check('np_consent', T('Patient was told their data is stored and agreed'))}
+        <div class="row">${T('Told by')} ${sel('np_ch', [['whatsapp', T('WhatsApp')], ['phone', T('Phone call')], ['reception', T('At reception')]])}</div>
+        <small>${T('Required to save. The signed form is collected at the first visit.')}</small></div>
+      <div class="row end"><button class="btn" data-act="cancelNew">${T('Cancel')}</button><button class="btn primary" data-act="savePatient" ${ok ? '' : 'disabled'}>${T('Save and book')}</button></div></div>`;
+  }
+  return h;
+}
+
+/* ---------- W-04 book ---------- */
+function bookDur(){ return S.ui.btype === 'P' ? +S.ui.bpdur : TYPES[S.ui.btype].dur; }
+function scBook(){
+  const p = P(S.ui.bookPid);
+  if (!p) return `<div class="card"><p>${T('Choose a patient first.')}</p><button class="btn primary" data-act="startBook">${T('Find patient')}</button></div>`;
+  def('bmode', 'field'); def('bfield', 'ortho'); def('bdoc', 'mona'); def('btype', 'N'); def('bpdur', '30'); def('bday', 0);
+  const re = S.ui.resched && A(S.ui.resched), dur = bookDur(), day = +S.ui.bday;
+  const docs = S.ui.bmode === 'field' ? S.doctors.filter(d => d.field === S.ui.bfield) : [D(S.ui.bdoc)];
+  const sl = S.ui.slot;
+  let h = `<div class="card"><div class="row between"><div><b style="font-size:17px">${re ? T('Reschedule') : T('Book for')}: ${pname(p)}</b> · ${p.phone}
+      ${re ? `<br><small>${T('Now')}: ${T(D(re.doc).name)} · ${T(DAYS[re.day])} · ${tm(re.t)}</small>` : ''}</div>
+      <button class="btn ghost" data-act="startBook">${T('Change patient')}</button></div></div>
+    <div class="card">
+      <div class="field"><label>${T('Book by')}</label><div class="row">${radio('bmode', 'field', T('Field'))}${radio('bmode', 'doctor', T('Doctor'))}
+        ${S.ui.bmode === 'field' ? sel('bfield', Object.entries(FIELDS).map(([k, v]) => [k, T(v)])) : sel('bdoc', S.doctors.map(d => [d.id, T(d.name) + ' — ' + T(FIELDS[d.field])]))}</div></div>
+      <div class="field"><label>${T('Visit type')}</label><div class="row">${radio('btype', 'N', T('New') + ' · 30 ' + T('min'))}${radio('btype', 'FU', T('Follow-up') + ' · 15 ' + T('min'))}${radio('btype', 'P', T('Procedure') + ' · 30 ' + T('min'))}
+        ${S.ui.btype === 'P' ? `<span>${T('Longer on doctor\'s request')}:</span> ${sel('bpdur', [['30', '30'], ['45', '45'], ['60', '60'], ['90', '90']])} ${T('min')}` : ''}</div></div>
+      <div class="field"><label>${T('Date')}</label><div class="row">
+        <button class="btn" data-act="day" data-arg="-1" aria-label="${T('Previous day')}" ${day === 0 ? 'disabled' : ''}>‹</button><b style="min-width:110px;text-align:center">${T(DAYS[day])}</b>
+        <button class="btn" data-act="day" data-arg="1" aria-label="${T('Next day')}" ${day === 6 || S.ui.walkin ? 'disabled' : ''}>›</button>
+        <button class="btn ${day === 0 ? 'primary' : ''}" data-act="setDay" data-arg="0">${T('Today')}</button>
+        <button class="btn ${day === 1 ? 'primary' : ''}" data-act="setDay" data-arg="1" ${S.ui.walkin ? 'disabled' : ''}>${T('Tomorrow')}</button></div>
+        ${S.ui.walkin ? `<small>${T('Walk-in: today first. Book another day from + Book.')}</small>` : ''}</div>
+    </div>`;
+  if (S.ui.conflict != null) h += `<div class="alert danger">⚠ ${tm(S.ui.conflict)} ${T('was just booked by another user. Free times are updated. Please choose another time.')}</div>`;
+  h += `<div class="card"><h2>${T('Free times')} — ${S.ui.bmode === 'field' ? T(FIELDS[S.ui.bfield]) : T(D(S.ui.bdoc).name)} · ${dur} ${T('min')}</h2>
+    ${docs.map(d => { const fs = freeSlots(d.id, day, dur, re && re.id);
+      return `<div class="slotgroup"><div><b>${T(d.name)}</b>${day === 0 && d.late && NOW < d.late ? `<br><small class="flag">${T('LATE until')} ${tm(d.late)}</small>` : ''}</div>
+      <div class="chips">${fs.length ? fs.map(t => `<button class="chip ${sl && sl.doc === d.id && sl.t === t ? 'on' : ''}" data-act="pickSlot" data-arg="${d.id}|${t}" aria-pressed="${sl && sl.doc === d.id && sl.t === t}">${tm(t)}</button>`).join('') : `<span class="muted">${whyNoSlots(d, day)}</span>`}</div></div>`; }).join('')}
+    <p class="muted mt"><small>${T('Only times that fit the visit length, inside the schedule and outside breaks, are shown. Overbooking is not possible.')}</small></p></div>`;
+  const wa = sl ? `${T(D(sl.doc).name)}, ${T(DAYS[day])}, ${tm(sl.t)}` : '';
+  h += `<div class="card" style="position:sticky;bottom:8px;z-index:5"><div class="row between"><div>${sl ? `<b>${T('Chosen')}:</b> ${T(D(sl.doc).name)} · ${T(DAYS[day])} · ${tm(sl.t)} · ${T(TYPES[S.ui.btype].label)} (${dur} ${T('min')})` : `<span class="muted">${T('Choose a free time.')}</span>`}</div>
+    <div class="row"><button class="btn" data-act="copyWA" data-arg="${esc(wa)}" ${sl ? '' : 'disabled'}>${T('Copy for WhatsApp')}</button>
+    <button class="btn primary" data-act="doBook" ${sl ? '' : 'disabled'}>${re ? T('Save new time') : T('Book')}</button></div></div></div>`;
+  return h;
+}
+
+/* ---------- W-05 appointment ---------- */
+function scAppointment(){
+  const a = A(S.ui.appt);
+  if (!a) return `<div class="card"><p>${T('Open an appointment from Today.')}</p><button class="btn primary" data-act="go" data-arg="today">${T('Today')}</button></div>`;
+  const p = P(a.pid), d = D(a.doc), balHere = p.balance && p.due === a.id;
+  let acts = '';
+  if (a.status === 'booked'){
+    acts = `<button class="btn primary" data-act="openCheckin" data-arg="${a.id}" ${a.day !== 0 ? 'disabled title="' + T('Only on the day of the visit') + '"' : ''}>${T('Check in')}</button>
+      <button class="btn" data-act="resched" data-arg="${a.id}">${T('Reschedule')}</button>
+      <button class="btn" data-act="moveDoc" data-arg="${a.id}">${T('Move to other doctor')}</button>
+      <button class="btn danger" data-act="askCancel" data-arg="${a.id}" ${balHere ? 'disabled' : ''}>${T('Cancel')}</button>`;
+    if (balHere) acts += `<div class="alert warn mt" style="flex-basis:100%">R2 · ${T('Cancel is not possible: a balance is due at this appointment. Reschedule instead — the balance moves with it.')}</div>`;
+  } else if (a.status === 'arrived'){
+    acts = `<div class="alert info" style="flex-basis:100%">${T('Checked in. Waiting for the doctor; the doctor marks the visit completed.')}</div>
+      <button class="btn" data-act="openFee" data-arg="${a.id}">${T('Visit fee')} (R2)</button><button class="btn" data-act="openExtras" data-arg="${a.id}">${T('Extra charges')} (R2)</button>`;
+  } else if (a.status === 'completed'){
+    acts = S.role === 'ra' ? `<button class="btn danger" data-act="askUndo" data-arg="${a.id}">${T('Undo completed')}</button>`
+      : `<div class="alert info" style="flex-basis:100%">${T('Only the Receptionist Admin can undo a completed visit (with a reason).')}</div>`;
+  } else acts = `<div class="alert info" style="flex-basis:100%">${T('This appointment is closed.')}</div>`;
+  return `<div class="card"><div class="row between"><h2 style="margin:0">${pname(p)} · ${p.phone}</h2>${chip(a.status)}</div>
+    <p class="mt">${T(d.name)} · ${T(FIELDS[d.field])} · ${T(DAYS[a.day])} ${tm(a.t)} · ${T(TYPES[a.type].label)} (${a.dur} ${T('min')})</p>
+    ${balHere ? `<div class="alert warn">R2 · ${T('Balance due at this appointment')}: ${egp(p.balance)}</div>` : ''}
+    ${a.apology ? `<div class="alert info">R2 · ${T('Moved because the doctor was late: apology discount offered at payment.')}</div>` : ''}
+    <div class="row mt">${acts}</div></div>
+    <div class="card"><h2>${T('History')}</h2><ul class="stack" style="padding-inline-start:18px;margin:0">${a.hist.map(x => `<li>${esc(x)}</li>`).join('')}</ul><small class="muted">${T('From the audit trail.')}</small></div>
+    <button class="btn" data-act="go" data-arg="today">← ${T('Back to Today')}</button>`;
+}
+
+/* ---------- W-06 check-in ---------- */
+function scCheckin(){
+  const a = A(S.ui.appt);
+  if (!a || a.status !== 'booked') return `<div class="card"><p>${T('Choose a booked appointment on Today to check in.')}</p><button class="btn primary" data-act="go" data-arg="today">${T('Today')}</button></div>`;
+  const p = P(a.pid), d = D(a.doc), need = !p.consent, ok = !need || S.ui.signed;
+  const lateBy = NOW - a.t;
+  return `<div class="card"><h2>${T('Check in')}: ${pname(p)} · ${p.phone}</h2>
+    <p>${T(d.name)} · ${T(FIELDS[d.field])} · ${tm(a.t)} · ${T(TYPES[a.type].label)}</p>
+    ${need ? `<div class="alert warn" style="display:block">⚠ <b>${T('First visit: consent form not signed yet')}</b>
+      <div class="row mt"><button class="btn" data-act="printConsent">${T('Print consent form')}</button>${check('signed', T('Signed by patient'))}</div></div>` : `<p class="muted">✓ ${T('Consent form already signed.')}</p>`}
+    ${lateBy > 0 ? `<div class="alert info">${T('Arrived')} ${lateBy} ${T('min after the appointment time.')} <button class="btn" data-act="resched" data-arg="${a.id}">${T('Reschedule instead')}</button></div>` : ''}
+    <div class="row end mt"><button class="btn" data-act="openAppt" data-arg="${a.id}">${T('Cancel')}</button>
+      <button class="btn" data-act="doCheckin" data-arg="fee" ${ok ? '' : 'disabled'}>${T('Check in and take visit fee')} (R2)</button>
+      <button class="btn primary" data-act="doCheckin" ${ok ? '' : 'disabled'}>${T('Check in')}</button></div>
+    ${need && !ok ? `<p class="muted" style="text-align:end"><small>${T('Tick "Signed by patient" to check in.')}</small></p>` : ''}</div>`;
+}
+
+/* ---------- W-07 late / absent ---------- */
+function moveOptions(a){
+  const d = D(a.doc), out = [];
+  S.doctors.filter(x => x.field === d.field && !x.absent).forEach(x => freeSlots(x.id, 0, a.dur, a.id).slice(0, 3).forEach(t => out.push({doc:x.id, t})));
+  return out.sort((x, y) => x.t - y.t).slice(0, 5);
+}
+function scLate(){
+  def('ldoc', 'mona'); def('ltype', 'late'); def('luntil', '17:00'); def('lfrom', '19:00'); def('lreason', '');
+  let h = `<div class="card"><h2>${T('Record')}</h2>
+    ${field(T('Doctor'), sel('ldoc', S.doctors.map(d => [d.id, T(d.name) + ' — ' + T(FIELDS[d.field])])))}
+    <div class="field"><label>${T('Type')}</label><div class="row">${radio('ltype', 'late', T('Late until'))}${S.ui.ltype === 'late' ? inp('luntil', 'type="time" step="900"') : ''}
+      ${radio('ltype', 'absent', T('Absent today'))}${radio('ltype', 'early', T('Leaving early from'))}${S.ui.ltype === 'early' ? inp('lfrom', 'type="time" step="900"') : ''}${radio('ltype', 'leave', T('Leave (several days)'))}</div></div>
+    ${field(T('Reason'), inp('lreason', `autocomplete="off" placeholder="${T('e.g. traffic')}"`))}
+    <div class="row end"><button class="btn primary" data-act="saveEvent">${T('Save and build call list')}</button></div></div>`;
+  const calls = S.calls.slice().sort((x, y) => {
+    const rank = c => c.state === 'resolved' ? 3 : c.state === 'notreached' ? 2 : A(c.appt).status === 'arrived' ? 0 : 1;
+    return rank(x) - rank(y) || A(x.appt).t - A(y.appt).t; });
+  const done = calls.filter(c => c.state === 'resolved').length;
+  h += `<div class="card"><div class="row between"><h2 style="margin:0">${T('Call list')} — ${calls.length} ${T('affected appointments')}</h2><b>${done} ${T('of')} ${calls.length} ${T('resolved')}</b></div>`;
+  if (!calls.length) h += `<p class="mt muted">${T('No doctor is late or absent today.')}</p>`;
+  calls.forEach(c => {
+    const a = A(c.appt), p = P(a.pid), d = D(a.doc);
+    h += `<div style="border-top:1px solid var(--line);padding:12px 0;margin-top:12px">`;
+    if (c.state === 'resolved'){ h += `<div class="row between"><span>${tm(a.t)} <b>${pname(p)}</b> → ${esc(c.text)}</span><span class="st resolved">${T('RESOLVED')}</span></div></div>`; return; }
+    const here = a.status === 'arrived', opts = moveOptions(a), pick = getUI('mv.' + c.id), agreed = getUI('agree.' + c.id);
+    h += `<div class="row between"><span>${here ? `<span class="st arrived">${T('ALREADY HERE')}</span> ` : ''}${tm(a.t)} <b>${pname(p)}</b> · ${p.phone} · ${T(d.name)}</span>
+        ${c.state === 'notreached' ? `<span class="st open">${T('NOT REACHED — try again')}</span>` : `<span class="st open">${T('OPEN')}</span>`}</div>
+      <p class="mt" style="margin-bottom:6px"><small>${here ? T('Free now in the same field') : T('Earliest free times in the same field')}:</small></p>
+      <div class="chips">${opts.length ? opts.map(o => `<button class="chip ${pick && pick.doc === o.doc && pick.t === o.t ? 'on' : ''}" data-act="mvPick" data-arg="${c.id}|${o.doc}|${o.t}">${T(D(o.doc).name)} ${tm(o.t)}</button>`).join('') : `<span class="muted">${T('No free time today — reschedule.')}</span>`}</div>
+      <div class="row mt">${check('agree.' + c.id, T('Patient agreed'))}
+        <button class="btn primary" data-act="doMove" data-arg="${c.id}" ${pick && agreed ? '' : 'disabled'}>${T('Move')}</button>
+        <button class="btn" data-act="callResched" data-arg="${c.id}">${T('Reschedule')}</button>
+        <button class="btn" data-act="notReached" data-arg="${c.id}">${T('Not reached')}</button></div></div>`;
+  });
+  h += `<p class="muted mt"><small>${T('Not reached stays open and shows again at the end of the day. R2: moved patients get an apology discount at payment.')}</small></p></div>`;
+  return h;
+}
+
+/* ---------- W-08 end of day ---------- */
+function eodCounts(){
+  const today = S.appts.filter(a => a.day === 0);
+  const nc = today.filter(a => a.status === 'arrived'), nci = today.filter(a => a.status === 'booked'), oc = S.calls.filter(c => c.state !== 'resolved');
+  return {nc, nci, oc, total: nc.length + nci.length + oc.length};
+}
+function scEod(){
+  const c = eodCounts(); def('eodTab', '1');
+  const tab = (k, l, n) => `<button class="tab ${S.ui.eodTab === k ? 'on' : ''}" data-act="eodTab" data-arg="${k}">${k}. ${T(l)} (${n})</button>`;
+  let h = `<div class="alert info">${T('Prototype: the clock is moved to 22:00 for this review.')}</div>
+    <div class="tabs" role="tablist">${tab('1', 'Not completed', c.nc.length)}${tab('2', 'Not checked in', c.nci.length)}${tab('3', 'Open call list', c.oc.length)}</div><div class="card">`;
+  if (S.ui.eodTab === '1'){
+    if (!c.nc.length) h += `<p class="muted">✓ ${T('Nothing left here.')}</p>`;
+    S.doctors.forEach(d => { const list = c.nc.filter(a => a.doc === d.id); if (!list.length) return;
+      h += `<h3>${T(d.name)}</h3>` + list.map(a => `<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><span class="grow">${tm(a.t)} <b>${pname(P(a.pid))}</b> ${chip(a.status)}</span>
+        <button class="btn primary" data-act="eodDone" data-arg="${a.id}">${T('Completed — confirmed by doctor')}</button><button class="btn" data-act="askLeft" data-arg="${a.id}">${T('Left without being seen')}</button></div>`).join(''); });
+  } else if (S.ui.eodTab === '2'){
+    if (!c.nci.length) h += `<p class="muted">✓ ${T('Nothing left here.')}</p>`;
+    h += c.nci.map(a => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)">${check('ns.' + a.id, `${tm(a.t)} <b>${pname(P(a.pid))}</b> · ${T(D(a.doc).name)}`, true, 'plain')}<span class="grow"></span>
+      <small class="muted">${T('Arrived late?')}</small><button class="btn" data-act="openCheckin" data-arg="${a.id}">${T('Check in')}</button></div>`).join('');
+    const nSel = c.nci.filter(a => getUI('ns.' + a.id) !== false).length;
+    if (c.nci.length) h += `<div class="row end mt"><button class="btn primary" data-act="markNoShow" ${nSel ? '' : 'disabled'}>${T('Mark selected as No-show')} (${nSel})</button></div>`;
+  } else {
+    if (!c.oc.length) h += `<p class="muted">✓ ${T('Nothing left here.')}</p>`;
+    h += c.oc.map(x => { const a = A(x.appt); return `<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><span class="grow">${tm(a.t)} <b>${pname(P(a.pid))}</b> · ${T(D(a.doc).name)}</span>${x.state === 'notreached' ? `<span class="st open">${T('NOT REACHED — try again')}</span>` : `<span class="st open">${T('OPEN')}</span>`}</div>`; }).join('');
+    if (c.oc.length) h += `<div class="row end mt"><button class="btn primary" data-act="go" data-arg="late">${T('Open call list')}</button></div>`;
+  }
+  h += `</div><div class="card"><h2>${T('Second check by the Receptionist Admin')}</h2>`;
+  if (S.closed) h += `<div class="alert ok">✓ ${T('The day is closed.')}</div>`;
+  else {
+    const reasons = [];
+    if (c.nc.length) reasons.push(`${c.nc.length} ${T('still ARRIVED')}`);
+    if (c.nci.length) reasons.push(`${c.nci.length} ${T('not checked in')}`);
+    if (c.oc.length) reasons.push(`${c.oc.length} ${T('open call-list items')}`);
+    if (reasons.length) h += `<div class="alert warn">⚠ ${T('Cannot close yet')}: ${reasons.join(' · ')}</div>`;
+    if (S.role !== 'ra') h += `<p class="muted">${T('Only the Receptionist Admin can close the day. Switch the role at the top to Salma.')}</p>`;
+    h += `<div class="row end"><button class="btn primary" data-act="closeDay" ${reasons.length || S.role !== 'ra' ? 'disabled' : ''}>${T('Close the day')}</button></div>`;
+  }
+  return h + '</div>';
+}
+
+/* ---------- W-09 schedule ---------- */
+function scSchedule(){
+  def('sdoc', 'karim'); def('vfrom', '2027-01-01'); def('rreason', ''); def('rhours', '6');
+  const d = D(S.ui.sdoc);
+  if (!S.ui.draft) S.ui.draft = d.week.map(x => x ? {...x} : null);
+  const dr = S.ui.draft;
+  let total = 0, bad = false;
+  dr.forEach(x => { if (!x) return; const len = mn(x.e) - mn(x.s); if (len <= 0 || mn(x.b) < mn(x.s) || mn(x.b) + 30 > mn(x.e)) bad = true; total += Math.max(0, len) / 60; });
+  const removed = dr.map((x, i) => !x && d.week[i] ? i : -1).filter(i => i >= 0);
+  const affected = S.appts.filter(a => a.doc === d.id && removed.includes(a.day) && !DEAD(a)).length;
+  const okH = total >= 8;
+  let h = `<div class="card"><div class="row between">${field(T('Doctor'), sel('sdoc', S.doctors.map(x => [x.id, T(x.name) + ' — ' + T(FIELDS[x.field])])))}
+      ${field(T('Valid from'), inp('vfrom', 'type="date"'))}
+      <div><b style="font-size:18px">${T('Total')}: ${total} ${T('h / week')}</b> <span class="st ${okH ? 'completed' : 'noshow'}">${okH ? T('OK') : T('UNDER 8 h')}</span></div></div>
+    <div class="scroll"><table class="tbl"><thead><tr><th>${T('Day')}</th><th>${T('Shift')}</th><th>${T('Break (30 min)')}</th><th></th></tr></thead><tbody>
+    ${dr.map((x, i) => `<tr><td><b>${T(DSHORT[i])}</b></td>${x ? `<td><div class="row">${inp(`draft.${i}.s`, 'type="time" step="900"')} – ${inp(`draft.${i}.e`, 'type="time" step="900"')}</div></td><td>${inp(`draft.${i}.b`, 'type="time" step="900"')}</td>
+      <td><button class="btn" data-act="schRemove" data-arg="${i}">${T('Remove')}</button></td>` : `<td class="muted">— ${T('off')} —</td><td></td><td><button class="btn" data-act="schAdd" data-arg="${i}">+ ${T('Add shift')}</button></td>`}</tr>`).join('')}
+    </tbody></table></div>
+    ${bad ? `<div class="alert danger mt">${T('Check the times: the break must be inside the shift.')}</div>` : ''}
+    ${!okH ? `<div class="alert danger mt">${T('Under 8 hours a week the standing schedule cannot be saved. For one short week use "Reduced week" below.')}</div>` : ''}
+    ${affected ? `<div class="alert warn mt">⚠ ${affected} ${T('booked appointments are on the removed days. After saving they go to the call list.')}</div>` : ''}
+    <div class="row end mt"><button class="btn" data-act="schReset">${T('Cancel')}</button><button class="btn primary" data-act="schSave" ${okH && !bad ? '' : 'disabled'}>${T('Save')}</button></div></div>
+  <div class="card"><h2>${T('Leave and exceptions')}</h2>
+    <div class="row"><button class="btn" data-act="leave">+ ${T('Leave')}</button></div>
+    <h3>${T('Reduced week')} <small>(${T('one week only')})</small></h3>
+    <div class="row">${field(T('Week'), sel('rweek', [['w1', '15–21 Feb 2027'], ['w2', '22–28 Feb 2027']]))}${field(T('Hours'), inp('rhours', 'type="number" min="0" max="8" style="width:90px"'))}
+      ${field(`${T('Reason')} <small>(${T('required')})</small>`, inp('rreason', 'autocomplete="off"'))}</div>
+    <div class="row end"><button class="btn primary" data-act="saveReduced" ${S.ui.rreason.trim() ? '' : 'disabled'}>${T('Save reduced week')}</button></div></div>`;
+  return h;
+}
+
+/* ---------- W-10 accounts ---------- */
+const ROLELBL = {ra:'Receptionist Admin', rec:'Receptionist', doc:'Doctor', acc:'Accountant', own:'Owner'};
+function scAccounts(){
+  const can = S.role === 'own' ? ['ra', 'acc'] : S.role === 'ra' ? ['rec', 'doc'] : [];
+  def('nu_name', ''); def('nu_email', ''); def('nu_field', 'im'); if (!can.includes(S.ui.nu_role)) S.ui.nu_role = can[0];
+  let h = `<div class="row end" style="margin-bottom:12px"><button class="btn primary" data-act="newUser" ${can.length ? '' : 'disabled'}>+ ${T('New account')}</button></div>`;
+  if (S.ui.newu && can.length){
+    const ok = S.ui.nu_name.trim() && S.ui.nu_email.includes('@');
+    h += `<div class="card"><h2>${T('New account')}</h2><div class="row">${field(T('Name'), inp('nu_name', 'autocomplete="off"'))}${field(T('Email'), inp('nu_email', 'type="email" autocomplete="off"'))}
+      ${field(T('Role'), sel('nu_role', can.map(r => [r, T(ROLELBL[r])])))}${S.ui.nu_role === 'doc' ? field(T('Field'), sel('nu_field', Object.entries(FIELDS).map(([k, v]) => [k, T(v)]))) : ''}</div>
+      <small class="muted">${T('The new user gets an email with a link to set the password.')}</small>
+      <div class="row end"><button class="btn" data-act="cancelUser">${T('Cancel')}</button><button class="btn primary" data-act="createUser" ${ok ? '' : 'disabled'}>${T('Create account')}</button></div></div>`;
+  }
+  h += `<div class="card scroll"><table class="tbl"><thead><tr><th>${T('Name')}</th><th>${T('Email')}</th><th>${T('Role')}</th><th>${T('Field')}</th><th>${T('Active')}</th><th></th></tr></thead><tbody>
+    ${S.users.map((u, i) => `<tr><td><b>${esc(T(u.name))}</b></td><td>${esc(u.email)}</td><td>${T(ROLELBL[u.role])}</td><td>${u.field ? T(FIELDS[u.field]) : ''}</td>
+      <td>${u.active ? `<span class="st completed">${T('Yes')}</span>` : `<span class="st cancelled">${T('No')}</span>`}</td>
+      <td><button class="btn" data-act="toggleUser" data-arg="${i}" ${can.length ? '' : 'disabled'}>${u.active ? T('Deactivate') : T('Activate')}</button></td></tr>`).join('')}</tbody></table>
+    <p class="muted mt"><small>${T('Accounts are never deleted, only deactivated. Owner creates the Receptionist Admin and Accountant; the Receptionist Admin creates receptionists and doctors.')}</small></p></div>`;
+  return h;
+}
+
+/* ---------- W-11 my day ---------- */
+function scMyday(){
+  def('dview', 'computer');
+  const d = D('hassan'), mine = S.appts.filter(a => a.doc === d.id && a.day === 0).sort((x, y) => x.t - y.t);
+  const arrived = mine.filter(a => a.status === 'arrived'), booked = mine.filter(a => a.status === 'booked'), done = mine.filter(a => a.status === 'completed');
+  const now = arrived[0];
+  let h = `<div class="row between" style="margin-bottom:12px"><span class="muted">${T(DAYS[0])} · ${T(d.name)}</span><div class="row">${radio('dview', 'computer', T('Room computer'))}${radio('dview', 'phone', T('Phone'))}
+    <a class="btn" href="#earnings">${T('My earnings')} (R2)</a></div></div>`;
+  const doneBtn = a => `<button class="btn primary" style="width:100%" data-act="askDone" data-arg="${a.id}">${T('Visit completed')}</button>`;
+  if (S.ui.dview === 'computer'){
+    const row = (lbl, a, btn) => `<tr class="${lbl === 'NOW' ? 'now' : ''}"><td><b>${T(lbl)}</b></td><td class="num">${tm(a.t)}</td><td><b>${pname(P(a.pid))}</b></td><td>${T(TYPES[a.type].label)}</td><td>${chip(a.status)}</td><td style="width:200px">${btn || ''}</td></tr>`;
+    h += `<div class="card scroll"><table class="tbl"><tbody>
+      ${now ? row('NOW', now, doneBtn(now)) : `<tr><td colspan="6" class="muted">${T('No patient waiting.')}</td></tr>`}
+      ${arrived.slice(1).map(a => row('WAITING', a, doneBtn(a))).join('')}
+      ${booked.map((a, i) => row(i === 0 ? 'NEXT' : '', a)).join('')}
+      ${done.map((a, i) => row(i === 0 ? 'DONE' : '', a)).join('')}</tbody></table></div>`;
+  } else {
+    h += `<div class="phone"><div class="ph-top">${T('My day')} · ${T(DAYS[0])}</div>
+      ${now ? `<div class="ph-card now"><small><b>${T('NOW')}</b> ${tm(now.t)}</small><div style="font-size:18px;font-weight:700;margin:4px 0">${pname(P(now.pid))}</div><div>${T(TYPES[now.type].label)} ${chip(now.status)}</div><div class="mt">${doneBtn(now)}</div></div>` : `<div class="ph-card muted">${T('No patient waiting.')}</div>`}
+      ${arrived.slice(1).map(a => `<div class="ph-card"><small><b>${T('WAITING')}</b> ${tm(a.t)}</small><div><b>${pname(P(a.pid))}</b> · ${T(TYPES[a.type].label)}</div></div>`).join('')}
+      ${booked.map((a, i) => `<div class="ph-card"><small>${i === 0 ? `<b>${T('NEXT')}</b> ` : ''}${tm(a.t)}</small><div><b>${pname(P(a.pid))}</b> · ${T(TYPES[a.type].label)} ${chip(a.status)}</div></div>`).join('')}
+      ${done.length ? `<div class="ph-card muted"><small><b>${T('DONE')}</b></small> ${done.map(a => tm(a.t) + ' ' + pname(P(a.pid))).join(' · ')}</div>` : ''}</div>`;
+  }
+  h += `<p class="muted mt"><small>${T('The nurse uses the same screen on the doctor\'s account but cannot open My earnings without the PIN. A completed visit cannot be undone here; only the Receptionist Admin can.')}</small></p>`;
+  return h;
+}
+
+/* ---------- W-12 earnings ---------- */
+function scEarnings(){
+  def('pin', ''); def('ptries', 0); def('eper', 'month');
+  if (S.ui.ptries >= 5) return `<div class="card" style="max-width:420px;margin:auto"><div class="alert danger">${T('Locked after 5 wrong tries. Reset the PIN with your password and an email code.')}</div><button class="btn" data-act="pinReset">${T('Reset PIN (prototype)')}</button></div>`;
+  if (!S.ui.pinOk){
+    return `<div class="card" style="max-width:420px;margin:auto;text-align:center"><h2>${T('Enter your earnings PIN')}</h2>
+      <div class="pinbox" dir="ltr">${[0, 1, 2, 3].map(i => `<span class="${i < S.ui.pin.length ? 'f' : ''}">${i < S.ui.pin.length ? '•' : ''}</span>`).join('')}</div>
+      <div class="pad" dir="ltr">${['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'ok'].map(k => k === 'ok' ? '<span></span>' : `<button class="btn" data-act="pin" data-arg="${k}" ${k === 'del' ? `aria-label="${T('Delete')}"` : ''}>${k === 'del' ? '⌫' : k}</button>`).join('')}</div>
+      ${S.ui.ptries ? `<p class="mt" style="color:var(--danger)">${T('Wrong PIN')} · ${5 - S.ui.ptries} ${T('tries left')}</p>` : ''}
+      <p class="muted mt"><small>${T('Prototype PIN: 1234. Asked again after 5 minutes idle.')}</small></p><a href="#earnings" data-act="forgotPin">${T('Forgot PIN?')}</a></div>`;
+  }
+  const data = {day: {v:5, s:72000, l:'Sat 12 Dec'}, week: {v:23, s:322000, l:'6 – 12 Dec'}, month: {v:46, s:644000, l:'December 2026'}}[S.ui.eper];
+  return `<div class="row between"><div class="tabs">${['day', 'week', 'month'].map(k => `<button class="tab ${S.ui.eper === k ? 'on' : ''}" data-act="eper" data-arg="${k}">${T(k[0].toUpperCase() + k.slice(1))}</button>`).join('')}</div>
+      <button class="btn" data-act="pinLock">${T('Lock')}</button></div>
+    <div class="tiles"><div class="tile"><small>${T(data.l)}</small><b>${data.v}</b><small>${T('visits')}</small></div><div class="tile big"><small>${T('My share')} (20%)</small><b>${money(data.s)}</b><small>${T('EGP')}</small></div></div>
+    <div class="card scroll"><h2>${T('Per day')}</h2><table class="tbl"><thead><tr><th>${T('Day')}</th><th class="num">${T('Visits')}</th><th class="num">${T('My share')}</th></tr></thead><tbody>
+      ${[['12 Dec', 5, 72000], ['11 Dec', 6, 81000], ['10 Dec', 4, 56000], ['09 Dec', 5, 70000], ['08 Dec', 3, 43000]].map(r => `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${money(r[2])}</td></tr>`).join('')}</tbody></table>
+      <p class="muted mt"><small>${T('Only your visits and your own share — not the clinic\'s revenue.')}</small></p></div>`;
+}
+
+/* ---------- W-13 visit fee ---------- */
+function feeCtx(){
+  let a = A(S.ui.feeAppt); if (!a) { a = A('a20'); S.ui.feeAppt = 'a20'; }
+  const p = P(a.pid), d = D(a.doc);
+  if (S.ui.discFor !== a.id){ S.ui.discFor = a.id; S.ui.discs = a.apology ? [{type:'Apology', pct:50, reason:'Doctor was late'}] : []; S.ui.fins = p.ins ? 'yes' : 'no'; S.ui.fco = p.ins || 'misr'; S.ui.collectBal = false; S.ui.ex = []; S.ui.xnext = false; }
+  return {a, p, d};
+}
+function insCalc(price){
+  const lines = []; let share = price;
+  if (S.ui.fins === 'yes'){ const co = INS(S.ui.fco); const disc = Math.round(price * co.disc / 100), after = price - disc, insr = Math.round(after * co.cov / 100);
+    lines.push([`${T('Insurance discount')} ${co.disc}%`, -disc], [T('Price after insurance discount'), after, true], [`${T('Paid by insurer')} (${co.cov}%)`, -insr]); share = after - insr; }
+  return {lines, share};
+}
+function scFee(){
+  const {a, p, d} = feeCtx(); def('fmethod', 'cash'); def('dtype', 'New patient'); def('dpct', ''); def('dreason', '');
+  const price = S.prices[d.field][a.type], ic = insCalc(price);
+  let amt = ic.share; const dl = S.ui.discs.map((x, i) => { const v = Math.round(amt * x.pct / 100); amt -= v; return [`${T(x.type)} ${x.pct}% — ${esc(T(x.reason))}`, -v, false, i]; });
+  const total = amt + (S.ui.collectBal ? (p.balance || 0) : 0);
+  const pct = +S.ui.dpct, okD = pct >= 1 && pct <= 50 && S.ui.dreason.trim();
+  return `<div class="card"><div class="row between"><b style="font-size:17px">${pname(p)} · ${T(d.name)} · ${T(TYPES[a.type].label)}</b><button class="btn ghost" data-act="go" data-arg="today">${T('Today')}</button></div>
+    <div class="row mt"><span>${T('Insured')}</span>${radio('fins', 'no', T('No'))}${radio('fins', 'yes', T('Yes'))}${S.ui.fins === 'yes' ? sel('fco', S.insurers.filter(i => i.active).map(i => [i.id, T(i.name) + ' — ' + i.cov + '%'])) + `<small class="muted">${T('coverage set by the owner')}</small>` : ''}</div></div>
+  <div class="card scroll"><table class="tbl"><tbody>
+    <tr><td>${T('Price on booking date')}</td><td class="num">${money(price)}</td><td></td></tr>
+    ${ic.lines.map(l => `<tr><td>${l[0]}</td><td class="num" ${l[2] ? 'style="font-weight:700"' : ''}>${l[1] < 0 ? '− ' + money(-l[1]) : money(l[1])}</td><td></td></tr>`).join('')}
+    <tr><td><b>${T('Patient share')}</b></td><td class="num"><b>${money(ic.share)}</b></td><td></td></tr>
+    ${dl.map(l => `<tr><td>${l[0]}</td><td class="num">− ${money(-l[1])}</td><td><button class="btn ghost" data-act="rmDisc" data-arg="${l[3]}" aria-label="${T('Remove')}">✕</button></td></tr>`).join('')}
+    ${S.ui.collectBal ? `<tr><td>${T('Earlier balance')}</td><td class="num">${money(p.balance)}</td><td></td></tr>` : ''}
+    <tr class="total"><td>${T('TO PAY NOW (in full)')}</td><td class="num">${egp(total)}</td><td></td></tr></tbody></table></div>
+  <div class="card"><h2>${T('Add discount')}</h2><div class="row">${field(T('Type'), sel('dtype', [['New patient', T('New patient')], ['Apology', T('Apology')], ['Other', T('Other')]]))}
+    ${field(T('Percent (up to 50)'), inp('dpct', 'type="number" min="1" max="50" style="width:110px"'))}${field(`${T('Reason')} <small>(${T('required')})</small>`, inp('dreason', 'autocomplete="off"'))}</div>
+    <div class="row end"><button class="btn" data-act="addDisc" ${okD ? '' : 'disabled'}>+ ${T('Add discount')}</button></div>
+    <small class="muted">${T('Several discounts are applied one after another, each on the amount left.')}</small></div>
+  <div class="card"><div class="field"><label>${T('Method')}</label><div class="row">${radio('fmethod', 'cash', T('Cash'))}${radio('fmethod', 'card', T('Card'))}${radio('fmethod', 'bank', T('Bank transfer'))}</div></div>
+    ${p.balance ? `<div class="alert warn">⚠ ${T('Earlier balance')}: ${egp(p.balance)} ${T('due today')}<button class="btn" data-act="toggleBal">${S.ui.collectBal ? T('Do not collect now') : T('Collect balance')}</button></div>` : ''}
+    <div class="row end"><button class="btn" data-act="openExtras" data-arg="${a.id}">${T('Extra charges')}</button><button class="btn primary" data-act="payFee" data-arg="${total}">${T('Pay and print receipt')}</button></div>
+    <small class="muted">${T('The visit fee is paid in full; only extra charges can be split.')}</small></div>`;
+}
+
+/* ---------- W-14 extras ---------- */
+function scExtras(){
+  const {a, p, d} = feeCtx(); def('xsel', '0'); def('xmode', 'full'); def('xnow', '');
+  const sub = S.ui.ex.reduce((s, i) => s + S.services[i].p, 0), ic = insCalc(sub), total = ic.share;
+  const min = Math.ceil(total / 2), now = S.ui.xnow === '' ? min : toP(S.ui.xnow);
+  const okSplit = S.ui.xmode === 'full' || (now >= min && now <= total && S.ui.xnext);
+  return `<div class="card"><b style="font-size:17px">${T('Extra charges')} — ${pname(p)} · ${T('from')} ${T(d.name)}${T('\'s list')}</b>
+    <div class="row mt">${sel('xsel', S.services.map((s, i) => [i, T(s.n) + ' — ' + money(s.p)]))}<button class="btn" data-act="addEx">+ ${T('Service')}</button></div>
+    <table class="tbl mt"><tbody>${S.ui.ex.map((i, k) => `<tr><td>${T(S.services[i].n)}</td><td class="num">${money(S.services[i].p)}</td><td><button class="btn ghost" data-act="rmEx" data-arg="${k}" aria-label="${T('Remove')}">✕</button></td></tr>`).join('') || `<tr><td class="muted">${T('No service added yet.')}</td></tr>`}
+      ${ic.lines.map(l => `<tr><td>${l[0]}</td><td class="num">${l[1] < 0 ? '− ' + money(-l[1]) : money(l[1])}</td><td></td></tr>`).join('')}
+      <tr class="total"><td>${T('TOTAL EXTRAS FOR PATIENT')}</td><td class="num">${egp(total)}</td><td></td></tr></tbody></table></div>
+  <div class="card"><div class="row">${radio('xmode', 'full', T('Pay in full'))}${radio('xmode', 'split', T('Split'))}</div>
+    ${S.ui.xmode === 'split' ? `<div class="mt">${field(`${T('Pay now')} (${T('at least')} ${money(min)} = 50%)`, inp('xnow', `type="number" min="0" step="0.01" placeholder="${money(min)}" style="width:160px"`))}
+      <div class="row">${S.ui.xnext ? `<span class="st completed">${T('Next appointment booked')}</span> <span>${T('Rest due there')}: ${egp(total - now)}</span>` : `<span>${T('Next appointment: none booked')}</span><button class="btn" data-act="xBookNext">${T('Book next appointment')}</button>`}</div>
+      ${!S.ui.xnext ? `<div class="alert warn mt">⚠ ${T('Split needs a booked next appointment. The rest is due there, at most 1 year later.')}</div>` : ''}
+      ${now < min ? `<div class="alert danger mt">${T('Pay now must be at least 50%.')}</div>` : ''}</div>` : ''}
+    <div class="row end mt"><button class="btn primary" data-act="payEx" ${total && okSplit ? '' : 'disabled'}>${T('Pay and print receipt')}</button></div></div>`;
+}
+
+/* ---------- W-15 refund ---------- */
+function scRefund(){
+  def('rmode', 'refund'); def('rfreason', ''); def('rnew', '70.00'); def('rmeth', 'cash');
+  const isRA = S.role === 'ra', ok = isRA && S.ui.rfreason.trim();
+  return `${!isRA ? `<div class="alert warn">${T('Receptionist Admin only. Switch the role at the top to Salma.')}</div>` : ''}
+  <div class="card"><b>${T('Payment')} #R-2026-01842 · 70.00 ${T('EGP')} ${T('cash')} · 12 Dec 16:05 · ${T('by')} ${T('Nour')}</b>
+    <div class="row mt">${radio('rmode', 'refund', T('Refund'))}${radio('rmode', 'correct', T('Correct amount or method'))}</div>
+    ${S.ui.rmode === 'correct' ? `<div class="row mt">${field(T('Correct amount'), inp('rnew', 'type="number" step="0.01" style="width:140px"'))}${field(T('Method'), sel('rmeth', [['cash', T('Cash')], ['card', T('Card')], ['bank', T('Bank transfer')]]))}</div>` : ''}
+    ${field(`${T('Reason')} <small>(${T('required')})</small>`, inp('rfreason', `autocomplete="off" placeholder="${T('e.g. patient left without being seen')}"`))}
+    <div class="row end"><button class="btn" data-act="go" data-arg="today">${T('Cancel')}</button><button class="btn primary" data-act="doRefund" ${ok ? '' : 'disabled'}>${S.ui.rmode === 'refund' ? T('Refund and print') : T('Save correction')}</button></div>
+    <p class="muted"><small>${T('The original payment stays; the refund or correction is a new line in the audit trail.')}</small></p></div>
+  ${S.refundLines.length ? `<div class="card"><h2>${T('New lines')}</h2><ul>${S.refundLines.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}`;
+}
+
+/* ---------- W-16 cash ---------- */
+function scCash(){
+  def('cnt', ''); def('creason', '');
+  const c = S.cash || (S.cash = {cash:425000, card:210000, bank:60000, refunds:7000, disc:52000, discN:8, insurers:336000, balances:90000});
+  const expected = c.cash - c.refunds, counted = S.ui.cnt === '' ? null : toP(S.ui.cnt), diff = counted == null ? 0 : counted - expected;
+  const canCount = S.role === 'rec' || S.role === 'ra', canSave = canCount && counted != null && (!diff || S.ui.creason.trim());
+  const tile = (l, v, cls = '') => `<div class="tile ${cls}"><small>${T(l)}</small><b>${v}</b></div>`;
+  return `<p class="muted">${T(DAYS[0])} · ${T('Main branch')}</p>
+  <div class="tiles">${tile('Cash', money(c.cash))}${tile('Card', money(c.card))}${tile('Bank transfer', money(c.bank))}${tile('Refunds', '− ' + money(c.refunds))}
+    ${tile('Discounts', money(c.disc) + ` <small>(${c.discN})</small>`)}${tile('Insurers owe', money(c.insurers))}${tile('New balances', money(c.balances))}</div>
+  <div class="card"><h2>${T('Cash count')}</h2><table class="tbl"><tbody>
+    <tr><td>${T('Expected cash in drawer')}</td><td class="num"><b>${money(expected)}</b></td></tr>
+    <tr><td>${T('Counted by receptionist')}</td><td class="num">${S.counted != null ? money(S.counted) : inp('cnt', `type="number" step="0.01" style="width:150px" ${canCount ? '' : 'disabled'}`)}</td></tr>
+    ${counted != null || S.counted != null ? `<tr><td>${T('Difference')}</td><td class="num" style="color:${(S.counted != null ? S.counted - expected : diff) ? 'var(--danger)' : 'var(--brand-strong)'}"><b>${money((S.counted != null ? S.counted : counted) - expected)}</b></td></tr>` : ''}</tbody></table>
+    ${S.counted == null ? `${diff ? field(`${T('Reason for the difference')} <small>(${T('required')})</small>`, inp('creason', 'autocomplete="off"')) : ''}
+      ${!canCount ? `<p class="muted">${T('The receptionist counts the drawer. Switch the role to Nour to try it.')}</p>` : ''}
+      <div class="row end"><button class="btn primary" data-act="saveCount" ${canSave ? '' : 'disabled'}>${T('Save count')}</button></div>`
+      : `<div class="alert ok mt">✓ ${T('Count saved by')} ${T(S.countedBy)}.</div>`}</div>
+  <div class="card"><h2>${T('Accountant')}</h2><div class="row">
+    ${S.cashConfirmed ? `<span class="st completed">${T('Received and confirmed')}</span>` : `<button class="btn primary" data-act="confirmCash" ${S.role === 'acc' && S.counted != null ? '' : 'disabled'}>${T('Confirm received')} ${S.counted != null ? money(S.counted) : ''}</button>`}
+    <button class="btn" data-act="export">${T('Export PDF / Excel')}</button></div>
+    ${S.role !== 'acc' ? `<p class="muted mt"><small>${T('Confirming is for the accountant (Mr. Tarek), after the count is saved.')}</small></p>` : ''}</div>`;
+}
+
+/* ---------- W-17 reports ---------- */
+function scReports(){
+  def('rtab', 'revenue'); def('rper', 'month'); def('rbranch', 'all'); def('rdoc', 'all');
+  const tab = (k, l) => `<button class="tab ${S.ui.rtab === k ? 'on' : ''}" data-act="rtab" data-arg="${k}">${T(l)}</button>`;
+  const over = S.balances.filter(b => b.over && b.state === 'open').length;
+  let body = '';
+  if (S.ui.rtab === 'revenue') body = `<table class="tbl"><thead><tr><th>${T('Doctor')}</th><th class="num">${T('Visits')}</th><th class="num">${T('Received')}</th><th class="num">${T('Share %')}</th><th class="num">${T('Share')}</th></tr></thead><tbody>
+    ${[['Dr. Hassan', 150, 6400000], ['Dr. Mona', 82, 4200000], ['Dr. Tamer', 50, 2840000], ['Dr. Karim', 130, 5200000]].map(r => `<tr><td>${T(r[0])}</td><td class="num">${r[1]}</td><td class="num">${money(r[2])}</td><td class="num">20%</td><td class="num">${money(r[2] * .2)}</td></tr>`).join('')}</tbody></table>`;
+  else if (S.ui.rtab === 'visits') body = `<table class="tbl"><thead><tr><th>${T('Field')}</th><th class="num">${T('New')}</th><th class="num">${T('Follow-up')}</th><th class="num">${T('Procedure')}</th><th class="num">${T('No-show')}</th></tr></thead><tbody>
+    ${[['im', 60, 80, 10, 6], ['ortho', 52, 60, 20, 9], ['dent', 40, 45, 45, 4]].map(r => `<tr><td>${T(FIELDS[r[0]])}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td><td class="num">${r[4]}</td></tr>`).join('')}</tbody></table>`;
+  else if (S.ui.rtab === 'balances') body = `<table class="tbl"><thead><tr><th>${T('Patient')}</th><th class="num">${T('Amount')}</th><th>${T('Since')}</th><th></th></tr></thead><tbody>
+    ${S.balances.map((b, i) => `<tr><td>${T(b.name)} ${b.over && b.state === 'open' ? `<span class="st noshow">${T('1 year unpaid')}</span>` : ''}</td><td class="num">${money(b.amt)}</td><td>${b.since}</td>
+      <td>${b.state === 'bad' ? `<span class="st cancelled">${T('Bad debt')}</span>` : b.over ? `<button class="btn" data-act="badDebt" data-arg="${i}" ${S.role === 'acc' ? '' : 'disabled'}>${T('Confirm bad debt')}</button>` : ''}</td></tr>`).join('')}</tbody></table>
+    <p class="muted mt"><small>${T('After 1 year unpaid the accountant is notified; it becomes bad debt only when the accountant confirms.')}</small></p>`;
+  else body = `<table class="tbl"><thead><tr><th>${T('Insurer')}</th><th class="num">${T('Insured visits')}</th><th class="num">${T('Insurer owes')}</th></tr></thead><tbody>
+    ${S.insurers.map((x, i) => `<tr><td>${T(x.name)}</td><td class="num">${[64, 31, 12][i] || 0}</td><td class="num">${money([2240000, 1120000, 300000][i] || 0)}</td></tr>`).join('')}</tbody></table>`;
+  return `<div class="row">${field(T('Period'), sel('rper', [['day', T('Today')], ['week', T('This week')], ['month', T('This month')]]))}${field(T('Branch'), sel('rbranch', [['all', T('All')], ['main', T('Main branch')]]))}
+    ${field(T('Doctor'), sel('rdoc', [['all', T('All')]].concat(S.doctors.map(d => [d.id, T(d.name)]))))}</div>
+  <div class="tiles"><div class="tile big"><small>${T('Visits')}</small><b>412</b></div><div class="tile big"><small>${T('Revenue')}</small><b>186,400.00</b></div><div class="tile big"><small>${T('Outstanding')}</small><b>${money(S.balances.filter(b => b.state === 'open').reduce((s, b) => s + b.amt, 0))}</b></div></div>
+  <div class="tabs">${tab('visits', 'Visits')}${tab('revenue', 'Revenue per doctor')}${tab('balances', 'Balances')}${tab('insurers', 'Insurers')}</div>
+  ${over ? `<div class="alert warn">⚠ ${over} ${T('balance unpaid for 1 year — waiting for the accountant.')}</div>` : ''}
+  <div class="card scroll">${body}<div class="row end mt"><button class="btn" data-act="export">${T('Export PDF / Excel')}</button></div></div>`;
+}
+
+/* ---------- W-18 owner ---------- */
+function scOwner(){
+  def('shpct', '25'); def('shfrom', '2027-02-01'); def('ico', ''); def('icov', '90'); def('idisc', '25'); def('ifrom', '2027-02-01');
+  const isOwn = S.role === 'own';
+  return `${!isOwn ? `<div class="alert warn">${T('Owner only. Switch the role at the top to Dr. Amal.')}</div>` : ''}
+  <div class="card scroll"><h2>${T('Doctors\' share %')}</h2><table class="tbl"><tbody>
+    ${S.doctors.map(d => `<tr><td><b>${T(d.name)}</b></td><td>${d.share}% ${d.next ? `→ <b>${d.next.pct}%</b> ${T('from')} ${d.next.from}` : ''}<br><small class="muted">${T('since')} 01 Jan 2027</small></td>
+      <td>${S.ui.shEdit === d.id ? `<div class="row">${inp('shpct', 'type="number" min="0" max="100" style="width:90px"')} % ${T('from')} ${inp('shfrom', 'type="date"')}<button class="btn primary" data-act="saveShare" data-arg="${d.id}">${T('Save')}</button></div>`
+        : `<button class="btn" data-act="editShare" data-arg="${d.id}" ${isOwn ? '' : 'disabled'}>${T('Change')}</button>`}</td></tr>`).join('')}</tbody></table></div>
+  <div class="card scroll"><h2>${T('Insurance companies')}</h2><table class="tbl"><thead><tr><th>${T('Company')}</th><th class="num">${T('Discount')}</th><th class="num">${T('Coverage')}</th><th>${T('Since')}</th><th>${T('Active')}</th></tr></thead><tbody>
+    ${S.insurers.map(i => `<tr><td><b>${esc(T(i.name))}</b></td><td class="num">${i.disc}%</td><td class="num">${i.cov}%</td><td>${i.since}</td><td>${i.active ? `<span class="st completed">${T('Yes')}</span>` : ''}</td></tr>`).join('')}</tbody></table>
+    <h3>+ ${T('Add company')}</h3><div class="row">${field(T('Name'), inp('ico', 'autocomplete="off"'))}${field(T('Discount %'), inp('idisc', 'type="number" style="width:90px"'))}${field(T('Coverage %'), inp('icov', 'type="number" style="width:90px"'))}${field(T('From'), inp('ifrom', 'type="date"'))}</div>
+    <div class="row end"><button class="btn primary" data-act="addIns" ${isOwn && S.ui.ico.trim() ? '' : 'disabled'}>${T('Save')}</button></div>
+    <p class="muted"><small>${T('Past visits keep the old values.')}</small></p></div>`;
+}
+
+/* ---------- W-19 prices ---------- */
+function scPrices(){
+  def('pfrom', '2027-01-01');
+  if (!S.ui.pr) S.ui.pr = JSON.parse(JSON.stringify(Object.fromEntries(Object.entries(S.prices).map(([f, o]) => [f, Object.fromEntries(Object.entries(o).map(([k, v]) => [k, String(v / 100)]))]))));
+  return `<div class="card"><div class="row between">${field(T('New prices effective from'), inp('pfrom', 'type="date"'))}</div>
+    <div class="scroll"><table class="tbl"><thead><tr><th>${T('Field')}</th><th>${T('New')}</th><th>${T('Follow-up')}</th><th>${T('Procedure')}</th></tr></thead><tbody>
+    ${Object.keys(FIELDS).map(f => `<tr><td><b>${T(FIELDS[f])}</b></td>${['N', 'FU', 'P'].map(k => `<td>${inp(`pr.${f}.${k}`, 'type="number" min="0" style="width:110px"')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="row end mt"><button class="btn primary" data-act="savePrices" ${S.role === 'ra' ? '' : 'disabled'}>${T('Save new prices')}</button></div>
+    <p class="muted"><small>${T('Old prices are kept. A booking keeps the price of its booking date.')}</small></p></div>
+  <div class="card"><h2>${T('Procedures and services')}</h2><div class="chips">${S.services.map(s => `<span class="chip" style="cursor:default">${T(s.n)} · ${money(s.p)}</span>`).join('')}</div>
+    <div class="row mt"><button class="btn" data-act="todo">+ ${T('Procedure')}</button></div></div>`;
+}
+
+/* ---------- W-20 prints ---------- */
+function scPrints(){
+  def('ptab', 'receipt'); def('pdoc', 'hassan');
+  const tab = (k, l) => `<button class="tab ${S.ui.ptab === k ? 'on' : ''}" data-act="ptab" data-arg="${k}">${T(l)}</button>`;
+  let body = '';
+  if (S.ui.ptab === 'receipt'){
+    const r = S.lastReceipt || {no:'R-2026-01842', when:'12 Dec 2026 16:05', by:'Nour', pid:'p1', doc:'mona', type:'N', lines:[['Price', 100000], ['Insurance disc. 30%', -30000], ['Insurer 80%', -56000], ['Apology disc. 50%', -7000]], paid:7000, method:'cash', bal:'Balance due 14 Dec', balAmt:30000};
+    const p = P(r.pid), d = D(r.doc);
+    body = `<div class="receipt" dir="${LANG === 'ar' ? 'rtl' : 'ltr'}"><div class="c"><b>${T('Clinic Name')}</b><br>${T('Main branch')} · 02 1234 5678</div><hr>
+      <div>${T('Receipt')} ${r.no}${r.copy ? ' · ' + T('COPY') : ''}</div><div>${r.when} · ${T(r.by)}</div><hr><div>${pname(p)} ${p.phone}</div><div>${T(d.name)} · ${T(FIELDS[d.field])} · ${T(TYPES[r.type].label)}</div><hr>
+      ${r.lines.map(l => `<div class="l"><span>${esc(T(l[0]))}</span><span>${l[1] < 0 ? '- ' + money(-l[1]) : money(l[1])}</span></div>`).join('')}<hr>
+      <div class="l"><b>${T('PAID')} (${T(r.method)})</b><b>${money(r.paid)}</b></div>${r.balAmt ? `<div class="l"><span>${T(r.bal)}</span><span>${money(r.balAmt)}</span></div>` : ''}<hr>
+      <div class="c">${T('Thank you — get well')}</div></div><p class="muted mt" style="text-align:center"><small>${T('80 mm receipt printer. Reprints are marked "COPY".')}</small></p>`;
+  } else if (S.ui.ptab === 'consent'){
+    body = `<div class="a4"><h2 style="text-align:center">${T('Clinic Name')}</h2><h3 style="text-align:center">${T('Patient data consent')}</h3>
+      <p>${T('Patient name')}: ____________________ &nbsp; ${T('Phone')}: ______________</p>
+      <p>${T('The clinic stores your name, phone number, visits and payments to book and run your visits. Medical notes are not stored in this system.')}</p>
+      <p>${T('Under the Egyptian Personal Data Protection Law you can ask to see, correct or delete your data at reception.')}</p>
+      <p>${T('Wording to be checked by the clinic\'s legal adviser.')}</p><p style="margin-top:40px">${T('Date')}: ____________ &nbsp; ${T('Patient signature')}: ____________________</p></div>`;
+  } else {
+    const d = D(S.ui.pdoc), list = S.appts.filter(a => a.doc === d.id && a.day === 0 && !DEAD(a)).sort((x, y) => x.t - y.t);
+    body = `<div class="row" style="margin-bottom:12px">${field(T('Doctor'), sel('pdoc', S.doctors.map(x => [x.id, T(x.name)])))}</div>
+      <div class="a4"><b>${T('Paper fallback list')} · ${T(d.name)} · ${T(DAYS[0])}</b><p><small>${T('Printed every morning. Use it if the internet is down; enter it in the system when it is back.')}</small></p>
+      <table><thead><tr><th>${T('Time')}</th><th>${T('Patient')}</th><th>${T('Phone')}</th><th>${T('Type')}</th><th>${T('Arrived')}</th><th>${T('Completed')}</th><th>${T('Notes')}</th></tr></thead><tbody>
+      ${list.map(a => `<tr><td>${tm(a.t)}</td><td>${pname(P(a.pid))}</td><td>${P(a.pid).phone}</td><td>${T(a.type)}</td><td></td><td></td><td></td></tr>`).join('')}</tbody></table></div>`;
+  }
+  return `<div class="tabs">${tab('receipt', 'Receipt (80 mm)')}${tab('consent', 'Consent form (A4)')}${tab('paper', 'Paper fallback list (A4)')}</div>${body}
+    <div class="row end mt"><button class="btn primary" data-act="print">${T('Print')}</button></div>`;
+}
+
+/* ---------- actions ---------- */
+const hist = (a, txt) => a.hist.push('12 Dec ' + tm(NOW) + ' — ' + txt);
+const ACT = {
+  go: r => go(r),
+  open: r => { const s = SCREENS[r]; if (s.role) S.role = s.role;
+    if (r === 'appointment' && !A(S.ui.appt)) S.ui.appt = 'a10';
+    if (r === 'checkin'){ const a = A(S.ui.appt); if (!a || a.status !== 'booked') S.ui.appt = A('a11').status === 'booked' ? 'a11' : (S.appts.find(x => x.day === 0 && x.status === 'booked') || {}).id; }
+    if (r === 'book' && !P(S.ui.bookPid)) S.ui.bookPid = 'p1';
+    go(r); },
+  task: id => { S = SEED(); S.ui = {};
+    if (id === 'T1'){ S.role = 'rec'; go('today'); toast(T('T1: press + Book, find Mariam Adel and book Orthopedics tomorrow.')); }
+    if (id === 'T2'){ S.role = 'rec'; go('today'); toast(T('T2: press + Walk-in and add a new patient.')); }
+    if (id === 'T3'){ S.role = 'rec'; go('today'); toast(T('T3: open the call list from the yellow bar.')); }
+    if (id === 'T4'){ S.role = 'rec'; go('today'); toast(T('T4: find Laila Fathy in Dr. Karim\'s column.')); }
+    if (id === 'T5'){ // 22:00: everything handled except 1 visit not marked completed and 2 patients who never came
+      S.role = 'ra'; S.calls.forEach(c => { c.state = 'resolved'; c.text = T('Rescheduled to') + ' ' + T(DAYS[1]); A(c.appt).day = 1; });
+      S.appts.filter(a => a.day === 0 && !DEAD(a)).forEach(a => { if (a.id === 'a2') return; if (a.id === 'a4' || a.id === 'a13') a.status = 'booked'; else a.status = 'completed'; });
+      S.doctors.forEach(d => { d.inRoom = null; d.late = 0; });
+      go('eod'); toast(T('T5: it is 22:00. Review the tabs, then close the day.')); } },
+  lang: () => { LANG = LANG === 'en' ? 'ar' : 'en'; },
+  theme: () => { const h = document.documentElement; h.dataset.theme = h.dataset.theme === 'dark' ? 'light' : 'dark'; },
+  reset: () => { S = SEED(); toast(T('Sample data reset.')); },
+  closeModal: () => { S.modal = null; },
+  todo: () => toast(T('Not part of this prototype.')),
+  export: () => toast(T('Export is simulated in the prototype.')),
+  print: () => toast(T('Printing is not available in the prototype.')),
+  forgot: () => toast(T('A reset link is sent to the email (simulated).')),
+  demoUser: e => { S.ui.email = e + '@clinic.example'; S.ui.pwd = 'demo'; },
+  signin: () => {
+    if (!String(S.ui.pwd || '').trim() || !String(S.ui.email || '').includes('@')){ S.ui.loginErr = true; S.ui.tries = (S.ui.tries || 0) + 1; return; }
+    const map = {nour:'rec', salma:'ra', hassan:'doc', tarek:'acc', amal:'own'};
+    S.role = map[S.ui.email.split('@')[0].toLowerCase()] || 'rec'; S.ui.loginErr = false; S.ui.tries = 0;
+    go(ROLES[S.role].nav[0]); toast(T('Signed in as') + ' ' + T(ME())); },
+  startBook: w => { S.ui.walkin = w === 'walkin'; S.ui.prefill = null; S.ui.resched = null; S.ui.newp = false; S.ui.pid = null; S.ui.q = ''; go('patients'); },
+  bookFree: arg => { const [doc, t] = arg.split('|'); S.ui.prefill = {doc, t: +t}; S.ui.walkin = false; S.ui.resched = null; S.ui.newp = false; S.ui.pid = null; S.ui.q = ''; go('patients'); },
+  openAppt: id => { S.ui.appt = id; go('appointment'); },
+  openCheckin: id => { S.ui.appt = id; S.ui.signed = false; go('checkin'); },
+  openFee: id => { S.ui.feeAppt = id; go('fee'); },
+  openExtras: id => { S.ui.feeAppt = id; go('extras'); },
+  newPatient: () => { S.ui.newp = true; S.ui.np_name = undefined; S.ui.np_phone = undefined; S.ui.np_consent = false; },
+  cancelNew: () => { S.ui.newp = false; },
+  savePatient: () => { const id = nid('p'); const ph = digits(S.ui.np_phone);
+    S.patients.push({id, name: S.ui.np_name.trim(), phone: ph.slice(0, 4) + ' ' + ph.slice(4, 7) + ' ' + ph.slice(7), ins: S.ui.np_ins === 'yes' ? S.ui.np_co : null, last:'—', consent:false, consentChannel: S.ui.np_ch});
+    S.ui.pid = id; S.ui.newp = false; toast(T('Patient saved. Verbal consent recorded.')); ACT.continueBook(); },
+  continueBook: () => { const pf = S.ui.prefill; S.ui.bookPid = S.ui.pid; S.ui.resched = null; S.ui.conflict = null; S.ui.bday = 0;
+    if (pf){ S.ui.bmode = 'doctor'; S.ui.bdoc = pf.doc; S.ui.bfield = D(pf.doc).field; S.ui.btype = 'N'; S.ui.slot = freeSlots(pf.doc, 0, 30).includes(pf.t) ? {doc: pf.doc, t: pf.t} : null; }
+    else { S.ui.bmode = 'field'; S.ui.slot = null; if (S.ui.walkin) S.ui.bday = 0; }
+    go('book'); },
+  day: d => { S.ui.bday = Math.min(6, Math.max(0, +S.ui.bday + +d)); S.ui.slot = null; S.ui.conflict = null; },
+  setDay: d => { S.ui.bday = +d; S.ui.slot = null; S.ui.conflict = null; },
+  pickSlot: arg => { const [doc, t] = arg.split('|'); S.ui.slot = {doc, t: +t}; S.ui.conflict = null; },
+  copyWA: txt => { try { navigator.clipboard.writeText(txt).catch(() => {}); } catch (e) {} toast(T('Copied') + ': ' + esc(txt)); },
+  doBook: () => {
+    const sl = S.ui.slot, day = +S.ui.bday, dur = bookDur(); if (!sl) return;
+    if (!S.conflictDone && sl.t === 18 * 60){ // simulate: another receptionist took this time a moment ago
+      S.conflictDone = true; S.appts.push(Object.assign(ap(nid('a'), 'p15', sl.doc, day, '18:00', 'N', 'booked'), {hist:['12 Dec 16:19 — Booked by Ahmed']}));
+      S.ui.conflict = sl.t; S.ui.slot = null; return; }
+    const re = S.ui.resched && A(S.ui.resched);
+    if (re){
+      const was = `${T(D(re.doc).name)} ${T(DAYS[re.day])} ${tm(re.t)}`;
+      Object.assign(re, {doc: sl.doc, t: sl.t, day, dur, type: S.ui.btype, status:'booked'});
+      hist(re, `Rescheduled ${was} → ${D(sl.doc).name} ${DAYS[day]} ${tm(sl.t)} by ${ME()}`);
+      const c = S.calls.find(x => x.appt === re.id && x.state !== 'resolved'); if (c){ c.state = 'resolved'; c.text = `${T('Rescheduled to')} ${T(DAYS[day])} ${tm(sl.t)}`; }
+      if (D(re.doc).inRoom === re.id) D(re.doc).inRoom = null;
+      S.ui.resched = null; S.ui.appt = re.id; toast(T('Saved') + ': ' + T(D(sl.doc).name) + ' · ' + T(DAYS[day]) + ' · ' + tm(sl.t));
+      go(S.ui.backTo || 'appointment'); S.ui.backTo = null; return; }
+    const id = nid('a');
+    S.appts.push(Object.assign(ap(id, S.ui.bookPid, sl.doc, day, tm(sl.t), S.ui.btype, 'booked'), {dur, hist:['12 Dec ' + tm(NOW) + ' — Booked by ' + ME() + (S.ui.walkin ? ' (walk-in)' : '')]}));
+    S.ui.appt = id; S.ui.slot = null; toast(T('Booked') + ': ' + T(D(sl.doc).name) + ' · ' + T(DAYS[day]) + ' · ' + tm(sl.t));
+    if (S.ui.walkin){ S.ui.signed = false; go('checkin'); } else go('appointment'); },
+  resched: id => { const a = A(id); Object.assign(S.ui, {resched:id, bookPid:a.pid, bmode:'doctor', bdoc:a.doc, bfield:D(a.doc).field, btype:a.type, bday:a.day, slot:null, conflict:null, walkin:false}); go('book'); },
+  moveDoc: id => { ACT.resched(id); S.ui.bmode = 'field'; S.ui.bday = A(id).day; },
+  askCancel: id => { S.ui.mreason = ''; S.modal = {title: T('Cancel this appointment?'), html: '', ok: T('Cancel appointment'), act:'doCancel', arg:id, need:'mreason', danger:true}; },
+  doCancel: id => { const a = A(id); a.status = 'cancelled'; hist(a, `Cancelled by ${ME()}: ${S.ui.mreason}`); S.modal = null;
+    const c = S.calls.find(x => x.appt === id && x.state !== 'resolved'); if (c){ c.state = 'resolved'; c.text = T('Cancelled'); } toast(T('Appointment cancelled.')); },
+  askUndo: id => { S.ui.mreason = ''; S.modal = {title: T('Undo completed?'), html: `<p>${T('The visit goes back to ARRIVED. This is recorded in the audit trail.')}</p>`, ok: T('Undo completed'), act:'doUndo', arg:id, need:'mreason', danger:true}; },
+  doUndo: id => { const a = A(id); a.status = 'arrived'; hist(a, `Completed undone by ${ME()}: ${S.ui.mreason}`); S.modal = null; toast(T('Visit is ARRIVED again.')); },
+  printConsent: () => { S.ui.ptab = 'consent'; toast(T('Consent form sent to the printer (simulated).')); },
+  doCheckin: arg => { const a = A(S.ui.appt), p = P(a.pid); a.status = 'arrived'; if (S.ui.signed) p.consent = true; hist(a, 'Checked in by ' + ME() + (S.ui.signed ? ' · consent form signed' : ''));
+    S.ui.signed = false; toast(pname(p) + ' ' + T('checked in.')); if (arg === 'fee'){ S.ui.feeAppt = a.id; go('fee'); } else go('today'); },
+  saveEvent: () => { const d = D(S.ui.ldoc), type = S.ui.ltype; let aff;
+    const live = S.appts.filter(a => a.doc === d.id && a.day === 0 && (a.status === 'booked' || a.status === 'arrived'));
+    if (type === 'late'){ d.late = mn(S.ui.luntil); aff = live.filter(a => a.t < d.late); }
+    else if (type === 'early'){ d.early = mn(S.ui.lfrom); aff = live.filter(a => a.t + a.dur > d.early); }
+    else { d.absent = true; d.inRoom = null; aff = live; }
+    let n = 0; aff.forEach(a => { if (!S.calls.some(c => c.appt === a.id && c.state !== 'resolved')){ S.calls.push({id: nid('c'), appt: a.id, state:'open'}); n++; } });
+    toast(`${T(d.name)}: ${n} ${T('appointments added to the call list.')}`); },
+  mvPick: arg => { const [c, doc, t] = arg.split('|'); setUI('mv.' + c, {doc, t: +t}); },
+  doMove: cid => { const c = S.calls.find(x => x.id === cid), a = A(c.appt), pick = getUI('mv.' + cid), from = D(a.doc).name;
+    if (D(a.doc).inRoom === a.id) D(a.doc).inRoom = null;
+    a.doc = pick.doc; a.t = pick.t; a.apology = true; hist(a, `Moved from ${from} to ${D(pick.doc).name} ${tm(pick.t)} by ${ME()} (patient agreed)`);
+    c.state = 'resolved'; c.text = `${T('Moved to')} ${T(D(pick.doc).name)} ${tm(pick.t)}`; toast(T('Moved. Tell the patient the new time.')); },
+  callResched: cid => { const c = S.calls.find(x => x.id === cid); ACT.resched(c.appt); S.ui.bday = 1; S.ui.backTo = 'late'; },
+  notReached: cid => { S.calls.find(x => x.id === cid).state = 'notreached'; toast(T('Kept open. It shows again at the end of the day.')); },
+  eodTab: k => { S.ui.eodTab = k; },
+  eodDone: id => { const a = A(id); a.status = 'completed'; hist(a, `Completed by ${ME()} on the doctor's confirmation`); if (D(a.doc).inRoom === id) D(a.doc).inRoom = null; },
+  askLeft: id => { S.ui.mreason = 'Left without being seen'; S.modal = {title: T('Left without being seen?'), html: `<p>${T('The appointment is cancelled with this reason. R2: the visit fee is refunded.')}</p>`, ok: T('Confirm'), act:'doLeft', arg:id, need:'mreason', danger:true}; },
+  doLeft: id => { const a = A(id); a.status = 'cancelled'; hist(a, `Cancelled by ${ME()}: ${S.ui.mreason}`); if (D(a.doc).inRoom === id) D(a.doc).inRoom = null; S.modal = null; },
+  markNoShow: () => { const list = eodCounts().nci.filter(a => getUI('ns.' + a.id) !== false);
+    list.forEach(a => { a.status = 'noshow'; hist(a, 'Marked No-show by ' + ME()); const c = S.calls.find(x => x.appt === a.id && x.state !== 'resolved'); if (c){ c.state = 'resolved'; c.text = T('No-show'); } });
+    toast(list.length + ' ' + T('marked as No-show.')); },
+  closeDay: () => { S.closed = true; toast(T('The day is closed.')); },
+  schRemove: i => { S.ui.draft[+i] = null; },
+  schAdd: i => { S.ui.draft[+i] = {s:'16:00', e:'22:00', b:'19:00'}; },
+  schReset: () => { S.ui.draft = null; },
+  schSave: () => { const d = D(S.ui.sdoc); d.week = S.ui.draft.map(x => x ? {...x} : null); S.ui.draft = null; toast(T('Schedule saved.')); },
+  leave: () => { S.ui.ldoc = S.ui.sdoc; S.ui.ltype = 'leave'; go('late'); },
+  saveReduced: () => { S.ui.rreason = ''; toast(T('Reduced week saved for one week.')); },
+  newUser: () => { S.ui.newu = true; S.ui.nu_name = ''; S.ui.nu_email = ''; },
+  cancelUser: () => { S.ui.newu = false; },
+  createUser: () => { S.users.push({name: S.ui.nu_name.trim(), email: S.ui.nu_email.trim(), role: S.ui.nu_role, field: S.ui.nu_role === 'doc' ? S.ui.nu_field : '', active:true}); S.ui.newu = false; toast(T('Account created. Email with a link to set the password sent (simulated).')); },
+  toggleUser: i => { const u = S.users[+i]; u.active = !u.active; toast(esc(T(u.name)) + ': ' + (u.active ? T('active') : T('deactivated'))); },
+  askDone: id => { const p = P(A(id).pid); S.modal = {title: T('Mark') + ' ' + pname(p) + ' ' + T('as completed?'), html: `<p>${T('Reception will see that you are free.')}</p><p class="muted">${T('You cannot undo this. Only the Receptionist Admin can.')}</p>`, ok: T('Visit completed'), act:'doDone', arg:id}; },
+  doDone: id => { const a = A(id); a.status = 'completed'; hist(a, 'Completed by ' + ME()); D(a.doc).inRoom = null; S.modal = null; toast(T('Done. Reception sees you are free.')); },
+  pin: k => { if (k === 'del'){ S.ui.pin = S.ui.pin.slice(0, -1); return; } if (S.ui.pin.length >= 4) return; S.ui.pin += k;
+    if (S.ui.pin.length === 4){ if (S.ui.pin === '1234'){ S.ui.pinOk = true; S.ui.ptries = 0; } else { S.ui.ptries++; } S.ui.pin = ''; } },
+  pinLock: () => { S.ui.pinOk = false; },
+  pinReset: () => { S.ui.ptries = 0; },
+  forgotPin: () => toast(T('Reset with your password and a code sent to your email (simulated).')),
+  eper: k => { S.ui.eper = k; },
+  addDisc: () => { S.ui.discs.push({type: S.ui.dtype, pct: +S.ui.dpct, reason: S.ui.dreason.trim()}); S.ui.dpct = ''; S.ui.dreason = ''; },
+  rmDisc: i => { S.ui.discs.splice(+i, 1); },
+  toggleBal: () => { S.ui.collectBal = !S.ui.collectBal; },
+  payFee: total => { const {a, p, d} = feeCtx(), price = S.prices[d.field][a.type], ic = insCalc(price);
+    let amt = ic.share; const lines = [['Price', price]].concat(ic.lines.filter(l => !l[2]).map(l => [l[0], l[1]]), S.ui.discs.map(x => { const v = Math.round(amt * x.pct / 100); amt -= v; return [`${x.type} disc. ${x.pct}%`, -v]; }));
+    if (S.ui.collectBal) lines.push(['Earlier balance', p.balance]);
+    S.lastReceipt = {no:'R-2026-0' + (1843 + seq), when:'12 Dec 2026 ' + tm(NOW), by: ME(), pid:p.id, doc:d.id, type:a.type, lines, paid:+total, method:S.ui.fmethod, bal:'', balAmt:0};
+    if (S.ui.collectBal){ p.balance = 0; } S.ui.ptab = 'receipt'; toast(T('Paid. Receipt printed.')); go('prints'); },
+  addEx: () => { S.ui.ex.push(+S.ui.xsel); },
+  rmEx: k => { S.ui.ex.splice(+k, 1); },
+  xBookNext: () => { S.ui.xnext = true; toast(T('In the real system this opens booking (W-04) and comes back here.')); },
+  payEx: () => { toast(S.ui.xmode === 'split' ? T('Paid now. The rest is due at the next appointment.') : T('Paid. Receipt printed.')); S.ui.ex = []; },
+  doRefund: () => { S.refundLines.push(S.ui.rmode === 'refund' ? `Refund −70.00 EGP · ${S.ui.rfreason} · by ${ME()}` : `Correction 70.00 → ${S.ui.rnew} EGP (${S.ui.rmeth}) · ${S.ui.rfreason} · by ${ME()}`); S.ui.rfreason = ''; toast(T('Saved. The original payment is kept.')); },
+  saveCount: () => { S.counted = toP(S.ui.cnt); S.countedBy = ME(); toast(T('Count saved.')); },
+  confirmCash: () => { S.cashConfirmed = true; toast(T('Cash confirmed by the accountant.')); },
+  rtab: k => { S.ui.rtab = k; },
+  badDebt: i => { S.balances[+i].state = 'bad'; toast(T('Recorded as bad debt.')); },
+  editShare: id => { S.ui.shEdit = id; },
+  saveShare: id => { D(id).next = {pct: +S.ui.shpct, from: S.ui.shfrom}; S.ui.shEdit = null; toast(T('New share saved. Past visits keep the old share.')); },
+  addIns: () => { S.insurers.push({id: nid('i'), name: S.ui.ico.trim(), disc: +S.ui.idisc, cov: +S.ui.icov, since: S.ui.ifrom, active:true}); S.ui.ico = ''; toast(T('Insurance company added.')); },
+  savePrices: () => { toast(T('New prices saved. Old prices are kept.')); },
+  ptab: k => { S.ui.ptab = k; },
+};
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+  e.preventDefault(); const f = ACT[el.dataset.act]; if (f){ f(el.dataset.arg, el); render(); }
+});
+document.addEventListener('input', e => { const el = e.target; if (!el.dataset || !el.dataset.in || el.type === 'checkbox' || el.type === 'radio' || el.tagName === 'SELECT') return; setUI(el.dataset.in, el.value); render(); });
+document.addEventListener('change', e => { const el = e.target; if (!el.dataset || !el.dataset.in) return; setUI(el.dataset.in, el.type === 'checkbox' ? el.checked : el.value); render(); });
+document.addEventListener('submit', e => { e.preventDefault(); const f = e.target; if (f.dataset.form === 'search'){ const q = f.q.value; ACT.startBook(); S.ui.q = q; render(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.modal){ S.modal = null; render(); } });
+window.addEventListener('hashchange', render);
+if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark';
+
+/* ---------- Arabic ---------- */
+const AR = {
+  'Clinic Name':'اسم العيادة','Main branch':'الفرع الرئيسي','Search patient by phone or name':'ابحث عن مريض بالهاتف أو الاسم','Signed in as':'مسجل الدخول باسم',
+  'Switch role to see other menus':'غيّر الدور لرؤية القوائم الأخرى','Dark / light':'داكن / فاتح','Clickable wireframe':'نموذج تفاعلي','Sample data — nothing is saved.':'بيانات تجريبية — لا يتم حفظ شيء.',
+  'All screens and tasks':'كل الشاشات والمهام','Reset sample data':'إعادة البيانات التجريبية','Menu':'القائمة','Back':'رجوع','Reason':'السبب','required':'مطلوب',
+  'Nour':'نور','Salma':'سلمى','Ahmed':'أحمد','Dr. Hassan':'د. حسن','Dr. Mona':'د. منى','Dr. Tamer':'د. تامر','Dr. Karim':'د. كريم','Mr. Tarek':'أ. طارق','Dr. Amal':'د. أمل',
+  'Receptionist':'موظف استقبال','Receptionist Admin':'مشرف الاستقبال','Doctor':'طبيب','Accountant':'محاسب','Owner':'المالك',
+  'Mariam Adel':'مريم عادل','Adel Mahmoud':'عادل محمود','Youssef Ali':'يوسف علي','Rania Samy':'رانيا سامي','Nadia Fouad':'نادية فؤاد','Omar Saleh':'عمر صالح','Hana Mostafa':'هنا مصطفى',
+  'Ali Nabil':'علي نبيل','Karim Lotfy':'كريم لطفي','Laila Fathy':'ليلى فتحي','Samir Zaki':'سمير زكي','Sara Gamal':'سارة جمال','Mostafa Hamdy':'مصطفى حمدي','Heba Kamal':'هبة كمال','Mahmoud Reda':'محمود رضا',
+  'Today':'اليوم','Book':'حجز','Patients':'المرضى','Doctor late / absent':'تأخر / غياب طبيب','End of day':'نهاية اليوم','Doctors & schedules':'الأطباء والمواعيد','Accounts':'الحسابات',
+  'Price list':'قائمة الأسعار','Refunds':'المرتجعات','Printouts':'المطبوعات','My day':'يومي','My earnings':'أرباحي','Visit fee':'رسوم الكشف','Extras / split':'إضافات / تقسيط',
+  'Daily cash':'الخزينة اليومية','Reports':'التقارير','Share % & insurers':'النسب وشركات التأمين',
+  'Sign in':'تسجيل الدخول','Find or create patient':'بحث عن مريض أو إضافته','Book an appointment':'حجز موعد','Appointment details':'تفاصيل الموعد','Check-in':'تسجيل الحضور',
+  'Doctor late or absent':'تأخر أو غياب طبيب','End-of-day review':'مراجعة نهاية اليوم','Doctor schedule':'جدول الطبيب','Visit fee at check-in':'رسوم الكشف عند الحضور',
+  'Extra charges and split payment':'رسوم إضافية ودفع مقسط','Refund or correct a payment':'استرداد أو تصحيح دفعة',"Doctors' share and insurance companies":'نسبة الأطباء وشركات التأمين',
+  'BOOKED':'محجوز','ARRIVED':'حضر','COMPLETED':'تم الكشف','CANCELLED':'ملغي','NO-SHOW':'لم يحضر','FREE':'متاح','WITH PATIENT':'مع مريض','LATE until':'متأخر حتى','ABSENT':'غائب',
+  'New':'جديد','Follow-up':'متابعة','Procedure':'إجراء','N':'ج','FU':'م','P':'إ','min':'د','EGP':'ج.م',
+  'Internal Medicine':'باطنة','Orthopedics':'عظام','Dentistry':'أسنان',
+  'Sat 12 Dec':'السبت 12 ديسمبر','Sun 13 Dec':'الأحد 13 ديسمبر','Mon 14 Dec':'الاثنين 14 ديسمبر','Tue 15 Dec':'الثلاثاء 15 ديسمبر','Wed 16 Dec':'الأربعاء 16 ديسمبر','Thu 17 Dec':'الخميس 17 ديسمبر','Fri 18 Dec':'الجمعة 18 ديسمبر',
+  'Sat':'السبت','Sun':'الأحد','Mon':'الاثنين','Tue':'الثلاثاء','Wed':'الأربعاء','Thu':'الخميس','Fri':'الجمعة',
+  'Clinic system — clickable wireframes':'نظام العيادة — نماذج شاشات تفاعلية',
+  'Click through the screens the way the staff will use them. Every screen has its ID (W-xx) and the requirements it comes from, so you can trace it back to the SRS. The data is sample data and nothing is saved.':'تنقّل بين الشاشات كما سيستخدمها الموظفون. لكل شاشة رقم (W-xx) والمتطلبات التي جاءت منها، لتتبعها في وثيقة المتطلبات. البيانات تجريبية ولا يُحفظ شيء.',
+  'Open as receptionist':'افتح كموظف استقبال','Start from sign in':'ابدأ من تسجيل الدخول','How to use it':'طريقة الاستخدام',
+  'Use the role menu at the top to see what each user sees (receptionist, admin, doctor, accountant, owner).':'استخدم قائمة الدور في الأعلى لترى ما يراه كل مستخدم (استقبال، مشرف، طبيب، محاسب، مالك).',
+  'Press عربي to see the Arabic, right-to-left layout.':'اضغط English للعودة إلى الإنجليزية.',
+  'R2 screens (payments, reports) come in Release 2; they are here so the whole flow can be checked.':'شاشات R2 (المدفوعات والتقارير) تأتي في الإصدار الثاني؛ موجودة هنا لمراجعة المسار كاملاً.',
+  'Reset sample data at the top brings everything back to the start.':'«إعادة البيانات التجريبية» في الأعلى ترجع كل شيء للبداية.',
+  'Usability tasks':'مهام اختبار سهولة الاستخدام','These are the tasks receptionists try without help in the usability check (User Journeys §5).':'هذه المهام التي يجربها موظفو الاستقبال دون مساعدة في اختبار سهولة الاستخدام (رحلات المستخدم §5).',
+  'Release 1 screens':'شاشات الإصدار الأول','Release 2 screens':'شاشات الإصدار الثاني','Statuses':'الحالات','For':'لـ',
+  'Receptionists':'موظفو الاستقبال','Receptionists, Receptionist Admin':'الاستقبال ومشرف الاستقبال','Receptionist Admin, Owner':'مشرف الاستقبال والمالك','Receptionists, Accountant':'الاستقبال والمحاسب','Accountant, Owner':'المحاسب والمالك','All':'الكل',
+  'Book a returning patient':'حجز لمريض سابق','Register a new walk-in':'تسجيل مريض جديد بدون موعد','Doctor 1 hour late':'طبيب متأخر ساعة','Check in a first visit':'تسجيل حضور زيارة أولى','Close the day':'إغلاق اليوم',
+  'Mariam Adel (0100 123 4567) asks on WhatsApp for any orthopedics doctor tomorrow. Book her and copy the time for WhatsApp.':'مريم عادل (0100 123 4567) تطلب على واتساب أي طبيب عظام غداً. احجز لها وانسخ الموعد لواتساب.',
+  'A new patient walks in and wants Internal Medicine today. Register them (with consent) and book the first free time.':'مريض جديد حضر ويريد الباطنة اليوم. سجّله (مع الموافقة) واحجز أول وقت متاح.',
+  'Dr. Mona is late until 17:00. Four patients are affected; one is already here. Work through the call list.':'د. منى متأخرة حتى 17:00. أربعة مرضى متأثرون؛ واحدة موجودة بالفعل. أنهِ قائمة الاتصال.',
+  'Laila Fathy arrived for Dr. Karim. It is her first visit. Check her in, then take the visit fee (Release 2).':'ليلى فتحي حضرت لـ د. كريم. هذه زيارتها الأولى. سجّل حضورها ثم حصّل رسوم الكشف (الإصدار الثاني).',
+  'It is the end of the day. Some visits were not marked completed and some patients never came. Close the day.':'نهاية اليوم. بعض الزيارات لم تُسجّل كمنتهية وبعض المرضى لم يحضروا. أغلق اليوم.',
+  'Goal: under 60 seconds':'الهدف: أقل من 60 ثانية','Goal: no help needed':'الهدف: بدون مساعدة','Goal: every patient handled':'الهدف: التعامل مع كل مريض','Goal: consent form not missed':'الهدف: عدم نسيان نموذج الموافقة','Goal: day closed correctly':'الهدف: إغلاق اليوم بشكل صحيح',
+  'Start as Nour':'ابدأ كـ نور','Start as Salma':'ابدأ كـ سلمى',
+  'Too many tries. Try again in 15 minutes.':'محاولات كثيرة. حاول بعد 15 دقيقة.','Email or password is wrong':'البريد أو كلمة المرور غير صحيحة','Email':'البريد الإلكتروني','Password':'كلمة المرور','Forgot password?':'نسيت كلمة المرور؟',
+  'Prototype: pick a sample account. Any password works; leave it empty to see the error.':'نموذج: اختر حساباً تجريبياً. أي كلمة مرور تعمل؛ اتركها فارغة لترى رسالة الخطأ.',
+  'call':'اتصل','ALREADY HERE':'موجود بالفعل','owes':'عليه','Owes':'عليه','Not working today':'لا يعمل اليوم','free':'متاح','Break':'استراحة','prototype clock':'ساعة النموذج','Walk-in':'بدون موعد',
+  'The day is closed.':'تم إغلاق اليوم.','appointments are affected by a doctor being late or absent.':'مواعيد متأثرة بتأخر أو غياب طبيب.','Open call list':'افتح قائمة الاتصال',
+  'Click an appointment to open it; click a free row to book that time.':'اضغط على موعد لفتحه؛ اضغط على وقت متاح لحجزه.',
+  'Walk-in: the booking will be for today.':'بدون موعد: الحجز سيكون لليوم.','Booking':'حجز','choose the patient first.':'اختر المريض أولاً.','Find patient (phone or name)':'ابحث عن مريض (هاتف أو اسم)',
+  'e.g. 0100 123 4567 or Mariam':'مثال: 0100 123 4567 أو مريم','Search starts after 3 characters.':'يبدأ البحث بعد 3 أحرف.','patients use this number':'مرضى يستخدمون هذا الرقم','found':'نتيجة',
+  'Insured':'مؤمَّن عليه','No':'لا','Yes':'نعم','Last visit':'آخر زيارة','No patient found. Add a new patient.':'لا يوجد مريض. أضف مريضاً جديداً.','New patient':'مريض جديد','Continue to booking':'متابعة للحجز',
+  'Name':'الاسم','Phone':'الهاتف','11 digits. Several patients may share one number.':'11 رقماً. قد يشترك أكثر من مريض في رقم واحد.','Data consent':'الموافقة على البيانات',
+  'Patient was told their data is stored and agreed':'تم إبلاغ المريض بحفظ بياناته ووافق','Told by':'عن طريق','WhatsApp':'واتساب','Phone call':'مكالمة','At reception':'في الاستقبال',
+  'Required to save. The signed form is collected at the first visit.':'مطلوب للحفظ. يُوقَّع النموذج الورقي في أول زيارة.','Cancel':'إلغاء','Save and book':'حفظ وحجز',
+  'Choose a patient first.':'اختر مريضاً أولاً.','Find patient':'ابحث عن مريض','Reschedule':'تغيير الموعد','Book for':'حجز لـ','Now':'الآن','Change patient':'تغيير المريض','Book by':'الحجز حسب','Field':'التخصص',
+  'Visit type':'نوع الزيارة',"Longer on doctor's request":'أطول بطلب الطبيب','Date':'التاريخ','Previous day':'اليوم السابق','Next day':'اليوم التالي','Tomorrow':'غداً',
+  'Walk-in: today first. Book another day from + Book.':'بدون موعد: اليوم أولاً. للحجز في يوم آخر استخدم + حجز.',
+  'was just booked by another user. Free times are updated. Please choose another time.':'تم حجزه للتو من مستخدم آخر. تم تحديث الأوقات المتاحة. اختر وقتاً آخر.',
+  'Free times':'الأوقات المتاحة','Not working this day':'لا يعمل في هذا اليوم','Absent today':'غائب اليوم','Fully booked':'محجوز بالكامل',
+  'Only times that fit the visit length, inside the schedule and outside breaks, are shown. Overbooking is not possible.':'تظهر فقط الأوقات التي تناسب مدة الزيارة داخل الجدول وخارج الاستراحة. لا يمكن الحجز الزائد.',
+  'Chosen':'المختار','Choose a free time.':'اختر وقتاً متاحاً.','Copy for WhatsApp':'نسخ لواتساب','Save new time':'حفظ الموعد الجديد',
+  'Open an appointment from Today.':'افتح موعداً من شاشة اليوم.','Only on the day of the visit':'في يوم الزيارة فقط','Check in':'تسجيل حضور','Move to other doctor':'نقل لطبيب آخر',
+  'Cancel is not possible: a balance is due at this appointment. Reschedule instead — the balance moves with it.':'لا يمكن الإلغاء: يوجد مبلغ مستحق في هذا الموعد. غيّر الموعد بدلاً من ذلك — المبلغ ينتقل معه.',
+  'Checked in. Waiting for the doctor; the doctor marks the visit completed.':'تم تسجيل الحضور. في انتظار الطبيب؛ الطبيب يسجل انتهاء الكشف.','Extra charges':'رسوم إضافية','Undo completed':'إلغاء «تم الكشف»',
+  'Only the Receptionist Admin can undo a completed visit (with a reason).':'مشرف الاستقبال فقط يمكنه إلغاء «تم الكشف» (مع ذكر السبب).','This appointment is closed.':'هذا الموعد مغلق.',
+  'Balance due at this appointment':'المبلغ المستحق في هذا الموعد','Moved because the doctor was late: apology discount offered at payment.':'نُقل بسبب تأخر الطبيب: خصم اعتذار عند الدفع.',
+  'History':'السجل','From the audit trail.':'من سجل التدقيق.','Back to Today':'رجوع لليوم',
+  'Choose a booked appointment on Today to check in.':'اختر موعداً محجوزاً من شاشة اليوم لتسجيل الحضور.','First visit: consent form not signed yet':'زيارة أولى: لم يُوقَّع نموذج الموافقة بعد',
+  'Print consent form':'طباعة نموذج الموافقة','Signed by patient':'وقّع المريض','Consent form already signed.':'نموذج الموافقة موقَّع.','Arrived':'حضر','min after the appointment time.':'دقيقة بعد موعده.',
+  'Reschedule instead':'غيّر الموعد بدلاً من ذلك','Check in and take visit fee':'تسجيل الحضور وتحصيل الرسوم','Tick "Signed by patient" to check in.':'علِّم «وقّع المريض» لتسجيل الحضور.',
+  'Record':'تسجيل','Doctor':'الطبيب','Type':'النوع','Late until':'متأخر حتى','Leaving early from':'يغادر مبكراً من','Leave (several days)':'إجازة (عدة أيام)','e.g. traffic':'مثال: زحام',
+  'Save and build call list':'حفظ وإنشاء قائمة الاتصال','Call list':'قائمة الاتصال','affected appointments':'مواعيد متأثرة','of':'من','resolved':'تم حلها','No doctor is late or absent today.':'لا يوجد طبيب متأخر أو غائب اليوم.',
+  'RESOLVED':'تم','NOT REACHED — try again':'لم يتم الوصول — أعد المحاولة','OPEN':'مفتوح','Free now in the same field':'متاح الآن في نفس التخصص','Earliest free times in the same field':'أقرب أوقات متاحة في نفس التخصص',
+  'No free time today — reschedule.':'لا يوجد وقت متاح اليوم — غيّر الموعد.','Patient agreed':'المريض وافق','Move':'نقل','Not reached':'لم يتم الوصول',
+  'Not reached stays open and shows again at the end of the day. R2: moved patients get an apology discount at payment.':'«لم يتم الوصول» يبقى مفتوحاً ويظهر في نهاية اليوم. R2: المرضى المنقولون يحصلون على خصم اعتذار.',
+  'Prototype: the clock is moved to 22:00 for this review.':'نموذج: الساعة مضبوطة على 22:00 لهذه المراجعة.','Not completed':'لم يكتمل','Not checked in':'لم يسجل حضور',
+  'Nothing left here.':'لا شيء متبقٍ هنا.','Completed — confirmed by doctor':'تم الكشف — بتأكيد الطبيب','Left without being seen':'غادر دون كشف','Arrived late?':'حضر متأخراً؟',
+  'Mark selected as No-show':'تسجيل المحدد كـ «لم يحضر»','Second check by the Receptionist Admin':'المراجعة الثانية من مشرف الاستقبال','still ARRIVED':'ما زالوا «حضر»',
+  'not checked in':'لم يسجلوا حضور','open call-list items':'بنود مفتوحة في قائمة الاتصال','Cannot close yet':'لا يمكن الإغلاق بعد',
+  'Only the Receptionist Admin can close the day. Switch the role at the top to Salma.':'مشرف الاستقبال فقط يغلق اليوم. غيّر الدور في الأعلى إلى سلمى.',
+  'Valid from':'ساري من','Total':'الإجمالي','h / week':'ساعة / أسبوع','OK':'مقبول','UNDER 8 h':'أقل من 8 ساعات','Day':'اليوم','Shift':'الوردية','Break (30 min)':'استراحة (30 د)','Remove':'حذف','off':'إجازة','Add shift':'إضافة وردية',
+  'Check the times: the break must be inside the shift.':'راجع الأوقات: الاستراحة يجب أن تكون داخل الوردية.',
+  'Under 8 hours a week the standing schedule cannot be saved. For one short week use "Reduced week" below.':'لا يمكن حفظ جدول ثابت أقل من 8 ساعات أسبوعياً. لأسبوع واحد استخدم «أسبوع مخفض» بالأسفل.',
+  'booked appointments are on the removed days. After saving they go to the call list.':'مواعيد محجوزة في الأيام المحذوفة. بعد الحفظ تذهب لقائمة الاتصال.','Save':'حفظ',
+  'Leave and exceptions':'الإجازات والاستثناءات','Leave':'إجازة','Reduced week':'أسبوع مخفض','one week only':'أسبوع واحد فقط','Week':'الأسبوع','Hours':'الساعات','Save reduced week':'حفظ الأسبوع المخفض',
+  'New account':'حساب جديد','Role':'الدور','The new user gets an email with a link to set the password.':'يصل للمستخدم الجديد بريد برابط لتعيين كلمة المرور.','Create account':'إنشاء الحساب',
+  'Active':'نشط','Deactivate':'إيقاف','Activate':'تفعيل',
+  'Accounts are never deleted, only deactivated. Owner creates the Receptionist Admin and Accountant; the Receptionist Admin creates receptionists and doctors.':'لا تُحذف الحسابات أبداً، بل تُوقف. المالك ينشئ مشرف الاستقبال والمحاسب؛ ومشرف الاستقبال ينشئ موظفي الاستقبال والأطباء.',
+  'Room computer':'كمبيوتر الغرفة','NOW':'الآن','WAITING':'ينتظر','NEXT':'التالي','DONE':'انتهى','No patient waiting.':'لا يوجد مريض منتظر.','Visit completed':'تم الكشف',
+  "The nurse uses the same screen on the doctor's account but cannot open My earnings without the PIN. A completed visit cannot be undone here; only the Receptionist Admin can.":'الممرضة تستخدم نفس الشاشة بحساب الطبيب لكن لا تفتح «أرباحي» بدون الرقم السري. لا يمكن التراجع عن «تم الكشف» هنا؛ فقط مشرف الاستقبال.',
+  'Locked after 5 wrong tries. Reset the PIN with your password and an email code.':'تم القفل بعد 5 محاولات خاطئة. أعد تعيين الرقم السري بكلمة المرور ورمز البريد.','Reset PIN (prototype)':'إعادة تعيين الرقم (نموذج)',
+  'Enter your earnings PIN':'أدخل الرقم السري للأرباح','Delete':'حذف','Wrong PIN':'رقم خاطئ','tries left':'محاولات متبقية','Prototype PIN: 1234. Asked again after 5 minutes idle.':'رقم النموذج: 1234. يُطلب مجدداً بعد 5 دقائق خمول.',
+  'Forgot PIN?':'نسيت الرقم؟','Month':'الشهر','Week':'الأسبوع','Lock':'قفل','visits':'زيارات','My share':'نصيبي','Per day':'لكل يوم','Visits':'الزيارات',
+  "Only your visits and your own share — not the clinic's revenue.":'زياراتك ونصيبك فقط — وليس إيراد العيادة.','December 2026':'ديسمبر 2026',
+  'Insurance discount':'خصم التأمين','Price after insurance discount':'السعر بعد خصم التأمين','Paid by insurer':'يدفعه التأمين','coverage set by the owner':'نسبة التغطية يحددها المالك',
+  'Price on booking date':'السعر في تاريخ الحجز','Patient share':'نصيب المريض','Earlier balance':'مبلغ سابق مستحق','TO PAY NOW (in full)':'المطلوب الآن (كاملاً)','Add discount':'إضافة خصم',
+  'Apology':'اعتذار','Other':'أخرى','Percent (up to 50)':'النسبة (حتى 50)','Several discounts are applied one after another, each on the amount left.':'تُطبق الخصومات بالتتابع، كل خصم على المبلغ المتبقي.',
+  'Method':'طريقة الدفع','Cash':'نقدي','Card':'بطاقة','Bank transfer':'تحويل بنكي','due today':'مستحق اليوم','Collect balance':'تحصيل المبلغ','Do not collect now':'عدم التحصيل الآن',
+  'Pay and print receipt':'دفع وطباعة الإيصال','The visit fee is paid in full; only extra charges can be split.':'رسوم الكشف تُدفع كاملة؛ الرسوم الإضافية فقط يمكن تقسيطها.','Doctor was late':'تأخر الطبيب',
+  'from':'من',"'s list":'','Service':'خدمة','No service added yet.':'لم تُضف خدمة بعد.','TOTAL EXTRAS FOR PATIENT':'إجمالي الإضافات على المريض','Pay in full':'دفع كامل','Split':'تقسيط',
+  'Pay now':'ادفع الآن','at least':'على الأقل','Next appointment booked':'تم حجز الموعد التالي','Rest due there':'الباقي مستحق فيه','Next appointment: none booked':'الموعد التالي: غير محجوز',
+  'Book next appointment':'احجز الموعد التالي','Split needs a booked next appointment. The rest is due there, at most 1 year later.':'التقسيط يحتاج موعداً تالياً محجوزاً. الباقي يُستحق فيه، بحد أقصى سنة.',
+  'Pay now must be at least 50%.':'المدفوع الآن يجب ألا يقل عن 50%.','X-ray knee':'أشعة ركبة','Joint injection':'حقن مفصل','Filling':'حشو','Blood test':'تحليل دم',
+  'Receptionist Admin only. Switch the role at the top to Salma.':'لمشرف الاستقبال فقط. غيّر الدور في الأعلى إلى سلمى.','Payment':'دفعة','cash':'نقدي','by':'بواسطة','Refund':'استرداد',
+  'Correct amount or method':'تصحيح المبلغ أو الطريقة','Correct amount':'المبلغ الصحيح','e.g. patient left without being seen':'مثال: غادر المريض دون كشف','Refund and print':'استرداد وطباعة','Save correction':'حفظ التصحيح',
+  'The original payment stays; the refund or correction is a new line in the audit trail.':'الدفعة الأصلية تبقى؛ الاسترداد أو التصحيح سطر جديد في سجل التدقيق.','New lines':'سطور جديدة',
+  'Refunds':'المرتجعات','Discounts':'الخصومات','Insurers owe':'مستحق على التأمين','New balances':'مبالغ آجلة جديدة','Cash count':'جرد الخزينة','Expected cash in drawer':'النقدية المتوقعة في الدرج',
+  'Counted by receptionist':'عدّها موظف الاستقبال','Difference':'الفرق','Reason for the difference':'سبب الفرق','The receptionist counts the drawer. Switch the role to Nour to try it.':'موظف الاستقبال يعدّ الدرج. غيّر الدور إلى نور للتجربة.',
+  'Save count':'حفظ الجرد','Count saved by':'تم حفظ الجرد بواسطة','Received and confirmed':'تم الاستلام والتأكيد','Confirm received':'تأكيد استلام','Export PDF / Excel':'تصدير PDF / Excel',
+  'Confirming is for the accountant (Mr. Tarek), after the count is saved.':'التأكيد للمحاسب (أ. طارق) بعد حفظ الجرد.',
+  'Received':'المحصّل','Share %':'النسبة','Share':'النصيب','No-show':'لم يحضر','Patient':'المريض','Amount':'المبلغ','Since':'منذ','1 year unpaid':'غير مدفوع منذ سنة','Bad debt':'دين معدوم','Confirm bad debt':'تأكيد دين معدوم',
+  'After 1 year unpaid the accountant is notified; it becomes bad debt only when the accountant confirms.':'بعد سنة دون سداد يُنبَّه المحاسب؛ ولا يصبح ديناً معدوماً إلا بتأكيده.',
+  'Insurer':'شركة التأمين','Insured visits':'زيارات بالتأمين','Insurer owes':'المستحق على التأمين','Period':'الفترة','This week':'هذا الأسبوع','This month':'هذا الشهر','Branch':'الفرع',
+  'Revenue':'الإيراد','Outstanding':'مستحقات','Revenue per doctor':'الإيراد لكل طبيب','Balances':'المبالغ الآجلة','Insurers':'شركات التأمين','balance unpaid for 1 year — waiting for the accountant.':'مبلغ غير مدفوع منذ سنة — بانتظار المحاسب.',
+  'Owner only. Switch the role at the top to Dr. Amal.':'للمالك فقط. غيّر الدور في الأعلى إلى د. أمل.',"Doctors' share %":'نسبة الأطباء %','since':'منذ','Change':'تغيير','Insurance companies':'شركات التأمين',
+  'Company':'الشركة','Discount':'الخصم','Coverage':'التغطية','Add company':'إضافة شركة','Discount %':'الخصم %','Coverage %':'التغطية %','From':'من','Past visits keep the old values.':'الزيارات السابقة تحتفظ بالقيم القديمة.',
+  'Misr Insurance':'مصر للتأمين','Allianz':'أليانز',
+  'New prices effective from':'الأسعار الجديدة سارية من','Save new prices':'حفظ الأسعار الجديدة','Old prices are kept. A booking keeps the price of its booking date.':'الأسعار القديمة محفوظة. الحجز يحتفظ بسعر تاريخ الحجز.','Procedures and services':'الإجراءات والخدمات',
+  'Receipt (80 mm)':'إيصال (80 مم)','Consent form (A4)':'نموذج الموافقة (A4)','Paper fallback list (A4)':'القائمة الورقية الاحتياطية (A4)','Receipt':'إيصال','COPY':'نسخة','PAID':'مدفوع',
+  'Thank you — get well':'شكراً — مع تمنياتنا بالشفاء','80 mm receipt printer. Reprints are marked "COPY".':'طابعة إيصالات 80 مم. إعادة الطباعة تُعلَّم «نسخة».','Patient data consent':'الموافقة على بيانات المريض','Patient name':'اسم المريض',
+  'The clinic stores your name, phone number, visits and payments to book and run your visits. Medical notes are not stored in this system.':'تحفظ العيادة اسمك ورقم هاتفك وزياراتك ومدفوعاتك لحجز وإدارة زياراتك. لا تُحفظ الملاحظات الطبية في هذا النظام.',
+  'Under the Egyptian Personal Data Protection Law you can ask to see, correct or delete your data at reception.':'وفق قانون حماية البيانات الشخصية المصري يمكنك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها من الاستقبال.',
+  "Wording to be checked by the clinic's legal adviser.":'الصياغة تُراجع من المستشار القانوني للعيادة.','Patient signature':'توقيع المريض','Paper fallback list':'القائمة الورقية الاحتياطية',
+  'Printed every morning. Use it if the internet is down; enter it in the system when it is back.':'تُطبع كل صباح. تُستخدم عند انقطاع الإنترنت، ثم تُدخل في النظام عند عودته.','Time':'الوقت','Completed':'تم الكشف','Notes':'ملاحظات','Print':'طباعة',
+  'Price':'السعر','Insurance disc. 30%':'خصم التأمين 30%','Insurer 80%':'التأمين 80%','Apology disc. 50%':'خصم اعتذار 50%','Balance due 14 Dec':'مستحق 14 ديسمبر',
+  'T1: press + Book, find Mariam Adel and book Orthopedics tomorrow.':'T1: اضغط + حجز، ابحث عن مريم عادل واحجز عظام غداً.','T2: press + Walk-in and add a new patient.':'T2: اضغط + بدون موعد وأضف مريضاً جديداً.',
+  'T3: open the call list from the yellow bar.':'T3: افتح قائمة الاتصال من الشريط الأصفر.',"T4: find Laila Fathy in Dr. Karim's column.":'T4: ابحث عن ليلى فتحي في عمود د. كريم.',
+  'Sample data reset.':'تمت إعادة البيانات التجريبية.','Not part of this prototype.':'ليس ضمن هذا النموذج.','Export is simulated in the prototype.':'التصدير محاكاة في النموذج.','Printing is not available in the prototype.':'الطباعة غير متاحة في النموذج.',
+  'A reset link is sent to the email (simulated).':'تم إرسال رابط إعادة التعيين للبريد (محاكاة).','Patient saved. Verbal consent recorded.':'تم حفظ المريض. تم تسجيل الموافقة الشفهية.','Copied':'تم النسخ',
+  'Rescheduled to':'تم تغيير الموعد إلى','Saved':'تم الحفظ','Booked':'تم الحجز','Cancel this appointment?':'إلغاء هذا الموعد؟','Cancel appointment':'إلغاء الموعد','Cancelled':'ملغي','Appointment cancelled.':'تم إلغاء الموعد.',
+  'Undo completed?':'إلغاء «تم الكشف»؟','The visit goes back to ARRIVED. This is recorded in the audit trail.':'ترجع الزيارة إلى «حضر». يُسجل ذلك في سجل التدقيق.','Visit is ARRIVED again.':'الزيارة «حضر» مرة أخرى.',
+  'Consent form sent to the printer (simulated).':'تم إرسال نموذج الموافقة للطابعة (محاكاة).','checked in.':'تم تسجيل حضوره.','appointments added to the call list.':'مواعيد أضيفت لقائمة الاتصال.',
+  'Moved to':'نُقل إلى','Moved. Tell the patient the new time.':'تم النقل. أبلغ المريض بالموعد الجديد.','Kept open. It shows again at the end of the day.':'بقي مفتوحاً. سيظهر في نهاية اليوم.',
+  'Left without being seen?':'غادر دون كشف؟','The appointment is cancelled with this reason. R2: the visit fee is refunded.':'يُلغى الموعد بهذا السبب. R2: تُسترد رسوم الكشف.','Confirm':'تأكيد','marked as No-show.':'سُجلوا «لم يحضر».',
+  'Schedule saved.':'تم حفظ الجدول.','Reduced week saved for one week.':'تم حفظ الأسبوع المخفض لأسبوع واحد.','Account created. Email with a link to set the password sent (simulated).':'تم إنشاء الحساب وإرسال بريد لتعيين كلمة المرور (محاكاة).',
+  'active':'نشط','deactivated':'موقوف','Mark':'تسجيل','as completed?':'كـ «تم الكشف»؟','Reception will see that you are free.':'سيرى الاستقبال أنك متاح.','You cannot undo this. Only the Receptionist Admin can.':'لا يمكنك التراجع. فقط مشرف الاستقبال.',
+  'Done. Reception sees you are free.':'تم. الاستقبال يرى أنك متاح.','Reset with your password and a code sent to your email (simulated).':'أعد التعيين بكلمة المرور ورمز يُرسل لبريدك (محاكاة).',
+  'Paid. Receipt printed.':'تم الدفع وطباعة الإيصال.','In the real system this opens booking (W-04) and comes back here.':'في النظام الفعلي يفتح هذا شاشة الحجز (W-04) ثم يعود هنا.','Paid now. The rest is due at the next appointment.':'تم دفع الجزء. الباقي مستحق في الموعد التالي.',
+  'Saved. The original payment is kept.':'تم الحفظ. الدفعة الأصلية محفوظة.','Count saved.':'تم حفظ الجرد.','Cash confirmed by the accountant.':'أكد المحاسب استلام النقدية.','Recorded as bad debt.':'سُجل كدين معدوم.',
+  'New share saved. Past visits keep the old share.':'تم حفظ النسبة الجديدة. الزيارات السابقة تحتفظ بالنسبة القديمة.','Insurance company added.':'تمت إضافة شركة التأمين.','New prices saved. Old prices are kept.':'تم حفظ الأسعار الجديدة. القديمة محفوظة.',
+  'Traffic':'زحام','Light':'فاتح','Dark':'داكن','T5: it is 22:00. Review the tabs, then close the day.':'T5: الساعة 22:00. راجع التبويبات ثم أغلق اليوم.',
+};
+
+render();
+</script>
+</body>
+</html>
