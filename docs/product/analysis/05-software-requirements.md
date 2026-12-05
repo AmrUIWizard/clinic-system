@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Phase** | 1 · Analysis |
-| **Version** | 0.2 (Draft) |
+| **Version** | 0.3 (Draft) |
 | **Author** | Business Analyst |
 | **Approver** | Clinic Owner (Sponsor) |
 | **Related issue** | #7 |
@@ -67,6 +67,7 @@ Each person has their own account. Nurses have no account; they use the doctor's
 | Record doctor lateness / absence | ✅ | ✅ | — | — | — | R1 |
 | End-of-day review (complete forgotten visits, no-shows) | ✅ | ✅ | — | — | — | R1 |
 | Second check and close the day | ✅ | — | — | — | — | R1 |
+| Undo "Completed" on a visit (with reason) | ✅ | — | — | — | — | R1 |
 | Manage doctors, schedules, breaks, leave | ✅ | — | — | — | — | R1 |
 | Create Receptionist Admin and Accountant accounts | — | — | — | — | ✅ | R1 |
 | Manage receptionist and doctor accounts | ✅ | — | — | — | — | R1 |
@@ -88,7 +89,7 @@ Sources: BR-ACC-01, 02, 06 … 10, 12, BR-OVR-04, BR-ATT-06, BR-CMP-05, BR-INS-0
 | Item | Requirement |
 |---|---|
 | Clients | Reception computers (Windows), current Chrome or Edge. Doctors: the computer in their room (main), or their own phone |
-| Printer | A receipt printer at reception (R2) |
+| Printer | An 80 mm receipt printer at reception (R2); a normal A4 printer for consent forms |
 | Internet outage | Paper until the internet is back; paper bookings and changes are then entered in the system (NFR-AVL-02) |
 | Network | Internet connection at the clinic (BRD A-01) |
 | Hosting | Cloud hosting; may be **outside Egypt** under the owner's PDPC approvals (BRD C-06, D-01) |
@@ -353,7 +354,7 @@ The Receptionist Admin can also do everything a Receptionist does.
 3. The system sets **Completed** and shows the doctor as available on the reception screen.
 
 **Exception flows**
-- **E1 Marked by mistake:** the doctor can undo within 10 minutes 🟡; after that only at the end-of-day review.
+- **E1 Marked by mistake:** the doctor cannot undo it. The doctor tells reception; only the Receptionist Admin can set the visit back to **Arrived**, at any time, with a reason (audited).
 
 #### UC-10 End-of-day review
 
@@ -529,7 +530,7 @@ Reports: FR-RPT-01 … 06.
 
 **Main flow**
 1. The doctor opens "My earnings" and enters the **earnings PIN** (BR-ACC-10).
-2. The system shows the doctor's own visits, the amount received for them, and the doctor's share per day, week and month 🟡 (§9 Q4).
+2. The system shows the doctor's own number of visits and **share amount** per day, week and month. It does not show the amount the clinic received.
 
 **Alternate flows**
 - **A1 First use:** the doctor sets the PIN (4–6 digits) after confirming their password.
@@ -633,7 +634,7 @@ Only extra charges can be split. At least 50% now, the rest due at the next book
 | FR-ATT-01 | Keep each appointment in one status: Booked, Arrived, Completed, Cancelled, No-show (§6.2). | all | BRQ-09 | R1 | Must |
 | FR-ATT-02 | Check patients in, at any time on the appointment day until the day is closed. | UC-08 | BRQ-09 · BR-ATT-01, 04 | R1 | Must |
 | FR-ATT-03 | Show each doctor their own daily list with status. | UC-09 | BRQ-09 | R1 | Must |
-| FR-ATT-04 | Let the doctor (or nurse on the doctor's account) mark a visit completed and show the doctor as available to reception. | UC-09 | BRQ-09 · BR-ACC-08 | R1 | Must |
+| FR-ATT-04 | Let the doctor (or nurse on the doctor's account) mark a visit completed and show the doctor as available to reception. Only the Receptionist Admin can undo "Completed", with a reason. | UC-09 | BRQ-09 · BR-ACC-08 | R1 | Must |
 | FR-ATT-05 | At the end-of-day review, list visits not completed and appointments not checked in; let the receptionist complete visits on the doctor's confirmation and mark No-shows. | UC-10 | BRQ-10 · BR-ATT-02, 06 | R1 | Must |
 | FR-ATT-06 | Let only the Receptionist Admin close the day, and only when no appointment is still Booked or Arrived; changes after closing need a reason. | UC-10 | BRQ-10 · BR-ATT-06 | R1 | Must |
 | FR-ATT-07 | Treat No-show as final, with no fee and no booking restriction. | UC-10 | BRQ-10 · BR-ATT-04, 05 | R1 | Must |
@@ -668,7 +669,7 @@ All reports can be filtered by branch and period and exported to PDF and Excel.
 | FR-RPT-03 | **Revenue per doctor:** amount received, share % and share amount per doctor per month (§4). | Accountant, Owner | BRQ-18 · BR-CMP-01 … 04 | R2 | Must |
 | FR-RPT-04 | **Outstanding balances:** patient, amount, due appointment, age; bad debt. | Accountant, Owner | BRQ-13 · BR-PAY-13 | R2 | Must |
 | FR-RPT-05 | **Insured visits:** per insurer, the amounts owed, for manual follow-up. | Accountant | BRQ-15 · BR-INS-03 | R2 | Must |
-| FR-RPT-06 | **My earnings:** the doctor's own visits and share per day, week, month, behind the PIN. | Doctor | BRQ-19 · BR-ACC-02, 10 | R2 | Should |
+| FR-RPT-06 | **My earnings:** the doctor's own number of visits and share amount per day, week, month, behind the PIN; not the amount the clinic received. | Doctor | BRQ-19 · BR-ACC-02, 10 | R2 | Should |
 
 ### 5.7 Audit and data protection — `FR-AUD`, `FR-DPR`
 
@@ -751,6 +752,7 @@ stateDiagram-v2
   Booked --> Arrived: check-in
   Booked --> NoShow: end-of-day review
   Arrived --> Completed: doctor, or receptionist at end-of-day review
+  Completed --> Arrived: undo by Receptionist Admin, with reason
   Arrived --> Cancelled: left without being seen (fee refunded)
   Cancelled --> [*]
   NoShow --> [*]
@@ -788,7 +790,7 @@ Each target is measurable; the **Test** column says how it is verified.
 | NFR-USE-03 | Usability | Every screen, message, report and export in Arabic (right-to-left) and English | 100% of texts | Review in both languages | R1 |
 | NFR-USE-04 | Usability | Readable on all devices used | Reception from 1366 × 768; doctor screens (daily list, complete visit, my earnings) also on phones from 360 px wide | Test | R1 |
 | NFR-CMP-01 | Compatibility | Browsers | Current and previous version of Chrome and Edge; on phones, Chrome (Android) and Safari (iPhone) | Test | R1 |
-| NFR-PRN-01 | Printing | Receipts and consent forms | Print correctly in Arabic and English on the reception printer 🟡 (80 mm receipt printer assumed) | Test | R2 |
+| NFR-PRN-01 | Printing | Receipts and consent forms | Print correctly in Arabic and English: receipts on the 80 mm receipt printer at reception; consent forms on A4 | Test | R2 |
 | NFR-SCL-01 | Scalability | Growth without redesign | 5 branches, 25 doctors, 60 users, 300 appointments / day / branch with NFR-PRF targets met | Load test | R1 |
 | NFR-LOC-01 | Localization | Formats | Dates dd/mm/yyyy, 24-hour or 12-hour by language, EGP with 2 decimals, Africa/Cairo time | Review | R1 |
 
@@ -846,14 +848,21 @@ Each target is measurable; the **Test** column says how it is verified.
 
 Q4, Q9, Q10 and Q11 change approved documents; they are handled in a change request (see revision history).
 
-### 9.2 Still open
+### 9.2 Answered later (2026-12-05)
 
-| # | Question | Assumed for now | Ask |
+| # | Question | Answer |
+|---|---|---|
+| Q12 | What the doctor sees in "My earnings" | Number of visits and own share only → UC-20, FR-RPT-06 |
+| Q13 | Receipt printer | 80 mm receipt printer → NFR-PRN-01 |
+| Q14 | Undoing "Completed" | The doctor cannot undo; only the Receptionist Admin, at any time, with a reason → UC-09, FR-ATT-04 |
+
+### 9.3 Still to confirm
+
+| # | Assumption | Example | Ask |
 |---|---|---|---|
-| Q12 | In "My earnings", does the doctor see only their share, or also the amount the clinic received for their visits? | Both | Owner |
-| Q13 | What printer is at reception for receipts? | 80 mm receipt printer | Owner |
-
-Smaller assumptions (change if wrong): a doctor can undo "completed" within 10 minutes; a balance paid only in part stays due at the next booked appointment; extra charges use the price on the visit date; amounts are rounded to 2 decimals at each step.
+| Q15 | When a patient pays only part of an outstanding balance, the rest stays due at their next booked appointment. | Balance 300, pays 100 → 200 due at the next appointment | Accountant |
+| Q16 | Extra charges use the price list valid on the **visit day** (the visit fee uses the booking day, BR-PAY-11). | Booked 1 March, procedure price changes 10 March, visit 15 March → procedure charged at the new price | Accountant |
+| Q17 | Amounts are rounded to 2 decimals (piasters) after each calculation step. | 33.333 → 33.33 | Accountant |
 
 ## 10. Traceability
 
@@ -900,3 +909,4 @@ Consulted before approval: receptionists, doctors, accountant, designer, develop
 |---|---|---|---|---|
 | 0.1 | 2026-12-05 | Initial SRS: use cases, functional requirements, calculation rules, conceptual data model, NFRs, glossary | #7 | — |
 | 0.2 | 2026-12-05 | Answers Q1–Q11: doctors on room computer or phone, printed receipts, two-step consent, share % and insurer coverage set by the owner (UC-21), PIN reset by doctor, paper fallback instead of offline, bad debt confirmed by accountant, refund when patient leaves unseen | #7 | — |
+| 0.3 | 2026-12-05 | Q12–Q14: doctor sees own share only; 80 mm receipt printer; only the Receptionist Admin can undo "Completed" | #7 | — |
