@@ -4,7 +4,7 @@
 |---|---|
 | **Document** | Problem Statement & Vision |
 | **Phase** | 0 · Discovery |
-| **Version** | 1.2 (Baselined) |
+| **Version** | 1.3 (Baselined) |
 | **Author** | Business Analyst |
 | **Approver** | Clinic Owner (Sponsor) |
 | **Status** | Approved — changes now require a Change request issue |
@@ -84,7 +84,7 @@ Priority order decided by the sponsor in #16.
 - Price list per field × visit type, plus procedures
 - Partial payments and outstanding balances
 - Discounts with mandatory reason
-- **Insurance — manual (decided in #19):** record that the patient is insured, the insurance company name and the amount the patient paid; the amount owed by the insurer is followed up manually by the accountant
+- **Insurance — manual (decided in #19):** record that the patient is insured, the insurance company and the amount the patient paid; the amount owed by the insurer is followed up manually by the accountant. Insurance companies and their coverage % are set by the owner and applied automatically (#38)
 - Reports: daily / monthly visits and revenue per clinic and per doctor
 
 ### Out of scope (this project)
@@ -92,7 +92,7 @@ Priority order decided by the sponsor in #16.
 | Item | Status |
 |---|---|
 | Patient feedback system (e.g. contacting patients after a visit) | Future — decided in #17 |
-| Insurance company settings and automated claim emails | Future — decided in #19 |
+| Automated insurance claims and claim emails | Future — decided in #19 (insurer coverage settings moved into R2 by #38) |
 | HR functions | Future — owner |
 | Medical records / clinical notes | Excluded — owner |
 | Online self-booking by patients | Not requested |
@@ -141,3 +141,4 @@ Priority order decided by the sponsor in #16.
 | 1.0 | 2026-12-04 | Updated with interview findings; priorities, release scope, insurance and feedback decisions; constraints and risks | #1, #16, #17, #19 | Clinic owner |
 | 1.1 | 2026-12-05 | Corrected doctor count: 3 active doctors, capacity 5; added nurse count | #23, #29 | Clinic owner |
 | 1.2 | 2026-12-05 | C-05 updated with the #18 decision: each doctor sees own figures only, behind an earnings PIN | #18, #32 | Clinic owner |
+| 1.3 | 2026-12-05 | Insurance companies and coverage % set by the owner moved into R2 scope; automated claims stay out of scope | #38 | Clinic owner |

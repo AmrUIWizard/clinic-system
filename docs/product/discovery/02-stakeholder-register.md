@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Phase** | 0 · Discovery |
-| **Version** | 1.1 (Baselined) |
+| **Version** | 1.2 (Baselined) |
 | **Author** | Business Analyst |
 | **Approver** | Clinic Owner (Sponsor) |
 
@@ -46,8 +46,8 @@
 | Conflict | Between | Status |
 |---|---|---|
 | Maximize daily slots vs. breaks / buffers between patients | Owner ↔ Doctors | Partly resolved — fixed 30-min mid-shift break; rest configurable in M1 |
-| Revenue visibility vs. doctors' privacy | Owner ↔ Doctors | Rule: owner & accountant only. Open: can each doctor see own figures? (#18) |
-| Fast booking vs. entering more data per patient | Receptionists ↔ Accountant / Owner | Open — agree mandatory fields in SRS |
+| Revenue visibility vs. doctors' privacy | Owner ↔ Doctors | Resolved — clinic-wide figures for owner & accountant only; each doctor sees own figures behind an earnings PIN (#18, BR-ACC-10) |
+| Fast booking vs. entering more data per patient | Receptionists ↔ Accountant / Owner | Resolved — mandatory booking fields fixed in BR-BKG-01 |
 | Scheduling vs. reporting first | Owner priorities | Resolved — scheduling first (#16) |
 
 ## 4. RACI for discovery & analysis
@@ -68,3 +68,4 @@ R = Responsible · A = Accountable · C = Consulted · I = Informed
 | 0.1 | 2026-12-02 | Initial draft | — | — |
 | 1.0 | 2026-12-04 | Confirmed staff counts and nurses; added insurance companies; updated conflicts with interview findings and decisions | #1, #16, #19 | Clinic owner |
 | 1.1 | 2026-12-05 | Corrected doctor count (3 active, capacity 5); added nurse count (4) | #23, #29 | Clinic owner |
+| 1.2 | 2026-12-05 | §3 Conflicts: doctor figures and mandatory booking fields marked resolved | #18, #38 | Clinic owner |

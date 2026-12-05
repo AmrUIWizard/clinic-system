@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Milestone** | M1 · Analysis |
-| **Input** | [Discovery documents](../discovery/) — Problem Statement v1.2, interview notes |
+| **Input** | [Discovery documents](../discovery/) — Problem Statement v1.3, interview notes |
 | **Output** | Approved requirements (BRD + SRS) ready for UX and technical design |
 
 [← Back to README](../../../README.md)
@@ -16,8 +16,8 @@
 |---|---|---|---|---|
 | 01 | [AS-IS Process Models](01-as-is-processes.md) | How does the clinic work **today**? | #4 | ✅ Baselined v1.0 |
 | 02 | [TO-BE Process Models](02-to-be-processes.md) | How will it work **with the system**? | #4 | ✅ Baselined v1.0 |
-| 03 | [Business Rules Catalog](03-business-rules-catalog.md) | Which **policies** must always hold? | #5 | ✅ Baselined v1.0 |
-| 04 | [Business Requirements Document (BRD)](04-business-requirements.md) | What does the **business** need, and why? | #6 | ✅ Baselined v1.0 |
+| 03 | [Business Rules Catalog](03-business-rules-catalog.md) | Which **policies** must always hold? | #5 | ✅ Baselined v1.2 |
+| 04 | [Business Requirements Document (BRD)](04-business-requirements.md) | What does the **business** need, and why? | #6 | ✅ Baselined v1.1 |
 | 05 | Software Requirements Specification (SRS) | What exactly must the **software** do? | #7 | ⏳ |
 
 ## 2. How the documents fit together
