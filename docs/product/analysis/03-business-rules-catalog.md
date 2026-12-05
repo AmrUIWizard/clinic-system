@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Phase** | 1 · Analysis |
-| **Version** | 1.0 (Baselined) |
+| **Version** | 1.1 (Baselined) |
 | **Author** | Business Analyst |
 | **Approver** | Clinic Owner (Sponsor) |
 | **Status** | Approved — changes now require a Change request issue |
@@ -72,6 +72,7 @@ Business rules are the policies and constraints the clinic follows, independent 
 | BR-ATT-03 | A patient who arrives very late (e.g. about 1 hour) is rescheduled to the earliest free slot; reception judges what counts as very late. | ✅ | R1 | Receptionists (2026-12-05) |
 | BR-ATT-04 | No-show is decided only at the end-of-day review, so a patient who arrived is always checked in first, even late. A No-show is not reversed. | ✅ | R1 | Review (2026-12-05) |
 | BR-ATT-05 | A no-show has no consequence: no fee and no limit on future bookings. | ✅ | R1 | Review (2026-12-05) |
+| BR-ATT-06 | At the end-of-day review, reception goes through the day's visits with each doctor. If the doctor forgot to mark a visit completed, the receptionist marks it completed with the doctor's confirmation. The Receptionist Admin then checks the day a second time. | ✅ | R1 | Owner (2026-12-05), #34 |
 
 ## 6. Pricing & payment
 
@@ -134,7 +135,7 @@ Business rules are the policies and constraints the clinic follows, independent 
 | BR-ACC-05 | Patient data must comply with Egypt's Personal Data Protection Law No. 151 of 2020 (PDPL); specific obligations are defined as NFRs in the SRS. | ✅ | R1 | #22 |
 | BR-ACC-06 | Only a **Receptionist Admin** can manage settings: doctor accounts, schedules, breaks and leave. Other receptionists handle day-to-day operations only. | ✅ | R1 | Owner (2026-12-05) |
 | BR-ACC-07 | Doctor accounts are created by the Receptionist Admin using the doctor's email. | ✅ | R1 | Owner (2026-12-05) |
-| BR-ACC-08 | Visits are marked completed by the doctor, or by the nurse using the doctor's account; there is no separate nurse role. | ✅ | R1 | Owner (2026-12-05) |
+| BR-ACC-08 | Visits are marked completed by the doctor, or by the nurse using the doctor's account; there is no separate nurse role. At the end-of-day review a receptionist may also mark it, with the doctor's confirmation (BR-ATT-06). | ✅ | R1 | Owner (2026-12-05) |
 | BR-ACC-09 | The price list is maintained by the Receptionist Admin. | ✅ | R2 | Owner, Review (2026-12-05) |
 | BR-ACC-10 | Nurses must not see the doctor's earnings. Because nurses may use the doctor's account (BR-ACC-08), the earnings page is protected by a separate **earnings PIN** known only to the doctor and different from the account password. | ✅ | R2 | Owner (2026-12-05), #18 |
 | BR-ACC-11 | Patient and payment records are kept for **10 years** after the patient's last visit, then deleted or anonymized. Legal confirmation of the period is part of the PDPL NFRs (BR-ACC-05, #22). | ✅ | R1 | Owner (2026-12-05), #22 |
@@ -191,3 +192,4 @@ Rules added from process modelling (#4) trace to the [TO-BE process models](02-t
 | 0.6 | 2026-12-05 | Resolved BR-DSC-08, BR-CMP-04; added BR-PAY-13 (1-year limit, then bad debt); BR-CMP-03 points to BR-CMP-04 | #5 | — |
 | 0.7 | 2026-12-05 | Resolved BR-ACC-11: records kept 10 years after the last visit | #5, #22 | — |
 | 1.0 | 2026-12-05 | Baselined: all rules confirmed and approved by the sponsor | #5 | Clinic owner |
+| 1.1 | 2026-12-05 | Added BR-ATT-06 (end-of-day visit review); BR-ACC-08 allows a receptionist to complete a forgotten visit at the review | #34 | Clinic owner |
