@@ -2,7 +2,7 @@
 
 > Replacing paper-and-phone appointment handling with a single digital source of truth for doctor schedules, appointments, visits and payments.
 
-**Status:** 🟡 Phase 2 — UX
+**Status:** 🟡 Phase 3 — Design
 
 ---
 
@@ -108,6 +108,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for commit, branch, issue and pull reques
 | M0 · Discovery | Validate problem, stakeholders, priorities | ✅ Done |
 | M1 · Analysis | Processes, business rules, BRD, SRS | ✅ Done |
 | M2 · UX | Journeys, wireframes, prototype | ✅ Done |
-| M3 · Design | Technical design, ADRs | ⏳ |
+| M3 · Design | Technical design, ADRs | 🟡 In progress |
 | M4 · Backlog Ready | Stories, MVP slice, release plan | ⏳ |
 | R1 · MVP | Scheduling release | ⏳ |
