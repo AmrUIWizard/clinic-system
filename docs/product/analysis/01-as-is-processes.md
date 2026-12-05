@@ -3,8 +3,10 @@
 | | |
 |---|---|
 | **Phase** | 1 · Analysis |
-| **Version** | 0.2 (Draft) |
+| **Version** | 1.0 (Baselined) |
 | **Author** | Business Analyst |
+| **Approver** | Clinic Owner (Sponsor) |
+| **Status** | Approved — changes now require a Change request issue |
 | **Related issue** | #4 |
 | **Validation** | Confirmed with receptionists and accountant (2026-12-05) — not validated by observation (Risk R-02) |
 
@@ -351,3 +353,4 @@ flowchart LR
 |---|---|---|---|---|
 | 0.1 | 2026-12-04 | Initial AS-IS models P-01 … P-07 | #1, #19, #20 | — |
 | 0.2 | 2026-12-05 | P-04 and P-07 confirmed; P-05 updated with end-of-day absence review and late-patient rescheduling | Receptionists, Accountant follow-up | — |
+| 1.0 | 2026-12-05 | Baselined: approved by the sponsor | #4 | Clinic owner |

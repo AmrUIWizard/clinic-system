@@ -3,10 +3,12 @@
 | | |
 |---|---|
 | **Phase** | 1 · Analysis |
-| **Version** | 0.4 (Draft) |
+| **Version** | 1.0 (Baselined) |
 | **Author** | Business Analyst |
+| **Approver** | Clinic Owner (Sponsor) |
+| **Status** | Approved — changes now require a Change request issue |
 | **Related issue** | #4 |
-| **Based on** | [AS-IS Process Models](01-as-is-processes.md) v0.2 · [Business Rules Catalog](03-business-rules-catalog.md) v1.1 |
+| **Based on** | [AS-IS Process Models](01-as-is-processes.md) v1.0 · [Business Rules Catalog](03-business-rules-catalog.md) v1.1 |
 
 [← Back to Analysis](README.md) · [How to read these models](README.md#3-how-to-read-the-process-models)
 
@@ -459,3 +461,4 @@ flowchart LR
 | 0.2 | 2026-12-05 | User roles; Receptionist Admin and 8-hour minimum in P-02; P-04 confirmed; P-05 doctor-completed visits, late patients and end-of-day no-shows; split payment requires booked next appointment | Follow-up answers 2026-12-05 | — |
 | 0.3 | 2026-12-05 | Synced with Business Rules Catalog v0.5: nurse earnings PIN, overrides, booking horizon, shared phone numbers, refunds, booked price, balance blocks cancellation, insurance discount order, final no-shows | #5 | — |
 | 0.4 | 2026-12-05 | P-05: end-of-day visit review with doctors and second check by the Receptionist Admin | #34 | — |
+| 1.0 | 2026-12-05 | Baselined: approved by the sponsor | #4 | Clinic owner |
