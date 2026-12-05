@@ -17,7 +17,7 @@
 | 01 | [AS-IS Process Models](01-as-is-processes.md) | How does the clinic work **today**? | #4 | 📝 Draft v0.2 |
 | 02 | [TO-BE Process Models](02-to-be-processes.md) | How will it work **with the system**? | #4 | 📝 Draft v0.3 |
 | 03 | [Business Rules Catalog](03-business-rules-catalog.md) | Which **policies** must always hold? | #5 | ✅ Baselined v1.0 |
-| 04 | [Business Requirements Document (BRD)](04-business-requirements.md) | What does the **business** need, and why? | #6 | 📝 Draft v0.1 |
+| 04 | [Business Requirements Document (BRD)](04-business-requirements.md) | What does the **business** need, and why? | #6 | 📝 Draft v0.2 |
 | 05 | Software Requirements Specification (SRS) | What exactly must the **software** do? | #7 | ⏳ |
 
 ## 2. How the documents fit together

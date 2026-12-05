@@ -3,11 +3,11 @@
 | | |
 |---|---|
 | **Phase** | 1 · Analysis |
-| **Version** | 0.1 (Draft) |
+| **Version** | 0.2 (Draft) |
 | **Author** | Business Analyst |
 | **Approver** | Clinic Owner (Sponsor) |
 | **Related issue** | #6 |
-| **Based on** | [Problem Statement](../discovery/01-problem-statement.md) v1.2 · [Stakeholder Register](../discovery/02-stakeholder-register.md) v1.1 · [TO-BE Process Models](02-to-be-processes.md) v0.3 · [Business Rules Catalog](03-business-rules-catalog.md) v1.0 |
+| **Based on** | [Problem Statement](../discovery/01-problem-statement.md) v1.2 · [Stakeholder Register](../discovery/02-stakeholder-register.md) v1.1 · [TO-BE Process Models](02-to-be-processes.md) v0.3 · [Business Rules Catalog](03-business-rules-catalog.md) v1.1 |
 
 [← Back to Analysis](README.md)
 
@@ -64,7 +64,7 @@ Delivered in two releases within the 6-month project. A **release** is a version
 | | Booking, rescheduling and cancelling without double bookings | BRQ-04 … 08 |
 | | Check-in, visit completion, no-shows and daily lists | BRQ-09, BRQ-10 |
 | | User roles, audit trail, data protection | BRQ-20 … 22 |
-| | Ready for more branches and staff; easy to learn; paper bookings moved in | BRQ-23 … 25 |
+| | Ready for more branches and staff; easy to learn; Arabic and English; paper bookings moved in | BRQ-23 … 26 |
 | **R2 — payments & reporting** | Price list, payments, split payments, outstanding balances | BRQ-11 … 13 |
 | | Discounts, insurance recording, refunds and corrections | BRQ-14 … 16 |
 | | Daily reconciliation, monthly reports, doctors' own figures | BRQ-17 … 19 |
@@ -123,8 +123,8 @@ Each requirement says **what** the business needs. **Priority** uses MoSCoW: **M
 
 | ID | Requirement | Objective · Pain point | Rules | Release | Priority |
 |---|---|---|---|---|---|
-| BRQ-09 | The clinic must record what happened to every appointment — booked, arrived, completed, cancelled or no-show. Reception checks patients in; the doctor (or the nurse on the doctor's account) marks the visit completed; each doctor sees their own daily list. | BO-03 · PP-03 | BR-ATT-01, BR-ACC-08 | R1 | Must |
-| BRQ-10 | At the end of the day, reception must see the appointments that were not checked in and mark them as no-shows. Very late patients are rescheduled. | BO-03 · PP-03 | BR-ATT-02 … 05 | R1 | Must |
+| BRQ-09 | The clinic must record what happened to every appointment — booked, arrived, completed, cancelled or no-show. Reception checks patients in; the doctor (or the nurse on the doctor's account) marks the visit completed; each doctor sees their own daily list. | BO-03 · PP-03 | BR-ATT-01, BR-ATT-06, BR-ACC-08 | R1 | Must |
+| BRQ-10 | At the end of the day, reception must review the day's visits with each doctor — completing any visit the doctor forgot to mark — and mark appointments that were not checked in as no-shows; the Receptionist Admin then checks the day again. Very late patients are rescheduled. | BO-03 · PP-03 | BR-ATT-02 … 06 | R1 | Must |
 
 ### 6.4 Prices and payments
 
@@ -160,6 +160,7 @@ Each requirement says **what** the business needs. **Priority** uses MoSCoW: **M
 | BRQ-23 | The clinic must be able to add branches, doctors, fields and staff without rebuilding the system. | — (constraint C-04) | BR-ORG-01, 02 | R1 | Must |
 | BRQ-24 | The system must be simple enough for non-technical staff: a new receptionist books correctly within 1 day. | BO-06 · PP-05 | — | R1 | Must |
 | BRQ-25 | Future appointments on paper must be entered into the system before launch, so the paper sheet can stop on day one. | BO-01 · PP-01 | — | R1 | Must |
+| BRQ-26 | The system must be available in **Arabic and English**. | BO-06 · PP-05 | — | R1 | Must |
 
 ## 7. Business process changes
 
@@ -182,9 +183,9 @@ How each process changes is described in the [TO-BE Process Models](02-to-be-pro
 | A-01 | Reception has a computer and internet access. | Hardware or connectivity must be added to the budget |
 | A-02 | Each appointment is with exactly one doctor. | Booking and revenue split need redesign |
 | A-03 | Only **future** paper appointments are migrated at launch, not historical records. | Extra data-entry effort before launch |
-| A-04 | The interface is likely needed in **Arabic and English** — to confirm (see §11). | UX and SRS effort changes |
-| A-05 | Staff are available for about one day of training before each release. | Slower adoption; BO-06 at risk |
-| A-06 | Doctors (or nurses) will mark visits completed during the day. | Visit data incomplete; BO-03 at risk |
+| A-04 | ✅ Confirmed by the owner: the interface is needed in **Arabic and English** (now BRQ-26). | — |
+| A-05 | ✅ Staff are available for about one day of training before each release. | Slower adoption; BO-06 at risk |
+| A-06 | ✅ Doctors (or nurses) mark visits completed during the day; anything missed is caught in the end-of-day review with reception and checked again by the Receptionist Admin (BR-ATT-06). | Visit data incomplete; BO-03 at risk |
 
 ## 9. Constraints
 
@@ -195,7 +196,7 @@ How each process changes is described in the [TO-BE Process Models](02-to-be-pro
 | C-03 | Users are non-technical; the system must be simple. |
 | C-04 | Must support **2–3 additional branches within 2 years**. |
 | C-05 | Clinic-wide revenue and other doctors' figures visible only to the owner and the accountant; each doctor sees only their own figures, behind an earnings PIN. |
-| C-06 | Must comply with Egypt's Personal Data Protection Law No. 151 of 2020 (#22). |
+| C-06 | Must comply with Egypt's Personal Data Protection Law No. 151 of 2020 (#22). Data **may be hosted outside Egypt**, covered by the owner's PDPC approvals (D-01). |
 
 ## 10. Dependencies and risks
 
@@ -203,28 +204,23 @@ How each process changes is described in the [TO-BE Process Models](02-to-be-pro
 
 | ID | Dependency | Owner |
 |---|---|---|
-| D-01 | A PDPC license for processing sensitive (health and financial) data, before go-live | Clinic owner |
+| D-01 | ✅ PDPC approvals before go-live: license for processing sensitive (health and financial) data, and permit for hosting data outside Egypt | Clinic owner |
 | D-02 | Receptionists, doctors and the accountant available to review the SRS and test each release | Clinic owner |
-| D-03 | Current written price list provided for setup before R2 | Accountant |
+| D-03 | ✅ Current written price list provided for setup before R2 | Accountant |
 
 ### Risks
 
 | ID | Risk | Mitigation |
 |---|---|---|
-| R-01 | Legal data-protection details (hosting location, license, DPO) not settled in time | Resolve as non-functional requirements in the SRS (#7); owner starts the PDPC process early |
+| R-01 | Remaining data-protection details (e.g. DPO, breach procedure) not settled in time | Resolve as non-functional requirements in the SRS (#7); hosting and license covered by D-01 |
 | R-02 | Processes described in interviews differ from reality (no observation done) | Validate the TO-BE flows with receptionists during UX (#8) |
 | R-03 | Fixed budget vs. growing scope | Strict release split; new needs go through change requests |
-| R-04 | Doctors do not mark visits completed, so visit data is incomplete | Keep it to one action; nurse can do it on the doctor's account; monitor in the first weeks |
+| R-04 | Doctors do not mark visits completed, so visit data is incomplete | Low: one action for the doctor or nurse; end-of-day review with reception; second check by the Receptionist Admin (BR-ATT-06) |
 | R-05 | Staff keep using paper in parallel after launch | Migrate future bookings first (BRQ-25); owner announces a cut-over day |
 
 ## 11. Open questions
 
-To answer before this BRD is approved.
-
-| # | Question | Ask |
-|---|---|---|
-| 1 | Is the interface needed in Arabic, English or both (A-04)? | Owner |
-| 2 | Where may patient data be hosted — in Egypt only, or abroad with a PDPC transfer permit? | Owner (legal advice) |
+None. Answered 2026-12-05: interface in Arabic and English (BRQ-26); hosting outside Egypt allowed with the owner's PDPC approvals (C-06, D-01).
 
 ## 12. Traceability
 
@@ -235,7 +231,7 @@ To answer before this BRD is approved.
 | BO-03 Full visit visibility | BRQ-09, 10, 18, 19, 21 |
 | BO-04 Financial traceability | BRQ-11, 12, 14 … 18, 21 |
 | BO-05 Track outstanding balances | BRQ-13, 17 |
-| BO-06 Less dependence on memory | BRQ-06, 24 |
+| BO-06 Less dependence on memory | BRQ-06, 24, 26 |
 
 | Pain point | Requirements |
 |---|---|
@@ -243,7 +239,7 @@ To answer before this BRD is approved.
 | PP-02 Unavailable doctor | BRQ-01, 02, 04, 08 |
 | PP-03 No visit audit | BRQ-09, 10, 18, 19, 21 |
 | PP-04 No financial trail | BRQ-11, 12, 15 … 18, 20 |
-| PP-05 Knowledge in people's heads | BRQ-01, 03, 05, 06, 11, 14, 24 |
+| PP-05 Knowledge in people's heads | BRQ-01, 03, 05, 06, 11, 14, 24, 26 |
 | PP-06 Outstanding balances untracked | BRQ-13 |
 
 ## 13. Approval
@@ -259,3 +255,4 @@ Consulted before approval (RACI): receptionists, doctors, accountant, delivery t
 | Version | Date | Change | Source | Approved by |
 |---|---|---|---|---|
 | 0.1 | 2026-12-05 | Initial BRD from the Problem Statement, Stakeholder Register, TO-BE models and Business Rules Catalog | #6 | — |
+| 0.2 | 2026-12-05 | Owner answers: Arabic and English (BRQ-26); hosting outside Egypt with PDPC approvals; end-of-day visit review (BRQ-10, A-06, R-04); A-05, D-01, D-03 confirmed; BRQ-19 stays Should | #6 | — |
