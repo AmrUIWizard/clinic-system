@@ -4,7 +4,7 @@
 |---|---|
 | **Document** | Problem Statement & Vision |
 | **Phase** | 0 · Discovery |
-| **Version** | 1.1 (Baselined) |
+| **Version** | 1.2 (Baselined) |
 | **Author** | Business Analyst |
 | **Approver** | Clinic Owner (Sponsor) |
 | **Status** | Approved — changes now require a Change request issue |
@@ -106,7 +106,7 @@ Priority order decided by the sponsor in #16.
 - C-02: Maximum duration **6 months**.
 - C-03: Users are non-technical; the system must be simple.
 - C-04: Must support **2–3 additional branches within 2 years**.
-- C-05: Revenue figures visible only to the owner and the accountant (doctor access to own figures: open, #18).
+- C-05: Clinic-wide revenue and other doctors' figures are visible only to the owner and the accountant; each doctor sees only their own figures, protected by an earnings PIN (#18, BR-ACC-01, BR-ACC-02, BR-ACC-10).
 
 **Assumptions**
 
@@ -140,3 +140,4 @@ Priority order decided by the sponsor in #16.
 | 0.1 | 2026-12-02 | Initial draft | — | — |
 | 1.0 | 2026-12-04 | Updated with interview findings; priorities, release scope, insurance and feedback decisions; constraints and risks | #1, #16, #17, #19 | Clinic owner |
 | 1.1 | 2026-12-05 | Corrected doctor count: 3 active doctors, capacity 5; added nurse count | #23, #29 | Clinic owner |
+| 1.2 | 2026-12-05 | C-05 updated with the #18 decision: each doctor sees own figures only, behind an earnings PIN | #18, #32 | Clinic owner |
