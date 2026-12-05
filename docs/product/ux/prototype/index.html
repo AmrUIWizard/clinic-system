@@ -615,8 +615,31 @@ function modalHtml(){
     <div class="row end mt"><button class="btn" data-act="closeModal">${T('Back')}</button>
     <button class="btn ${m.danger ? 'dangerfill' : 'primary'}" data-act="${m.act}" data-arg="${esc(m.arg || '')}" ${dis ? 'disabled' : ''}>${m.ok}</button></div></div></div>`;
 }
-let lastRoute = null;
+/* Update the page in place instead of replacing it, so the input being typed in keeps its focus,
+   caret and IME composition (Arabic). Only what changed is touched. */
+const FORM_TAGS = ['INPUT', 'TEXTAREA', 'SELECT'];
+function morphNode(o, n){
+  if (o.nodeType !== n.nodeType || o.nodeName !== n.nodeName || (o.nodeType === 1 && o.tagName === 'INPUT' && o.type !== n.getAttribute('type') && (n.getAttribute('type') || 'text') !== o.type)){ o.replaceWith(n); return; }
+  if (o.nodeType !== 1){ if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; return; }
+  for (const a of [...o.attributes]) if (!n.hasAttribute(a.name)) o.removeAttribute(a.name);
+  for (const a of [...n.attributes]) if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value);
+  if (!FORM_TAGS.includes(o.tagName) || o.tagName === 'SELECT') morphChildren(o, n);
+  if (o.tagName === 'INPUT'){
+    if (o.type === 'checkbox' || o.type === 'radio') o.checked = n.hasAttribute('checked');
+    else if (o !== document.activeElement){ const v = n.getAttribute('value') ?? ''; if (o.value !== v) o.value = v; }
+  } else if (o.tagName === 'SELECT'){ const i = [...n.options].findIndex(x => x.hasAttribute('selected')); o.selectedIndex = i >= 0 ? i : 0; }
+}
+function morphChildren(o, n){
+  const nc = [...n.childNodes];
+  nc.forEach((nn, k) => { const cur = o.childNodes[k]; if (!cur) o.appendChild(nn); else morphNode(cur, nn); });
+  while (o.childNodes.length > nc.length) o.removeChild(o.lastChild);
+}
+let lastRoute = null, rendering = false;
 function render(){
+  if (rendering) return; rendering = true;
+  try { renderNow(); } finally { rendering = false; }
+}
+function renderNow(){
   const r = route(), sc = SCREENS[r];
   const ae = document.activeElement, focusId = ae && ae.id; let caret = null;
   try { caret = ae && ae.selectionStart; } catch (e) {}
@@ -629,10 +652,12 @@ function render(){
   else if (r === 'signin') html += body;
   else html += `<div class="app ${S.ui.navOpen ? 'nav-open' : ''}" data-act-bg="1">${sidebar(r)}<div class="main">${topbar(sc)}<div class="content" id="main"><div class="page">${head(sc, sc.actions ? sc.actions() : '')}${body}</div></div></div></div>`;
   html += `</div>${modalHtml()}${S.toast ? `<div class="toasts"><div class="toast" role="status">${ic('circle-check', 18)}<div>${S.toast}</div></div></div>` : ''}`;
-  $root.innerHTML = html;
+  const tpl = document.createElement('div'); tpl.innerHTML = html;
+  if (!sameRoute) $root.innerHTML = ''; // new screen: start clean
+  morphChildren($root, tpl);
   lastRoute = r;
-  const sc1 = document.querySelector('.content, .landing'); if (sc1) sc1.scrollTop = keepTop;
-  if (sameRoute && focusId){ const el = document.getElementById(focusId); if (el){ el.focus({preventScroll:true}); try { if (caret != null) el.setSelectionRange(caret, caret); } catch (e) {} } }
+  const sc1 = document.querySelector('.content, .landing'); if (sc1 && sc1.scrollTop !== keepTop) sc1.scrollTop = keepTop;
+  if (sameRoute && focusId && document.activeElement !== document.getElementById(focusId)){ const el = document.getElementById(focusId); if (el){ el.focus({preventScroll:true}); try { if (caret != null) el.setSelectionRange(caret, caret); } catch (e) {} } }
   if (S.modal){ const f = document.querySelector('.dialog input'); if (f && !(focusId || '').startsWith('f_m')) f.focus(); }
 }
 
@@ -1032,16 +1057,16 @@ function insCalc(price){
 }
 function scFee(){
   const {a, p, d} = feeCtx(); def('fmethod', 'cash'); def('dtype', 'New patient'); def('dpct', ''); def('dreason', '');
-  const price = S.prices[d.field][a.type], ic = insCalc(price);
-  let amt = ic.share; const dl = S.ui.discs.map((x, i) => { const v = Math.round(amt * x.pct / 100); amt -= v; return [`${T(x.type)} ${x.pct}% — ${esc(T(x.reason))}`, -v, false, i]; });
+  const price = S.prices[d.field][a.type], icx = insCalc(price);
+  let amt = icx.share; const dl = S.ui.discs.map((x, i) => { const v = Math.round(amt * x.pct / 100); amt -= v; return [`${T(x.type)} ${x.pct}% — ${esc(T(x.reason))}`, -v, false, i]; });
   const total = amt + (S.ui.collectBal ? (p.balance || 0) : 0);
   const pct = +S.ui.dpct, okD = pct >= 1 && pct <= 50 && S.ui.dreason.trim();
   return `<div class="card"><div class="row between"><b style="font-size:17px">${pname(p)} · ${T(d.name)} · ${T(TYPES[a.type].label)}</b><button class="btn ghost" data-act="go" data-arg="today">${T('Today')}</button></div>
     <div class="row mt"><span>${T('Insured')}</span>${radio('fins', 'no', T('No'))}${radio('fins', 'yes', T('Yes'))}${S.ui.fins === 'yes' ? sel('fco', S.insurers.filter(i => i.active).map(i => [i.id, T(i.name) + ' — ' + i.cov + '%'])) + `<small class="muted">${T('coverage set by the owner')}</small>` : ''}</div></div>
   <div class="card scroll"><table class="tbl"><tbody>
     <tr><td>${T('Price on booking date')}</td><td class="num">${money(price)}</td><td></td></tr>
-    ${ic.lines.map(l => `<tr><td>${l[0]}</td><td class="num" ${l[2] ? 'style="font-weight:700"' : ''}>${l[1] < 0 ? '− ' + money(-l[1]) : money(l[1])}</td><td></td></tr>`).join('')}
-    <tr><td><b>${T('Patient share')}</b></td><td class="num"><b>${money(ic.share)}</b></td><td></td></tr>
+    ${icx.lines.map(l => `<tr><td>${l[0]}</td><td class="num" ${l[2] ? 'style="font-weight:700"' : ''}>${l[1] < 0 ? '− ' + money(-l[1]) : money(l[1])}</td><td></td></tr>`).join('')}
+    <tr><td><b>${T('Patient share')}</b></td><td class="num"><b>${money(icx.share)}</b></td><td></td></tr>
     ${dl.map(l => `<tr><td>${l[0]}</td><td class="num">− ${money(-l[1])}</td><td><button class="btn ghost" data-act="rmDisc" data-arg="${l[3]}" aria-label="${T('Remove')}">✕</button></td></tr>`).join('')}
     ${S.ui.collectBal ? `<tr><td>${T('Earlier balance')}</td><td class="num">${money(p.balance)}</td><td></td></tr>` : ''}
     <tr class="total"><td>${T('TO PAY NOW (in full)')}</td><td class="num">${egp(total)}</td><td></td></tr></tbody></table></div>
@@ -1058,13 +1083,13 @@ function scFee(){
 /* ---------- W-14 extras ---------- */
 function scExtras(){
   const {a, p, d} = feeCtx(); def('xsel', '0'); def('xmode', 'full'); def('xnow', '');
-  const sub = S.ui.ex.reduce((s, i) => s + S.services[i].p, 0), ic = insCalc(sub), total = ic.share;
+  const sub = S.ui.ex.filter(i => S.services[i]).reduce((s, i) => s + S.services[i].p, 0), icx = insCalc(sub), total = icx.share;
   const min = Math.ceil(total / 2), now = S.ui.xnow === '' ? min : toP(S.ui.xnow);
   const okSplit = S.ui.xmode === 'full' || (now >= min && now <= total && S.ui.xnext);
   return `<div class="card"><b style="font-size:17px">${T('Extra charges')} — ${pname(p)} · ${T('from')} ${T(d.name)}${T('\'s list')}</b>
     <div class="row mt">${sel('xsel', S.services.map((s, i) => [i, T(s.n) + ' — ' + money(s.p)]))}<button class="btn" data-act="addEx">+ ${T('Service')}</button></div>
     <table class="tbl mt"><tbody>${S.ui.ex.map((i, k) => `<tr><td>${T(S.services[i].n)}</td><td class="num">${money(S.services[i].p)}</td><td><button class="btn ghost" data-act="rmEx" data-arg="${k}" aria-label="${T('Remove')}">✕</button></td></tr>`).join('') || `<tr><td class="muted">${T('No service added yet.')}</td></tr>`}
-      ${ic.lines.map(l => `<tr><td>${l[0]}</td><td class="num">${l[1] < 0 ? '− ' + money(-l[1]) : money(l[1])}</td><td></td></tr>`).join('')}
+      ${icx.lines.map(l => `<tr><td>${l[0]}</td><td class="num">${l[1] < 0 ? '− ' + money(-l[1]) : money(l[1])}</td><td></td></tr>`).join('')}
       <tr class="total"><td>${T('TOTAL EXTRAS FOR PATIENT')}</td><td class="num">${egp(total)}</td><td></td></tr></tbody></table></div>
   <div class="card"><div class="row">${radio('xmode', 'full', T('Pay in full'))}${radio('xmode', 'split', T('Split'))}</div>
     ${S.ui.xmode === 'split' ? `<div class="mt">${field(`${T('Pay now')} (${T('at least')} ${money(min)} = 50%)`, inp('xnow', `type="number" min="0" step="0.01" placeholder="${money(min)}" style="width:160px"`))}
@@ -1320,12 +1345,12 @@ const ACT = {
   addDisc: () => { S.ui.discs.push({type: S.ui.dtype, pct: +S.ui.dpct, reason: S.ui.dreason.trim()}); S.ui.dpct = ''; S.ui.dreason = ''; },
   rmDisc: i => { S.ui.discs.splice(+i, 1); },
   toggleBal: () => { S.ui.collectBal = !S.ui.collectBal; },
-  payFee: total => { const {a, p, d} = feeCtx(), price = S.prices[d.field][a.type], ic = insCalc(price);
-    let amt = ic.share; const lines = [['Price', price]].concat(ic.lines.filter(l => !l[2]).map(l => [l[0], l[1]]), S.ui.discs.map(x => { const v = Math.round(amt * x.pct / 100); amt -= v; return [`${x.type} disc. ${x.pct}%`, -v]; }));
+  payFee: total => { const {a, p, d} = feeCtx(), price = S.prices[d.field][a.type], icx = insCalc(price);
+    let amt = icx.share; const lines = [['Price', price]].concat(icx.lines.filter(l => !l[2]).map(l => [l[0], l[1]]), S.ui.discs.map(x => { const v = Math.round(amt * x.pct / 100); amt -= v; return [`${x.type} disc. ${x.pct}%`, -v]; }));
     if (S.ui.collectBal) lines.push(['Earlier balance', p.balance]);
     S.lastReceipt = {no:'R-2026-0' + (1843 + seq), when:'12 Dec 2026 ' + tm(NOW), by: ME(), pid:p.id, doc:d.id, type:a.type, lines, paid:+total, method:S.ui.fmethod, bal:'', balAmt:0};
     if (S.ui.collectBal){ p.balance = 0; } S.ui.ptab = 'receipt'; toast(T('Paid. Receipt printed.')); go('prints'); },
-  addEx: () => { S.ui.ex.push(+S.ui.xsel); },
+  addEx: () => { const i = +(S.ui.xsel ?? 0); if (S.services[i]) (S.ui.ex = S.ui.ex || []).push(i); },
   rmEx: k => { S.ui.ex.splice(+k, 1); },
   xBookNext: () => { S.ui.xnext = true; toast(T('In the real system this opens booking (W-04) and comes back here.')); },
   payEx: () => { toast(S.ui.xmode === 'split' ? T('Paid now. The rest is due at the next appointment.') : T('Paid. Receipt printed.')); S.ui.ex = []; },
@@ -1348,9 +1373,18 @@ document.addEventListener('click', e => {
   e.preventDefault(); const f = ACT[el.dataset.act]; if (f){ f(el.dataset.arg, el); render(); }
 });
 document.addEventListener('input', e => { const el = e.target; if (!el.dataset || !el.dataset.in || el.type === 'checkbox' || el.type === 'radio' || el.tagName === 'SELECT') return; setUI(el.dataset.in, el.value); render(); });
-document.addEventListener('change', e => { const el = e.target; if (!el.dataset || !el.dataset.in) return; setUI(el.dataset.in, el.type === 'checkbox' ? el.checked : el.value); render(); });
+document.addEventListener('change', e => { const el = e.target; if (!el.dataset || !el.dataset.in) return;
+  if (el.tagName !== 'SELECT' && el.type !== 'checkbox' && el.type !== 'radio') return; setUI(el.dataset.in, el.type === 'checkbox' ? el.checked : el.value); render(); });
 document.addEventListener('submit', e => { e.preventDefault(); const f = e.target; if (f.dataset.form === 'search'){ const q = f.q.value; ACT.startBook(); S.ui.q = q; render(); } });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.modal){ S.modal = null; render(); } });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && S.modal){ S.modal = null; render(); return; }
+  // Enter in a text field presses the main (green) button of its dialog, card or sign-in form
+  const el = e.target;
+  if (e.key === 'Enter' && !e.isComposing && el.tagName === 'INPUT' && !['checkbox', 'radio'].includes(el.type) && !el.closest('form')){
+    const box = el.closest('.dialog, .card, .box'); const btn = box && [...box.querySelectorAll('button.primary, button.dangerfill')].find(b => !b.disabled);
+    if (btn){ e.preventDefault(); btn.click(); }
+  }
+});
 window.addEventListener('hashchange', render);
 
 /* ---------- Arabic ---------- */
