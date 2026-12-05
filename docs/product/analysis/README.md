@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Milestone** | M1 · Analysis |
-| **Input** | [Discovery documents](../discovery/) — Problem Statement v1.0, interview notes |
+| **Input** | [Discovery documents](../discovery/) — Problem Statement v1.1, interview notes |
 | **Output** | Approved requirements (BRD + SRS) ready for UX and technical design |
 
 [← Back to README](../../../README.md)
@@ -14,9 +14,9 @@
 
 | # | Document | What it answers | Issue | Status |
 |---|---|---|---|---|
-| 01 | [AS-IS Process Models](01-as-is-processes.md) | How does the clinic work **today**? | #4 | 📝 Draft |
-| 02 | [TO-BE Process Models](02-to-be-processes.md) | How will it work **with the system**? | #4 | 📝 Draft |
-| 03 | [Business Rules Catalog](03-business-rules-catalog.md) | Which **policies** must always hold? | #5 | 📝 Draft |
+| 01 | [AS-IS Process Models](01-as-is-processes.md) | How does the clinic work **today**? | #4 | 📝 Draft v0.2 |
+| 02 | [TO-BE Process Models](02-to-be-processes.md) | How will it work **with the system**? | #4 | 📝 Draft v0.3 |
+| 03 | [Business Rules Catalog](03-business-rules-catalog.md) | Which **policies** must always hold? | #5 | ✅ Baselined v1.0 |
 | 04 | Business Requirements Document (BRD) | What does the **business** need, and why? | #6 | ⏳ |
 | 05 | Software Requirements Specification (SRS) | What exactly must the **software** do? | #7 | ⏳ |
 
@@ -77,7 +77,7 @@ flowchart LR
 
 ### Reading order
 
-Start with the **Overview** table at the top of each document, then open the process you need. Read AS-IS and TO-BE for the same `P-xx` side by side to see what the system changes. Each TO-BE document ends with **Pain points resolved** and **Open points**.
+Start with the **Overview** table at the top of each document, then open the process you need. Read AS-IS and TO-BE for the same `P-xx` side by side to see what the system changes. The TO-BE document ends with **Pain points resolved** and **Points resolved during TO-BE modelling**.
 
 ## 4. Releases
 
@@ -104,6 +104,10 @@ Every process and business rule is tagged with the release it belongs to.
 | `BO-xx` | Business objective | Problem Statement §6 |
 
 IDs never change or get reused, so references stay valid.
+
+### Baselined documents
+
+A ✅ **baselined** document has been approved by the sponsor. It is changed only through a **Change request** issue that the sponsor approves (example: [#29](https://github.com/AmrUIWizard/clinic-system/issues/29)); each change bumps the version and adds a revision-history row.
 
 ### Status icons
 

@@ -38,13 +38,14 @@ Documents are added phase by phase. ✅ = baselined · 📝 = draft / working do
 
 | Phase | Document | Owner | Status |
 |---|---|---|---|
-| 0 · Discovery | [Problem Statement & Vision](docs/product/discovery/01-problem-statement.md) | BA | ✅ v1.0 |
-| 0 · Discovery | [Stakeholder Register](docs/product/discovery/02-stakeholder-register.md) | BA | ✅ v1.0 |
+| 0 · Discovery | [Problem Statement & Vision](docs/product/discovery/01-problem-statement.md) | BA | ✅ v1.1 |
+| 0 · Discovery | [Stakeholder Register](docs/product/discovery/02-stakeholder-register.md) | BA | ✅ v1.1 |
 | 0 · Discovery | [Elicitation Plan & Interview Guides](docs/product/discovery/03-elicitation-plan.md) | BA | 📝 Completed |
 | 0 · Discovery | [Interview Notes](docs/product/discovery/notes/README.md) | BA | 📝 Completed |
 | 0 · Planning | Milestones & Timeline | BA / PM | ⏳ |
-| 1 · Analysis | [AS-IS](docs/product/analysis/01-as-is-processes.md) / [TO-BE](docs/product/analysis/02-to-be-processes.md) Process Models | BA | 📝 v0.2 |
-| 1 · Analysis | [Business Rules Catalog](docs/product/analysis/03-business-rules-catalog.md) | BA | 📝 v0.2 |
+| 1 · Analysis | [AS-IS](docs/product/analysis/01-as-is-processes.md) / [TO-BE](docs/product/analysis/02-to-be-processes.md) Process Models | BA | 📝 v0.2 / v0.3 |
+| 1 · Analysis | [Business Rules Catalog](docs/product/analysis/03-business-rules-catalog.md) | BA | ✅ v1.0 |
+| 1 · Analysis | Business Requirements Document (BRD) | BA | ⏳ |
 | 1 · Analysis | Software Requirements Specification (SRS) | BA | ⏳ |
 | 2 · UX | User Journeys & Wireframes | Designer | ⏳ |
 | 3 · Design | Technical Design Doc | Tech Lead | ⏳ |
