@@ -24,7 +24,7 @@ The wireframes are a **clickable HTML page**: open the link above (Ctrl / ⌘ + 
 
 ## 1. Purpose and conventions
 
-- The wireframes fix **what is on each screen, what each button does and how screens connect**. They are mid-fidelity: real layout and the agreed **green** colour palette, but the clinic name and logo are placeholders.
+- The wireframes fix **what is on each screen, what each button does and how screens connect**. They use the same design system as the team's earlier prototype (sidebar app shell, Geist font, primary green `#138F70`); the clinic name and logo are placeholders.
 - Every screen shows its **ID (`W-xx`)**, its release (**R1** / **R2**) and the requirements it comes from (`UC-xx`, `FR-…`, `NFR-…`, `BR-…`, `J-xx`), so it can be traced back to the [SRS](../analysis/05-software-requirements.md).
 - **Arabic first, right-to-left**, with an English switch (P8, NFR-USE-03). Numbers, phone numbers and times stay left-to-right.
 - **Statuses** use the same colour everywhere: Booked (blue), Arrived (amber), Completed (green), Cancelled (grey), No-show (red).
