@@ -338,6 +338,102 @@ button.stat:hover{box-shadow:var(--shadow-md);border-color:#C9D2CF}
 }
 
 .card.scroll>h3{padding:0 24px}
+
+/* ---------- v0.3 forms: labels above, one column, dependent fields revealed underneath ---------- */
+.field .req{color:var(--destructive)}
+.field .opt{color:var(--muted-foreground);font-weight:400}
+.field .help{font-size:12px;line-height:16px;color:var(--muted-foreground)}
+.field .error{font-size:12px;line-height:16px;color:var(--destructive);display:flex;gap:6px;align-items:center}
+.field input:not([type=checkbox]):not([type=radio]),.field select{width:100%}
+.field input.err{border-color:var(--destructive);box-shadow:0 0 0 3px rgba(220,38,38,.15)}
+.form{display:flex;flex-direction:column;max-width:560px}
+.form.wide{max-width:none}
+.form-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.seg{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:var(--muted);flex-wrap:wrap;max-width:100%}
+.seg button{height:32px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--muted-foreground);font-weight:500;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.seg button:hover{color:var(--foreground)}
+.seg button.on{background:#fff;color:var(--foreground);box-shadow:var(--shadow-sm)}
+.seg.full{display:flex}.seg.full button{flex:1}
+.reveal{padding:16px 16px 2px;border:1px solid var(--border);border-inline-start:3px solid var(--primary);background:var(--canvas);border-radius:10px;margin:-2px 0 16px}
+.card-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px}
+.card-head>div{flex:1;min-width:0}
+.card-head h2{margin:0}
+.card-head p{margin:2px 0 0;color:var(--muted-foreground);font-size:13px}
+.sec-no{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:600;font-size:13px;background:var(--accent);color:var(--accent-foreground)}
+.sec-no.done{background:var(--primary);color:#fff}
+.card.dim{opacity:.55;pointer-events:none}
+.form-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding-top:16px;margin-top:4px;border-top:1px solid var(--border)}
+input[type=checkbox].switch{appearance:none;width:36px;height:20px;border-radius:999px;background:#C9D2CF;position:relative;cursor:pointer;flex:none;transition:background .15s;margin:0;padding:0;border:0;box-shadow:none}
+.switch::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .15s}
+input[type=checkbox].switch:checked{background:var(--primary);background-image:none;border:0}
+.switch:checked::after{transform:translateX(16px)}
+[dir=rtl] .switch:checked::after{transform:translateX(-16px)}
+.switch-row{display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--background);margin-bottom:14px}
+.switch-row b{display:block;font-weight:500}
+.switch-row small{display:block;color:var(--muted-foreground)}
+.switch-row.on{border-color:var(--primary);background:var(--secondary)}
+.opt-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.opt-card{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--border);border-radius:10px;cursor:pointer;background:var(--background);text-align:start;width:100%;font:inherit;color:inherit}
+.opt-card:hover{background:var(--canvas)}
+.opt-card.sel{border-color:var(--primary);background:var(--secondary);box-shadow:0 0 0 1px var(--primary)}
+.opt-card .grow{min-width:0}
+.opt-card b{font-weight:600}
+.opt-card small{display:block;color:var(--muted-foreground)}
+.picked{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--primary);border-radius:10px;background:var(--secondary)}
+.picked .grow small{display:block;color:var(--muted-foreground)}
+.input-wrap{position:relative}
+.input-wrap svg{position:absolute;inset-inline-start:12px;top:10px;color:var(--muted-foreground);pointer-events:none}
+.input-wrap input{padding-inline-start:36px!important}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.toolbar .input-wrap{flex:1;min-width:220px;max-width:420px}
+.table-wrap{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow-x:auto;box-shadow:var(--shadow-xs)}
+.table-wrap table{min-width:720px}
+tr.click{cursor:pointer}
+tr.click:hover td{background:var(--canvas)}
+td .t1{font-weight:500;display:block}
+td .t2{font-size:12px;color:var(--muted-foreground);display:block}
+.empty{padding:40px 24px;text-align:center;color:var(--muted-foreground);display:flex;flex-direction:column;align-items:center;gap:8px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin:0}
+.kv dt{font-size:12px;font-weight:500;color:var(--muted-foreground);margin-bottom:2px}
+.kv dd{margin:0;font-weight:500}
+.g-main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.profile{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.profile .avatar{width:56px;height:56px;font-size:20px}
+.profile h2{font-size:22px;line-height:28px;margin:0}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted-foreground);font-weight:500;text-decoration:none;align-self:flex-start}
+.back:hover{color:var(--foreground)}
+[dir=rtl] .back svg{transform:scaleX(-1)}
+.item{border:1px solid var(--border);border-radius:12px;padding:14px 16px;background:var(--background)}
+.item+.item{margin-top:10px}
+.item.done{background:var(--canvas)}
+.item-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.item-head .grow{min-width:0}
+.dialog.wide{max-width:640px}
+.dialog{max-height:calc(100vh - 48px);overflow:auto}
+.dialog .sub{color:var(--muted-foreground);margin:-4px 0 16px}
+/* doctor timeline */
+.tl{display:flex;flex-direction:column}
+.tl-row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:stretch}
+.tl-time{font:500 12px/16px var(--font-mono);color:var(--muted-foreground);padding-top:12px;text-align:end}
+.tl-block{border:1px solid var(--border);border-inline-start:4px solid var(--border);border-radius:10px;padding:10px 14px;margin:4px 0;background:var(--background);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tl-block .grow{min-width:0}
+.tl-block.booked{border-inline-start-color:var(--info)}
+.tl-block.arrived{border-inline-start-color:var(--warning);background:#FFFBEB}
+.tl-block.completed{border-inline-start-color:var(--success);opacity:.75}
+.tl-block.cancelled,.tl-block.noshow{border-inline-start-color:var(--muted-foreground);opacity:.6}
+.tl-block.brk{border-style:dashed;border-inline-start-style:solid;border-inline-start-color:var(--warning);background:repeating-linear-gradient(-45deg,transparent 0 7px,rgba(180,83,9,.06) 7px 9px);color:var(--warning);font-weight:500}
+.tl-block.free{border-style:dashed;color:var(--muted-foreground);background:none}
+.tl-block.inroom{box-shadow:0 0 0 2px var(--primary)}
+.tl-now{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;color:var(--danger);font:600 12px/16px var(--font-mono)}
+.tl-now span:first-child{text-align:end}
+.tl-now i{height:2px;background:var(--danger);border-radius:2px;position:relative}
+.tl-now i::before{content:"";position:absolute;inset-inline-start:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--danger)}
+@media (max-width:1100px){.g-main{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.form-2,.kv{grid-template-columns:minmax(0,1fr)}.seg{display:flex}.seg button{flex:1}}
+.r2tag{display:inline-block;font-size:11px;line-height:16px;font-weight:600;padding:0 6px;border-radius:4px;background:var(--muted);color:var(--muted-foreground);vertical-align:middle}
+.card.scroll .tbl th:first-child,.card.scroll .tbl td:first-child{padding-inline-start:24px}
+.chip.more{border-style:dashed;color:var(--primary)}
+.ds.notready{background:var(--muted);color:var(--muted-foreground)}
 </style>
 </head>
 <body>
@@ -399,7 +495,7 @@ const SEED = () => ({
     ap('a4','p5','hassan',0,'17:30','FU','booked'),
     ap('a5','p13','hassan',0,'19:00','N','booked'),
     ap('a6','p6','mona',0,'16:00','FU','booked'),
-    ap('a7','p7','mona',0,'16:15','FU','arrived'),
+    ap('a7','p7','mona',0,'16:15','FU','arrived', {paid:8400, paidHow:'Card'}),
     ap('a8','p8','mona',0,'16:30','FU','booked'),
     ap('a9','p9','mona',0,'16:45','FU','booked'),
     ap('a20','p1','mona',0,'17:00','N','arrived', {apology:true}),
@@ -463,14 +559,17 @@ const SCREENS = {
   signin:      {w:'W-01', title:'Sign in', rel:'R1', role:'rec', users:'All', refs:'UC-01 · NFR-SEC-03 · FR-USR-04', bare:true, render:()=>scSignin()},
   today:       {w:'W-02', title:'Today', rel:'R1', role:'rec', users:'Receptionists', refs:'UC-05, UC-08 · FR-ATT-04, FR-BKG-05 · J-01, J-03', render:()=>scToday(),
                 actions:()=>`<button class="btn" data-act="startBook" data-arg="walkin" ${S.closed ? 'disabled' : ''}>${ic('user-plus')}${T('Walk-in')}</button><button class="btn primary" data-act="startBook" ${S.closed ? 'disabled' : ''}>${ic('plus')}${T('Book')}</button>`},
-  patients:    {w:'W-03', title:'Find or create patient', rel:'R1', role:'rec', users:'Receptionists', refs:'UC-05 · FR-BKG-02 · BR-BKG-08 · FR-DPR-01 · J-01', render:()=>scPatients()},
+  patients:    {w:'W-03', title:'Patients', rel:'R1', role:'rec', users:'Receptionists', refs:'UC-05 · FR-BKG-02 · BR-BKG-08 · FR-DPR-01 · J-01', render:()=>scPatients(),
+                actions:()=>`<button class="btn primary" data-act="startBook" data-arg="new">${ic('user-plus')}${T('New patient')}</button>`},
+  patient:     {w:'W-21', title:'Patient profile', rel:'R1', role:'rec', users:'Receptionists', refs:'UC-05, UC-06, UC-07 · FR-BKG-02, 08 · FR-DPR-01', render:()=>scPatient()},
   book:        {w:'W-04', title:'Book an appointment', rel:'R1', role:'rec', users:'Receptionists', refs:'UC-05, UC-06 · FR-BKG-03, 04, 07 · J-01, J-03', render:()=>scBook()},
   appointment: {w:'W-05', title:'Appointment details', rel:'R1', role:'rec', users:'Receptionists', refs:'UC-06, UC-07 · FR-BKG-08, 10 · FR-AUD-01', render:()=>scAppointment()},
   checkin:     {w:'W-06', title:'Check-in', rel:'R1', role:'rec', users:'Receptionists', refs:'UC-08 · FR-DPR-01 · BR-ATT-03 · J-03', render:()=>scCheckin()},
   late:        {w:'W-07', title:'Doctor late or absent', rel:'R1', role:'rec', users:'Receptionists', refs:'UC-04 · FR-BKG-09 · FR-SCH-05 · J-02, J-08', render:()=>scLate()},
   eod:         {w:'W-08', title:'End-of-day review', rel:'R1', role:'ra', users:'Receptionists, Receptionist Admin', refs:'UC-10 · FR-ATT-06 · BR-ATT-06 · J-04', render:()=>scEod()},
   schedule:    {w:'W-09', title:'Doctor schedule', rel:'R1', role:'ra', users:'Receptionist Admin', refs:'UC-03 · FR-SCH-03, 05 · BR-OVR-03 · J-08', render:()=>scSchedule()},
-  accounts:    {w:'W-10', title:'Accounts', rel:'R1', role:'ra', users:'Receptionist Admin, Owner', refs:'UC-02 · FR-USR-03 · BR-ACC-07', render:()=>scAccounts()},
+  accounts:    {w:'W-10', title:'Accounts', rel:'R1', role:'ra', users:'Receptionist Admin, Owner', refs:'UC-02 · FR-USR-03 · BR-ACC-07', render:()=>scAccounts(),
+                actions:()=>`<button class="btn primary" data-act="newUser" ${canCreate().length ? '' : 'disabled'}>${ic('user-plus')}${T('New account')}</button>`},
   myday:       {w:'W-11', title:'My day', rel:'R1', role:'doc', users:'Doctor', refs:'UC-09 · FR-ATT-04 · BR-ACC-10 · J-05', render:()=>scMyday()},
   earnings:    {w:'W-12', title:'My earnings', rel:'R2', role:'doc', users:'Doctor', refs:'UC-20 · NFR-SEC-05 · FR-RPT-06 · J-05', render:()=>scEarnings()},
   fee:         {w:'W-13', title:'Visit fee at check-in', rel:'R2', role:'rec', users:'Receptionists', refs:'UC-14 · FR-PAY-03, 05 · J-03', render:()=>scFee()},
@@ -507,18 +606,40 @@ let toastTimer;
 function toast(msg){ S.toast = msg; clearTimeout(toastTimer); toastTimer = setTimeout(() => { S.toast = null; render(); }, 3200); }
 function go(r){ S.modal = null; if (location.hash.slice(1) === r) render(); else location.hash = r; }
 function route(){ const r = location.hash.slice(1); return SCREENS[r] ? r : 'screens'; }
-const reasonField = () => field(`${T('Reason')} <small>(${T('required')})</small>`, inp('mreason', 'autocomplete="off"'));
+const reasonField = () => fld(T('Reason'), inp('mreason', 'autocomplete="off"'), {req:true, for: fid('mreason')});
+/* v0.3 form helpers: label above the control, one column, dependent fields revealed underneath */
+const fld = (label, html, o = {}) => `<div class="field ${o.cls || ''}"><label ${o.for ? `for="${o.for}"` : ''}>${label}${o.req ? ' <span class="req" aria-hidden="true">*</span>' : ''}${o.opt ? ` <span class="opt">(${T('optional')})</span>` : ''}</label>${html}${o.help ? `<span class="help">${o.help}</span>` : ''}${o.err ? `<span class="error" role="alert">${ic('alert', 14)}${o.err}</span>` : ''}</div>`;
+const seg = (path, opts, cls = '') => `<div class="seg ${cls}" role="radiogroup">${opts.map(([v, l]) => { const on = String(getUI(path)) === String(v);
+  return `<button type="button" role="radio" aria-checked="${on}" class="${on ? 'on' : ''}" data-act="set" data-arg="${path}|${esc(v)}">${l}</button>`; }).join('')}</div>`;
+const sw = (path, title, sub = '', dflt = false) => { const v = getUI(path); const on = v === undefined ? dflt : v;
+  return `<label class="switch-row ${on ? 'on' : ''}"><input type="checkbox" class="switch" role="switch" data-in="${path}" ${on ? 'checked' : ''}><span><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</span></label>`; };
+const reveal = html => `<div class="reveal">${html}</div>`;
+const secHead = (no, title, sub, done) => `<div class="card-head"><span class="sec-no ${done ? 'done' : ''}">${done ? ic('circle-check', 16) : no}</span><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div></div>`;
+const slotChips = (key, list, on, act, argOf) => { const all = getUI('more.' + key); let shown = all ? list : list.slice(0, 10); const picked = list.find(on); if (picked !== undefined && !shown.includes(picked)) shown = shown.concat(picked);
+  return shown.map(t => `<button class="chip ${on(t) ? 'on' : ''}" data-act="${act}" data-arg="${argOf(t)}" aria-pressed="${!!on(t)}">${tm(t)}</button>`).join('')
+    + (list.length > 10 && !all ? `<button class="chip more" data-act="set" data-arg="more.${key}|1">+${list.length - 10} ${T('more')}</button>` : ''); };
+const searchBox = (path, ph) => `<div class="input-wrap">${ic('search')}${inp(path, `type="search" autocomplete="off" placeholder="${ph}" aria-label="${ph}"`)}</div>`;
+/* dates: the prototype has one week, Sat 12 – Fri 18 Dec 2026 */
+const DLONG = ['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'];
+const ISO = i => '2026-12-' + (12 + i);
+const dayOf = iso => { const m = /^2026-12-(\d\d)$/.exec(iso || ''); if (!m) return -1; const i = +m[1] - 12; return i >= 0 && i <= 6 ? i : -1; };
+const dayText = i => `${T(DLONG[i])}, ${T(DAYS[i].slice(4))}${i === 0 ? ' · ' + T('today') : i === 1 ? ' · ' + T('tomorrow') : ''}`;
+const dateErr = iso => !iso ? T('Choose a date.') : dayOf(iso) < 0 ? T('The prototype has one week: choose 12 – 18 Dec 2026.') : '';
+const insName = p => p.ins ? T(INS(p.ins).name) : T('Not insured');
+const liveA = a => a.status === 'booked' || a.status === 'arrived';
+
 
 /* ---------- scheduling engine ---------- */
 function docState(d){
   if (d.absent) return ['absent', T('ABSENT')];
   if (d.late && NOW < d.late) return ['late', T('LATE until') + ' ' + tm(d.late)];
   if (d.inRoom) return ['with', T('WITH PATIENT')];
+  if (d.ready === false) return ['notready', T('NOT READY')];
   return ['free', T('FREE')];
 }
 function freeSlots(docId, day, dur, ignore){
   const d = D(docId), w = d.week[day];
-  if (!w || (day === 0 && d.absent)) return [];
+  if (!w || (day === 0 && d.absent) || (d.leave && day >= d.leave[0] && day <= d.leave[1])) return [];
   let s = mn(w.s), e = mn(w.e); const b = mn(w.b);
   if (day === 0){ s = Math.max(s, Math.ceil(NOW / 15) * 15, d.late || 0); if (d.early) e = Math.min(e, d.early); }
   const busy = S.appts.filter(a => a.doc === docId && a.day === day && a.id !== ignore && !DEAD(a)).map(a => [a.t, a.t + a.dur]);
@@ -529,6 +650,7 @@ function freeSlots(docId, day, dur, ignore){
 }
 function whyNoSlots(d, day){
   if (!d.week[day]) return T('Not working this day');
+  if (d.leave && day >= d.leave[0] && day <= d.leave[1]) return T('On leave');
   if (day === 0 && d.absent) return T('Absent today');
   return T('Fully booked');
 }
@@ -590,7 +712,9 @@ function badge(r){
   if (r === 'late'){ const n = S.calls.filter(c => c.state !== 'resolved').length; return n ? `<span class="count">${n}</span>` : ''; }
   return SCREENS[r].rel === 'R2' ? '<span class="r2tag">R2</span>' : '';
 }
+const NAVPARENT = {patient:'patients', appointment:'today', checkin:'today'};
 function sidebar(cur){
+  cur = NAVPARENT[cur] || cur;
   const me = ROLES[S.role];
   return `<aside class="sidebar"><div class="sb-head"><a class="logo" href="#screens"><span class="logo-mark">${ic('heart-pulse', 20)}</span><span><b>${T('Clinic Name')}</b><small>${T('Main branch')}</small></span></a></div>
     <nav class="sb-nav" aria-label="${T('Menu')}">${NAVGROUPS[S.role].map(([g, items]) => `<div><div class="sb-group-label">${T(g)}</div>${items.map(r =>
@@ -610,9 +734,10 @@ function head(sc, actions = ''){
 }
 function modalHtml(){
   const m = S.modal; if (!m) return '';
-  const dis = m.need && !String(getUI(m.need) || '').trim();
-  return `<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="dialog"><h2 id="mtitle">${m.title}</h2>${m.html || ''}${m.need ? reasonField() : ''}
-    <div class="row end mt"><button class="btn" data-act="closeModal">${T('Back')}</button>
+  const body = typeof m.html === 'function' ? m.html() : (m.html || '');
+  const dis = (m.need && !String(getUI(m.need) || '').trim()) || (m.can && !m.can());
+  return `<div class="overlay" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="dialog ${m.wide ? 'wide' : ''}"><div class="row between" style="margin-bottom:12px;flex-wrap:nowrap"><h2 id="mtitle" style="margin:0">${m.title}</h2><button class="btn ghost icon" data-act="closeModal" aria-label="${T('Close')}">✕</button></div>${body}${m.need ? reasonField() : ''}
+    <div class="form-actions"><button class="btn" data-act="closeModal">${T('Back')}</button>
     <button class="btn ${m.danger ? 'dangerfill' : 'primary'}" data-act="${m.act}" data-arg="${esc(m.arg || '')}" ${dis ? 'disabled' : ''}>${m.ok}</button></div></div></div>`;
 }
 /* Update the page in place instead of replacing it, so the input being typed in keeps its focus,
@@ -658,7 +783,7 @@ function renderNow(){
   lastRoute = r;
   const sc1 = document.querySelector('.content, .landing'); if (sc1 && sc1.scrollTop !== keepTop) sc1.scrollTop = keepTop;
   if (sameRoute && focusId && document.activeElement !== document.getElementById(focusId)){ const el = document.getElementById(focusId); if (el){ el.focus({preventScroll:true}); try { if (caret != null) el.setSelectionRange(caret, caret); } catch (e) {} } }
-  if (S.modal){ const f = document.querySelector('.dialog input'); if (f && !(focusId || '').startsWith('f_m')) f.focus(); }
+  if (S.modal && !S.modal._f){ S.modal._f = true; const f = document.querySelector('.dialog input:not([type=checkbox]), .dialog select'); if (f) f.focus({preventScroll:true}); }
 }
 
 /* ---------- W-00 start page ---------- */
@@ -675,10 +800,10 @@ function scIndex(){
     return `<button class="scard" data-act="open" data-arg="${r}"><span class="row"><span class="iconbox">${ic(r === 'signin' ? 'lock' : NAVICON[r] || 'grid', 18)}</span><span class="grow"></span><span class="wid">${s.w}</span><span class="rel ${s.rel === 'R2' ? 'r2' : ''}">${s.rel}</span></span>
       <span class="t">${T(s.title)}</span><small class="muted">${T('For')}: ${T(s.users)}</small><small class="refs">${s.refs}</small><span class="go">${T('Open')} ${ic('arrow-right', 14)}</span></button>`; };
   return `<div class="landing-inner">
-  <section class="hero"><span class="hero-tag">${T('UX · Phase 2 · Draft v0.2')}</span><h1>${T('Clinic system — clickable wireframes')}</h1>
+  <section class="hero"><span class="hero-tag">${T('UX · Phase 2 · Draft v0.3')}</span><h1>${T('Clinic system — clickable wireframes')}</h1>
     <p>${T('Click through the screens the way the staff will use them. Every screen has its ID (W-xx) and the requirements it comes from, so you can trace it back to the SRS. The data is sample data and nothing is saved.')}</p>
     <div class="row mt"><button class="btn hw" data-act="open" data-arg="today">${ic('calendar')}${T('Open as receptionist')}</button><button class="btn hg" data-act="open" data-arg="signin">${ic('lock')}${T('Start from sign in')}</button></div>
-    <div class="hero-stats"><div><b>20</b><small>${T('screens')}</small></div><div><b>5</b><small>${T('user roles')}</small></div><div><b>5</b><small>${T('usability tasks')}</small></div><div><b>AR · EN</b><small>${T('right-to-left ready')}</small></div></div></section>
+    <div class="hero-stats"><div><b>21</b><small>${T('screens')}</small></div><div><b>5</b><small>${T('user roles')}</small></div><div><b>5</b><small>${T('usability tasks')}</small></div><div><b>AR · EN</b><small>${T('right-to-left ready')}</small></div></div></section>
   <div class="how">${['Use "View as" in the dark bar to see what each user sees.', 'Press عربي to see the Arabic, right-to-left layout.', 'R2 screens (payments, reports) come in Release 2.', 'Reset sample data brings everything back to the start.'].map((x, i) => `<div><span class="no">${i + 1}</span><span>${T(x)}</span></div>`).join('')}</div>
   <div class="sec-title"><div><span class="eyebrow">${T('Usability check')}</span><h2>${T('Usability tasks')}</h2></div><p>${T('These are the tasks receptionists try without help in the usability check (User Journeys §5).')}</p></div>
   <div class="grid">${TASKS.map(t => `<button class="scard" data-act="task" data-arg="${t.id}"><span class="row"><span class="iconbox">${ic(t.icon, 18)}</span><span class="grow"></span><span class="wid">${t.id}</span></span><span class="t">${T(t.title)}</span><span class="muted">${T(t.text)}</span><small class="refs">${T(t.goal)}</small><span class="go">${T(t.start)} ${ic('arrow-right', 14)}</span></button>`).join('')}</div>
@@ -747,159 +872,252 @@ function scToday(){
 }
 
 /* ---------- W-03 patients ---------- */
+function pastVisits(p){
+  const n = +p.id.slice(1) || 1; if (!p.last || p.last === '—') return [];
+  const dates = [p.last, String(n % 20 + 5).padStart(2, '0') + ' Oct', String(n % 25 + 3).padStart(2, '0') + ' Sep'];
+  const docs = ['hassan', 'mona', 'tamer', 'karim'], doc = docs[n % 4];
+  return dates.slice(0, n % 3 + 1).map((dt, i, arr) => ({date: dt + (dt.length < 7 ? ' 2026' : ''), doc, type: i === arr.length - 1 ? 'N' : 'FU', status: 'completed'}));
+}
+const nextAppt = p => S.appts.filter(a => a.pid === p.id && liveA(a)).sort((x, y) => x.day - y.day || x.t - y.t)[0];
+const pMatch = (p, q) => { const dq = digits(q); return !q || p.name.toLowerCase().includes(q.toLowerCase()) || T(p.name).includes(q) || (dq.length >= 3 && digits(p.phone).includes(dq)); };
 function scPatients(){
-  const q = (def('q', '')).trim(), dq = digits(q);
-  const matches = q.length >= 3 ? S.patients.filter(p => p.name.toLowerCase().includes(q.toLowerCase()) || T(p.name).includes(q) || (dq.length >= 3 && digits(p.phone).includes(dq))) : [];
-  const samePhone = matches.length > 1 && matches.every(p => digits(p.phone) === digits(matches[0].phone));
-  if (S.ui.pid && !matches.some(p => p.id === S.ui.pid)) S.ui.pid = null;
-  let h = '';
-  if (S.ui.walkin) h += `<div class="alert info">${T('Walk-in: the booking will be for today.')}</div>`;
-  else if (S.ui.prefill) h += `<div class="alert info">${T('Booking')} ${T(D(S.ui.prefill.doc).name)} · ${tm(S.ui.prefill.t)} — ${T('choose the patient first.')}</div>`;
-  h += `<div class="card">${field(T('Find patient (phone or name)'), inp('q', `type="search" autocomplete="off" placeholder="${T('e.g. 0100 123 4567 or Mariam')}"`), T('Search starts after 3 characters.'))}`;
-  if (q.length >= 3){
-    h += samePhone ? `<p><b>${matches.length} ${T('patients use this number')}</b></p>` : `<p class="muted">${matches.length} ${T('found')}</p>`;
-    h += matches.map(p => `<label class="radio ${S.ui.pid === p.id ? 'on' : ''}" style="display:flex;margin-bottom:6px;padding:10px 12px;align-items:flex-start">
-      <input type="radio" name="pid" data-in="pid" value="${p.id}" ${S.ui.pid === p.id ? 'checked' : ''}>
-      <span class="grow"><b>${pname(p)}</b> · ${p.phone}<br><small>${T('Insured')}: ${p.ins ? esc(T(INS(p.ins).name)) : T('No')} · ${T('Last visit')} ${T(p.last)}</small>
-      ${p.balance ? `<br><small class="flag money">R2 · ${T('Owes')} ${egp(p.balance)}</small>` : ''}</span></label>`).join('');
-    if (!matches.length) h += `<p>${T('No patient found. Add a new patient.')}</p>`;
+  def('plist', 'today'); const q = def('pq', '').trim();
+  const todays = S.appts.filter(a => a.day === 0).sort((x, y) => x.t - y.t), nToday = new Set(todays.map(a => a.pid)).size;
+  let h = `<div class="toolbar">${seg('plist', [['today', `${T('Today')} · ${nToday}`], ['all', `${T('All patients')} · ${S.patients.length}`]])}
+    ${searchBox('pq', T('Search by name or phone'))}</div>`;
+  if (S.ui.plist === 'today'){
+    const rows = todays.filter(a => pMatch(P(a.pid), q));
+    h += `<div class="table-wrap"><table class="tbl"><thead><tr><th>${T('Time')}</th><th>${T('Patient')}</th><th>${T('Doctor')}</th><th>${T('Visit')}</th><th>${T('Status')}</th><th></th></tr></thead><tbody>
+      ${rows.map(a => { const p = P(a.pid), d = D(a.doc); return `<tr class="click" data-act="openPatient" data-arg="${p.id}" tabindex="0"><td class="num"><b>${tm(a.t)}</b></td>
+        <td><span class="t1">${pname(p)}</span><span class="t2">${p.phone}</span></td><td><span class="t1">${T(d.name)}</span><span class="t2">${T(FIELDS[d.field])}</span></td>
+        <td>${T(TYPES[a.type].label)}</td><td>${chip(a.status)}</td><td>${p.balance && p.due === a.id ? `<span class="flag money">R2 · ${T('owes')} ${money(p.balance)}</span>` : ''}${!p.consent ? `<span class="flag">${T('Consent form not signed')}</span>` : ''}</td></tr>`; }).join('')}
+      </tbody></table>${rows.length ? '' : `<div class="empty">${ic('search', 20)}<b>${T('No patient found.')}</b><span>${T('Check the spelling or search all patients.')}</span></div>`}</div>`;
+  } else {
+    const rows = S.patients.filter(p => pMatch(p, q));
+    h += `<div class="table-wrap"><table class="tbl"><thead><tr><th>${T('Patient')}</th><th>${T('Insurance')}</th><th>${T('Last visit')}</th><th>${T('Next appointment')}</th><th class="num">${T('Visits')}</th><th></th></tr></thead><tbody>
+      ${rows.map(p => { const nx = nextAppt(p); return `<tr class="click" data-act="openPatient" data-arg="${p.id}" tabindex="0"><td><span class="t1">${pname(p)}</span><span class="t2">${p.phone}</span></td>
+        <td>${insName(p)}</td><td>${T(p.last)}</td><td>${nx ? `<span class="t1">${T(DAYS[nx.day])} · ${tm(nx.t)}</span><span class="t2">${T(D(nx.doc).name)}</span>` : '<span class="muted">—</span>'}</td>
+        <td class="num">${pastVisits(p).length + S.appts.filter(a => a.pid === p.id && a.status === 'completed').length}</td><td>${p.balance ? `<span class="flag money">R2 · ${T('owes')} ${money(p.balance)}</span>` : ''}</td></tr>`; }).join('')}
+      </tbody></table>${rows.length ? '' : `<div class="empty">${ic('search', 20)}<b>${T('No patient found.')}</b><button class="btn primary" data-act="startBook" data-arg="new">${ic('user-plus')}${T('Add new patient')}</button></div>`}</div>`;
   }
-  h += `<div class="row end mt"><button class="btn" data-act="newPatient">+ ${T('New patient')}</button>
-    <button class="btn primary" data-act="continueBook" ${S.ui.pid ? '' : 'disabled'}>${T('Continue to booking')}</button></div></div>`;
-  if (S.ui.newp){
-    def('np_name', ''); def('np_phone', dq.length >= 3 ? q : ''); def('np_ins', 'no'); def('np_ch', 'reception'); def('np_co', 'misr');
-    const ok = S.ui.np_name.trim() && digits(S.ui.np_phone).length >= 11 && S.ui.np_consent;
-    h += `<div class="card"><h2>${T('New patient')}</h2>
-      ${field(T('Name'), inp('np_name', 'autocomplete="off"'))}
-      ${field(T('Phone'), inp('np_phone', 'type="tel" inputmode="tel" autocomplete="off" placeholder="01xx xxx xxxx"'), T('11 digits. Several patients may share one number.'))}
-      <div class="field"><label>${T('Insured')}</label><div class="row">${radio('np_ins', 'no', T('No'))}${radio('np_ins', 'yes', T('Yes'))}
-        ${S.ui.np_ins === 'yes' ? sel('np_co', S.insurers.map(i => [i.id, T(i.name)])) : ''}</div></div>
-      <div class="field"><label>${T('Data consent')}</label>${check('np_consent', T('Patient was told their data is stored and agreed'))}
-        <div class="row">${T('Told by')} ${sel('np_ch', [['whatsapp', T('WhatsApp')], ['phone', T('Phone call')], ['reception', T('At reception')]])}</div>
-        <small>${T('Required to save. The signed form is collected at the first visit.')}</small></div>
-      <div class="row end"><button class="btn" data-act="cancelNew">${T('Cancel')}</button><button class="btn primary" data-act="savePatient" ${ok ? '' : 'disabled'}>${T('Save and book')}</button></div></div>`;
-  }
-  return h;
+  return h + `<small class="muted">${T('Click a patient to see the profile, the visits and what you can do for them.')}</small>`;
+}
+
+/* ---------- W-21 patient profile ---------- */
+function scPatient(){
+  const p = P(S.ui.prof);
+  if (!p) return `<div class="card empty">${T('Choose a patient from the list.')}<button class="btn primary" data-act="go" data-arg="patients">${T('Patients')}</button></div>`;
+  const up = S.appts.filter(a => a.pid === p.id && liveA(a)).sort((x, y) => x.day - y.day || x.t - y.t);
+  const histRows = S.appts.filter(a => a.pid === p.id && !liveA(a)).map(a => ({date: DAYS[a.day].slice(4) + ' 2026', doc: a.doc, type: a.type, status: a.status})).concat(pastVisits(p));
+  const apItem = a => { const d = D(a.doc), today = a.day === 0, bal = p.balance && p.due === a.id;
+    return `<div class="item"><div class="item-head"><span class="iconbox">${ic('calendar', 18)}</span><span class="grow"><b>${T(DAYS[a.day])} · ${tm(a.t)}</b>${today ? ` <span class="rel">${T('Today')}</span>` : ''}<br>
+      <small class="muted">${T(d.name)} · ${T(FIELDS[d.field])} · ${T(TYPES[a.type].label)} (${a.dur} ${T('min')})</small></span>${chip(a.status)}</div>
+      ${a.apologyPct ? `<p class="muted" style="margin:8px 0 0"><small>R2 · ${T('Apology discount')} ${a.apologyPct}% ${T('at payment')}</small></p>` : ''}
+      <div class="row" style="margin-top:12px">${a.status === 'booked' && today ? `<button class="btn primary" data-act="openCheckin" data-arg="${a.id}">${T('Check in')}</button>` : ''}
+        ${a.status === 'booked' ? `<button class="btn" data-act="resched" data-arg="${a.id}">${ic('calendar')}${T('Reschedule')}</button><button class="btn danger" data-act="askCancel" data-arg="${a.id}" ${bal ? `disabled title="${T('A balance is due at this appointment')}"` : ''}>${T('Cancel')}</button>` : ''}
+        <button class="btn ghost" data-act="openAppt" data-arg="${a.id}">${T('Details')}</button></div></div>`; };
+  return `<a class="back" href="#patients">${ic('arrow-right', 14).replace('class="i"', 'class="i" style="transform:scaleX(-1)"')}${T('Patients')}</a>
+  <div class="card"><div class="profile"><span class="avatar">${initials(p.name)}</span><div class="grow"><h2>${pname(p)}</h2><span class="muted">${p.phone} · ${insName(p)}</span></div>
+    <div class="row"><button class="btn" data-act="editPatient" data-arg="${p.id}">${T('Edit details')}</button><button class="btn primary" data-act="startBook" data-arg="pid:${p.id}" ${S.closed ? 'disabled' : ''}>${ic('calendar-plus')}${T('Book appointment')}</button></div></div></div>
+  ${p.balance ? `<div class="alert warn">${ic('alert')}R2 · ${T('Owes')} ${egp(p.balance)} — ${T('due at the next appointment')}</div>` : ''}
+  ${!p.consent ? `<div class="alert info">${ic('info')}${T('Consent form not signed yet. It is signed at check-in on the first visit.')}</div>` : ''}
+  <div class="g-main"><div class="stack" style="display:flex;flex-direction:column;gap:20px">
+    <div class="card"><h2>${T('Upcoming appointments')}</h2>${up.length ? up.map(apItem).join('') : `<div class="empty">${T('No upcoming appointment.')}<button class="btn" data-act="startBook" data-arg="pid:${p.id}">${T('Book appointment')}</button></div>`}</div>
+    <div class="card scroll"><h2>${T('Visit history')}</h2>${histRows.length ? `<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>${T('Date')}</th><th>${T('Doctor')}</th><th>${T('Visit')}</th><th>${T('Status')}</th></tr></thead><tbody>
+      ${histRows.map(v => `<tr><td>${T(v.date)}</td><td>${T(D(v.doc).name)} <small class="muted">${T(FIELDS[D(v.doc).field])}</small></td><td>${T(TYPES[v.type].label)}</td><td>${chip(v.status)}</td></tr>`).join('')}</tbody></table></div>` : `<p class="muted">${T('No visits yet.')}</p>`}</div></div>
+    <div class="card"><h2>${T('Details')}</h2><dl class="kv">
+      <div><dt>${T('Phone')}</dt><dd>${p.phone}</dd></div><div><dt>${T('Insurance')}</dt><dd>${insName(p)}</dd></div>
+      <div><dt>${T('Data consent')}</dt><dd>${p.consent ? `<span class="st completed">${T('Signed')}</span>` : `<span class="st open">${T('Verbal only')}</span>`}</dd></div>
+      <div><dt>${T('Last visit')}</dt><dd>${T(p.last)}</dd></div>
+      <div><dt>${T('Visits')}</dt><dd>${histRows.filter(v => v.status === 'completed').length}</dd></div>
+      <div><dt>${T('Balance')} <span class="r2tag">R2</span></dt><dd>${p.balance ? egp(p.balance) : '—'}</dd></div></dl>
+      <p class="muted mt"><small>${T('Medical notes are not stored in this system.')}</small></p></div></div>`;
 }
 
 /* ---------- W-04 book ---------- */
 function bookDur(){ return S.ui.btype === 'P' ? +S.ui.bpdur : TYPES[S.ui.btype].dur; }
-function scBook(){
+function bookPatientSection(){
   const p = P(S.ui.bookPid);
-  if (!p) return `<div class="card"><p>${T('Choose a patient first.')}</p><button class="btn primary" data-act="startBook">${T('Find patient')}</button></div>`;
-  def('bmode', 'field'); def('bfield', 'ortho'); def('bdoc', 'mona'); def('btype', 'N'); def('bpdur', '30'); def('bday', 0);
-  const re = S.ui.resched && A(S.ui.resched), dur = bookDur(), day = +S.ui.bday;
+  if (p) return `<div class="card">${secHead(1, T('Patient'), '', true)}<div class="picked"><span class="avatar">${initials(p.name)}</span><span class="grow"><b>${pname(p)}</b><small>${p.phone} · ${insName(p)}${p.balance ? ' · R2 ' + T('owes') + ' ' + money(p.balance) : ''}</small></span>
+    <button class="btn ghost" data-act="changePatient">${T('Change')}</button></div></div>`;
+  def('pmode', 'existing');
+  let h = `<div class="card">${secHead(1, T('Patient'), T('Search first, so the same patient is not added twice.'))}
+    <div class="form">${fld(T('Is this a new patient?'), seg('pmode', [['existing', T('Existing patient')], ['new', T('New patient')]], 'full'))}</div>`;
+  if (S.ui.pmode === 'existing'){
+    const q = def('bq', '').trim(), dq = digits(q);
+    const list = q.length >= 3 ? S.patients.filter(x => pMatch(x, q)) : [];
+    const shared = list.length > 1 && list.every(x => digits(x.phone) === digits(list[0].phone));
+    h += `<div class="form" style="max-width:720px">` + fld(T('Find patient'), searchBox('bq', T('Phone or name, e.g. 0100 123 4567')), {help: T('Results show after 3 characters.')});
+    if (q.length >= 3){
+      if (shared) h += `<div class="alert info" style="margin-bottom:10px">${ic('info')}${list.length} ${T('patients share this number — check the name.')}</div>`;
+      h += list.length ? `<div class="opt-list">${list.slice(0, 6).map(x => `<button class="opt-card" data-act="pickPatient" data-arg="${x.id}"><span class="avatar">${initials(x.name)}</span><span class="grow"><b>${pname(x)}</b><small>${x.phone} · ${insName(x)} · ${T('Last visit')} ${T(x.last)}</small></span>${x.balance ? `<span class="flag money">R2 · ${T('owes')} ${money(x.balance)}</span>` : ''}${ic('chevron-right')}</button>`).join('')}</div>`
+        : `<div class="empty" style="padding:20px">${T('No patient found.')}<button class="btn primary" data-act="newFromSearch">${ic('user-plus')}${T('Add as new patient')}</button></div>`;
+    }
+    return h + '</div></div>';
+  }
+  def('np_name', ''); def('np_phone', ''); def('np_ins', 'no'); def('np_co', 'misr'); def('np_ch', 'reception');
+  const tried = S.ui.npTried, eName = tried && !S.ui.np_name.trim() ? T('Enter the patient\'s name.') : '', ePhone = tried && digits(S.ui.np_phone).length !== 11 ? T('Enter 11 digits, e.g. 0100 123 4567.') : '';
+  const eCons = tried && !S.ui.np_consent ? T('The patient must agree before you save.') : '';
+  h += `<div class="form">${fld(T('Full name'), inp('np_name', `autocomplete="off" class="${eName ? 'err' : ''}"`), {req:true, for: fid('np_name'), err: eName})}
+    ${fld(T('Mobile number'), inp('np_phone', `type="tel" inputmode="tel" autocomplete="off" placeholder="01xx xxx xxxx" class="${ePhone ? 'err' : ''}"`), {req:true, for: fid('np_phone'), help: ePhone ? '' : T('11 digits. Family members may share one number.'), err: ePhone})}
+    ${fld(T('Insurance'), seg('np_ins', [['no', T('Not insured')], ['yes', T('Insured')]]))}
+    ${S.ui.np_ins === 'yes' ? reveal(fld(T('Insurance company'), sel('np_co', S.insurers.filter(i => i.active).map(i => [i.id, T(i.name)])), {for: fid('np_co'), help: T('Discount and coverage are set by the owner.')})) : ''}
+    ${fld(T('Data consent'), check('np_consent', T('The patient was told how their data is stored and agreed')), {req:true, err: eCons, help: eCons ? '' : T('The signed form is collected at the first visit.')})}
+    ${fld(T('How was the patient told?'), sel('np_ch', [['reception', T('At reception')], ['phone', T('Phone call')], ['whatsapp', T('WhatsApp')]]), {for: fid('np_ch')})}</div>
+    <div class="form-actions"><button class="btn" data-act="set" data-arg="pmode|existing">${T('Cancel')}</button><button class="btn primary" data-act="savePatient">${T('Save patient')}</button></div></div>`;
+  return h;
+}
+function scBook(){
+  def('bmode', 'field'); def('bfield', 'ortho'); def('bdoc', 'mona'); def('btype', 'N'); def('bpdur', '30'); def('bdate', ISO(0));
+  if (S.ui.walkin) S.ui.bdate = ISO(0);
+  const dur = bookDur(), day = dayOf(S.ui.bdate), p = P(S.ui.bookPid);
   const docs = S.ui.bmode === 'field' ? S.doctors.filter(d => d.field === S.ui.bfield) : [D(S.ui.bdoc)];
-  const sl = S.ui.slot;
-  let h = `<div class="card"><div class="row between"><div><b style="font-size:17px">${re ? T('Reschedule') : T('Book for')}: ${pname(p)}</b> · ${p.phone}
-      ${re ? `<br><small>${T('Now')}: ${T(D(re.doc).name)} · ${T(DAYS[re.day])} · ${tm(re.t)}</small>` : ''}</div>
-      <button class="btn ghost" data-act="startBook">${T('Change patient')}</button></div></div>
-    <div class="card">
-      <div class="field"><label>${T('Book by')}</label><div class="row">${radio('bmode', 'field', T('Field'))}${radio('bmode', 'doctor', T('Doctor'))}
-        ${S.ui.bmode === 'field' ? sel('bfield', Object.entries(FIELDS).map(([k, v]) => [k, T(v)])) : sel('bdoc', S.doctors.map(d => [d.id, T(d.name) + ' — ' + T(FIELDS[d.field])]))}</div></div>
-      <div class="field"><label>${T('Visit type')}</label><div class="row">${radio('btype', 'N', T('New') + ' · 30 ' + T('min'))}${radio('btype', 'FU', T('Follow-up') + ' · 15 ' + T('min'))}${radio('btype', 'P', T('Procedure') + ' · 30 ' + T('min'))}
-        ${S.ui.btype === 'P' ? `<span>${T('Longer on doctor\'s request')}:</span> ${sel('bpdur', [['30', '30'], ['45', '45'], ['60', '60'], ['90', '90']])} ${T('min')}` : ''}</div></div>
-      <div class="field"><label>${T('Date')}</label><div class="row">
-        <button class="btn" data-act="day" data-arg="-1" aria-label="${T('Previous day')}" ${day === 0 ? 'disabled' : ''}>‹</button><b style="min-width:110px;text-align:center">${T(DAYS[day])}</b>
-        <button class="btn" data-act="day" data-arg="1" aria-label="${T('Next day')}" ${day === 6 || S.ui.walkin ? 'disabled' : ''}>›</button>
-        <button class="btn ${day === 0 ? 'primary' : ''}" data-act="setDay" data-arg="0">${T('Today')}</button>
-        <button class="btn ${day === 1 ? 'primary' : ''}" data-act="setDay" data-arg="1" ${S.ui.walkin ? 'disabled' : ''}>${T('Tomorrow')}</button></div>
-        ${S.ui.walkin ? `<small>${T('Walk-in: today first. Book another day from + Book.')}</small>` : ''}</div>
-    </div>`;
-  if (S.ui.conflict != null) h += `<div class="alert danger">${ic('alert')}${tm(S.ui.conflict)} ${T('was just booked by another user. Free times are updated. Please choose another time.')}</div>`;
-  h += `<div class="card"><h2>${T('Free times')} — ${S.ui.bmode === 'field' ? T(FIELDS[S.ui.bfield]) : T(D(S.ui.bdoc).name)} · ${dur} ${T('min')}</h2>
-    ${docs.map(d => { const fs = freeSlots(d.id, day, dur, re && re.id);
-      return `<div class="slotgroup"><div><b>${T(d.name)}</b>${day === 0 && d.late && NOW < d.late ? `<br><small class="flag">${T('LATE until')} ${tm(d.late)}</small>` : ''}</div>
-      <div class="chips">${fs.length ? fs.map(t => `<button class="chip ${sl && sl.doc === d.id && sl.t === t ? 'on' : ''}" data-act="pickSlot" data-arg="${d.id}|${t}" aria-pressed="${sl && sl.doc === d.id && sl.t === t}">${tm(t)}</button>`).join('') : `<span class="muted">${whyNoSlots(d, day)}</span>`}</div></div>`; }).join('')}
-    <p class="muted mt"><small>${T('Only times that fit the visit length, inside the schedule and outside breaks, are shown. Overbooking is not possible.')}</small></p></div>`;
-  const wa = sl ? `${T(D(sl.doc).name)}, ${T(DAYS[day])}, ${tm(sl.t)}` : '';
-  h += `<div class="card" style="position:sticky;bottom:0;z-index:5;box-shadow:var(--shadow-lg);padding:16px 24px"><div class="row between"><div>${sl ? `<b>${T('Chosen')}:</b> ${T(D(sl.doc).name)} · ${T(DAYS[day])} · ${tm(sl.t)} · ${T(TYPES[S.ui.btype].label)} (${dur} ${T('min')})` : `<span class="muted">${T('Choose a free time.')}</span>`}</div>
+  let sl = S.ui.slot; if (sl && (day < 0 || !docs.some(d => d.id === sl.doc) || !freeSlots(sl.doc, day, dur).includes(sl.t))) sl = S.ui.slot = null;
+  let h = S.ui.walkin ? `<div class="alert info">${ic('user-plus')}${T('Walk-in: the visit is booked for today. To book another day use Book.')}</div>` : '';
+  h += bookPatientSection();
+  h += `<div class="card">${secHead(2, T('Visit'), T('Choose a field to see every doctor in it, or one doctor.'))}<div class="form">
+    ${fld(T('Book by'), seg('bmode', [['field', T('Field (any doctor)')], ['doctor', T('Specific doctor')]]))}
+    ${S.ui.bmode === 'field' ? fld(T('Field'), sel('bfield', Object.entries(FIELDS).map(([k, v]) => [k, T(v)])), {for: fid('bfield')})
+      : fld(T('Doctor'), sel('bdoc', S.doctors.map(d => [d.id, T(d.name) + ' — ' + T(FIELDS[d.field])])), {for: fid('bdoc')})}
+    ${fld(T('Visit type'), seg('btype', [['N', `${T('New')} · 30 ${T('min')}`], ['FU', `${T('Follow-up')} · 15 ${T('min')}`], ['P', `${T('Procedure')} · 30+ ${T('min')}`]]))}
+    ${S.ui.btype === 'P' ? reveal(fld(T('Procedure length'), sel('bpdur', [['30', '30 ' + T('min')], ['45', '45 ' + T('min')], ['60', '60 ' + T('min')], ['90', '90 ' + T('min')]]), {for: fid('bpdur'), help: T('Longer than 30 minutes only when the doctor asks for it.')})) : ''}</div></div>`;
+  const de = dateErr(S.ui.bdate);
+  h += `<div class="card">${secHead(3, T('Date and time'), T('Only times that fit the visit length, inside the schedule and outside breaks, are shown.'), !!sl)}
+    <div class="form">${S.ui.walkin ? fld(T('Date'), `<div class="picked" style="border-color:var(--border);background:var(--canvas)">${ic('calendar')}<span class="grow"><b>${dayText(0)}</b></span></div>`, {help: T('Walk-ins are booked for today.')})
+      : fld(T('Date'), inp('bdate', `type="date" min="${ISO(0)}" max="${ISO(6)}" class="${de ? 'err' : ''}" style="max-width:240px"`), {req:true, for: fid('bdate'), help: de ? '' : dayText(day), err: de})}</div>`;
+  if (S.ui.conflict != null) h += `<div class="alert danger" style="margin-bottom:12px">${ic('alert')}${tm(S.ui.conflict)} ${T('was just booked by another user. Free times are updated. Please choose another time.')}</div>`;
+  h += `<label style="font-weight:500;display:block;margin-bottom:4px">${T('Free times')} · ${dur} ${T('min')}</label>`;
+  h += day < 0 ? `<p class="muted">${T('Choose a date to see the free times.')}</p>` : docs.map(d => { const fs = freeSlots(d.id, day, dur);
+    return `<div class="slotgroup"><div><b>${T(d.name)}</b><br><small class="muted">${T(FIELDS[d.field])}</small>${day === 0 && d.late && NOW < d.late ? `<br><small class="flag">${T('LATE until')} ${tm(d.late)}</small>` : ''}</div>
+      <div class="chips">${fs.length ? slotChips('b' + d.id + day, fs, t => sl && sl.doc === d.id && sl.t === t, 'pickSlot', t => d.id + '|' + t) : `<span class="muted">${whyNoSlots(d, day)}</span>`}</div></div>`; }).join('');
+  h += `</div>`;
+  const wa = sl ? `${T(D(sl.doc).name)}, ${dayText(day)}, ${tm(sl.t)}` : '';
+  const miss = !p ? T('Choose the patient (step 1).') : !sl ? T('Choose a free time (step 3).') : '';
+  h += `<div class="card" style="position:sticky;bottom:0;z-index:5;box-shadow:var(--shadow-lg);padding:14px 20px"><div class="row between">
+    <div>${p ? `<b>${pname(p)}</b>` : `<span class="muted">${T('No patient yet')}</span>`}${sl ? ` · ${T(D(sl.doc).name)} · ${T(DAYS[day])} · <b>${tm(sl.t)}</b> · ${T(TYPES[S.ui.btype].label)} (${dur} ${T('min')})` : ''}
+      ${miss ? `<br><small class="muted">${miss}</small>` : ''}</div>
     <div class="row"><button class="btn" data-act="copyWA" data-arg="${esc(wa)}" ${sl ? '' : 'disabled'}>${T('Copy for WhatsApp')}</button>
-    <button class="btn primary" data-act="doBook" ${sl ? '' : 'disabled'}>${re ? T('Save new time') : T('Book')}</button></div></div></div>`;
+    <button class="btn primary" data-act="doBook" ${p && sl ? '' : 'disabled'}>${T('Book')}</button></div></div></div>`;
   return h;
 }
 
-/* ---------- W-05 appointment ---------- */
+/* ---------- reschedule dialog (from the call list, the appointment, the profile and check-in) ---------- */
+function rsDocs(a){ return S.ui.mr.mode === 'same' ? [D(a.doc)] : S.doctors.filter(x => x.field === D(a.doc).field); }
+function rsState(a){
+  const m = S.ui.mr, day = dayOf(m.date), docs = rsDocs(a);
+  if (m.slot && (day < 0 || !docs.some(d => d.id === m.slot.doc) || !freeSlots(m.slot.doc, day, a.dur, a.id).includes(m.slot.t))) m.slot = null;
+  const pct = +m.pct, apoOk = !m.apo || (pct >= 1 && pct <= 50 && String(m.reason || '').trim());
+  const refund = m.apo && a.paid ? Math.round(a.paid * (pct >= 1 && pct <= 50 ? pct : 0) / 100) : 0;
+  return {day, docs, apoOk, refund, ok: !!m.slot && m.agreed && apoOk && (!refund || m.refunded)};
+}
+function reschedHtml(a){
+  const m = S.ui.mr, p = P(a.pid), st = rsState(a), de = dateErr(m.date);
+  let h = `<div class="picked" style="margin-bottom:16px;border-color:var(--border);background:var(--canvas)"><span class="avatar">${initials(p.name)}</span><span class="grow"><b>${pname(p)}</b><small>${p.phone} · ${T('Now')}: ${T(D(a.doc).name)} · ${T(DAYS[a.day])} · ${tm(a.t)}</small></span></div>
+    ${fld(T('Doctor'), seg('mr.mode', [['same', T('Same doctor')], ['field', T('Any doctor in') + ' ' + T(FIELDS[D(a.doc).field])]]))}
+    ${fld(T('New date'), inp('mr.date', `type="date" min="${ISO(0)}" max="${ISO(6)}" class="${de ? 'err' : ''}" style="max-width:240px"`), {req:true, for: fid('mr.date'), help: de ? '' : dayText(st.day), err: de})}
+    <label style="font-weight:500;display:block;margin-bottom:4px">${T('Free times')} · ${a.dur} ${T('min')} <span class="req">*</span></label>`;
+  h += st.day < 0 ? `<p class="muted">${T('Choose a date to see the free times.')}</p>` : st.docs.map(d => { const fs = freeSlots(d.id, st.day, a.dur, a.id);
+    return `<div class="slotgroup"><div><b>${T(d.name)}</b></div><div class="chips">${fs.length ? slotChips('r' + d.id + st.day, fs, t => m.slot && m.slot.doc === d.id && m.slot.t === t, 'mrPick', t => d.id + '|' + t) : `<span class="muted">${whyNoSlots(d, st.day)}</span>`}</div></div>`; }).join('');
+  h += `<div style="margin-top:16px">${sw('mr.apo', T('Offer an apology discount'), T('When the clinic caused the change, e.g. the doctor was late.') + ' <span class="r2tag">R2</span>')}</div>`;
+  if (m.apo){
+    let inner = `<div class="form-2">${fld(T('Agreed discount %'), inp('mr.pct', 'type="number" min="1" max="50" inputmode="numeric"'), {req:true, for: fid('mr.pct'), help: T('1 to 50%.'), err: m.pct !== '' && !(+m.pct >= 1 && +m.pct <= 50) ? T('Enter 1 to 50.') : ''})}
+      ${fld(T('Reason'), inp('mr.reason', 'autocomplete="off"'), {req:true, for: fid('mr.reason')})}</div>`;
+    if (a.paid){
+      inner += `<div class="alert warn" style="margin-bottom:12px">${ic('alert')}<span>${T('Already paid')}: <b>${egp(a.paid)}</b> (${T(a.paidHow)}). ${T('Refund now')}: <b>${egp(st.refund)}</b> = ${+m.pct || 0}% ${T('of the amount paid')}.</span></div>
+        ${fld(T('Refund method'), seg('mr.refm', [['cash', T('Cash')], ['card', T('Card')], ['bank', T('Bank transfer')]]))}
+        ${check('mr.refunded', `${T('I gave')} ${egp(st.refund)} ${T('back to the patient')}`)}<div style="height:14px"></div>`;
+    } else inner += `<p class="muted" style="margin:0 0 14px"><small>${T('Nothing paid yet: the discount is taken off at payment.')}</small></p>`;
+    h += reveal(inner);
+  }
+  h += `${check('mr.agreed', T('The patient agreed to the new time'))}`;
+  return h;
+}
 function scAppointment(){
   const a = A(S.ui.appt);
-  if (!a) return `<div class="card"><p>${T('Open an appointment from Today.')}</p><button class="btn primary" data-act="go" data-arg="today">${T('Today')}</button></div>`;
+  if (!a) return `<div class="card empty">${T('Open an appointment from Today.')}<button class="btn primary" data-act="go" data-arg="today">${T('Today')}</button></div>`;
   const p = P(a.pid), d = D(a.doc), balHere = p.balance && p.due === a.id;
   let acts = '';
   if (a.status === 'booked'){
     acts = `<button class="btn primary" data-act="openCheckin" data-arg="${a.id}" ${a.day !== 0 ? 'disabled title="' + T('Only on the day of the visit') + '"' : ''}>${T('Check in')}</button>
-      <button class="btn" data-act="resched" data-arg="${a.id}">${T('Reschedule')}</button>
-      <button class="btn" data-act="moveDoc" data-arg="${a.id}">${T('Move to other doctor')}</button>
+      <button class="btn" data-act="resched" data-arg="${a.id}">${ic('calendar')}${T('Reschedule')}</button>
       <button class="btn danger" data-act="askCancel" data-arg="${a.id}" ${balHere ? 'disabled' : ''}>${T('Cancel')}</button>`;
-    if (balHere) acts += `<div class="alert warn mt" style="flex-basis:100%">R2 · ${T('Cancel is not possible: a balance is due at this appointment. Reschedule instead — the balance moves with it.')}</div>`;
   } else if (a.status === 'arrived'){
-    acts = `<div class="alert info" style="flex-basis:100%">${T('Checked in. Waiting for the doctor; the doctor marks the visit completed.')}</div>
-      <button class="btn" data-act="openFee" data-arg="${a.id}">${T('Visit fee')} (R2)</button><button class="btn" data-act="openExtras" data-arg="${a.id}">${T('Extra charges')} (R2)</button>`;
-  } else if (a.status === 'completed'){
-    acts = S.role === 'ra' ? `<button class="btn danger" data-act="askUndo" data-arg="${a.id}">${T('Undo completed')}</button>`
-      : `<div class="alert info" style="flex-basis:100%">${T('Only the Receptionist Admin can undo a completed visit (with a reason).')}</div>`;
-  } else acts = `<div class="alert info" style="flex-basis:100%">${T('This appointment is closed.')}</div>`;
-  return `<div class="card"><div class="row between"><h2 style="margin:0">${pname(p)} · ${p.phone}</h2>${chip(a.status)}</div>
-    <p class="mt">${T(d.name)} · ${T(FIELDS[d.field])} · ${T(DAYS[a.day])} ${tm(a.t)} · ${T(TYPES[a.type].label)} (${a.dur} ${T('min')})</p>
-    ${balHere ? `<div class="alert warn">R2 · ${T('Balance due at this appointment')}: ${egp(p.balance)}</div>` : ''}
-    ${a.apology ? `<div class="alert info">R2 · ${T('Moved because the doctor was late: apology discount offered at payment.')}</div>` : ''}
-    <div class="row mt">${acts}</div></div>
-    <div class="card"><h2>${T('History')}</h2><ul class="stack" style="padding-inline-start:18px;margin:0">${a.hist.map(x => `<li>${esc(x)}</li>`).join('')}</ul><small class="muted">${T('From the audit trail.')}</small></div>
-    <button class="btn" data-act="go" data-arg="today">← ${T('Back to Today')}</button>`;
+    acts = `<button class="btn" data-act="openFee" data-arg="${a.id}">${T('Visit fee')} <span class="r2tag">R2</span></button><button class="btn" data-act="openExtras" data-arg="${a.id}">${T('Extra charges')} <span class="r2tag">R2</span></button>`;
+  } else if (a.status === 'completed' && S.role === 'ra') acts = `<button class="btn danger" data-act="askUndo" data-arg="${a.id}">${T('Undo completed')}</button>`;
+  const note = a.status === 'arrived' ? T('Checked in. Waiting for the doctor; the doctor marks the visit completed.')
+    : a.status === 'completed' && S.role !== 'ra' ? T('Only the Receptionist Admin can undo a completed visit (with a reason).')
+    : DEAD(a) ? T('This appointment is closed.') : '';
+  return `<div class="card"><div class="profile"><span class="avatar">${initials(p.name)}</span><div class="grow"><h2>${pname(p)}</h2><span class="muted">${p.phone}</span></div>${chip(a.status)}</div>
+    <dl class="kv mt" style="margin-top:20px"><div><dt>${T('Doctor')}</dt><dd>${T(d.name)} · ${T(FIELDS[d.field])}</dd></div><div><dt>${T('Date and time')}</dt><dd>${T(DAYS[a.day])} · ${tm(a.t)}</dd></div>
+      <div><dt>${T('Visit')}</dt><dd>${T(TYPES[a.type].label)} (${a.dur} ${T('min')})</dd></div><div><dt>${T('Paid')} <span class="r2tag">R2</span></dt><dd>${a.paid ? egp(a.paid) : '—'}</dd></div></dl>
+    ${balHere ? `<div class="alert warn mt">${ic('alert')}R2 · ${T('Balance due at this appointment')}: ${egp(p.balance)}. ${T('Cancel is not possible — reschedule instead; the balance moves with it.')}</div>` : ''}
+    ${a.apology ? `<div class="alert info mt">${ic('info')}R2 · ${T('Apology discount')} ${a.apologyPct || 50}% ${T('at payment')}.</div>` : ''}
+    ${note ? `<p class="muted mt">${note}</p>` : ''}
+    <div class="form-actions" style="justify-content:flex-start"><button class="btn ghost" data-act="openPatient" data-arg="${p.id}">${ic('users')}${T('Patient profile')}</button><span class="grow"></span>${acts}</div></div>
+    <div class="card"><h2>${T('History')}</h2><ul class="stack" style="padding-inline-start:18px;margin:0">${a.hist.map(x => `<li>${esc(x)}</li>`).join('')}</ul><small class="muted">${T('From the audit trail.')}</small></div>`;
 }
 
 /* ---------- W-06 check-in ---------- */
 function scCheckin(){
   const a = A(S.ui.appt);
-  if (!a || a.status !== 'booked') return `<div class="card"><p>${T('Choose a booked appointment on Today to check in.')}</p><button class="btn primary" data-act="go" data-arg="today">${T('Today')}</button></div>`;
-  const p = P(a.pid), d = D(a.doc), need = !p.consent, ok = !need || S.ui.signed;
-  const lateBy = NOW - a.t;
-  return `<div class="card"><h2>${T('Check in')}: ${pname(p)} · ${p.phone}</h2>
-    <p>${T(d.name)} · ${T(FIELDS[d.field])} · ${tm(a.t)} · ${T(TYPES[a.type].label)}</p>
-    ${need ? `<div class="alert warn" style="display:block">${ic('alert')} <b>${T('First visit: consent form not signed yet')}</b>
-      <div class="row mt"><button class="btn" data-act="printConsent">${T('Print consent form')}</button>${check('signed', T('Signed by patient'))}</div></div>` : `<p class="muted">${ic('circle-check')} ${T('Consent form already signed.')}</p>`}
-    ${lateBy > 0 ? `<div class="alert info">${T('Arrived')} ${lateBy} ${T('min after the appointment time.')} <button class="btn" data-act="resched" data-arg="${a.id}">${T('Reschedule instead')}</button></div>` : ''}
-    <div class="row end mt"><button class="btn" data-act="openAppt" data-arg="${a.id}">${T('Cancel')}</button>
-      <button class="btn" data-act="doCheckin" data-arg="fee" ${ok ? '' : 'disabled'}>${T('Check in and take visit fee')} (R2)</button>
+  if (!a || a.status !== 'booked') return `<div class="card empty">${T('Choose a booked appointment on Today to check in.')}<button class="btn primary" data-act="go" data-arg="today">${T('Today')}</button></div>`;
+  const p = P(a.pid), d = D(a.doc), need = !p.consent, ok = !need || S.ui.signed, lateBy = NOW - a.t;
+  return `<div class="card" style="max-width:720px"><div class="profile"><span class="avatar">${initials(p.name)}</span><div class="grow"><h2>${pname(p)}</h2><span class="muted">${p.phone} · ${insName(p)}</span></div>${chip(a.status)}</div>
+    <dl class="kv" style="margin-top:20px"><div><dt>${T('Doctor')}</dt><dd>${T(d.name)} · ${T(FIELDS[d.field])}</dd></div><div><dt>${T('Time')}</dt><dd>${tm(a.t)} · ${T(TYPES[a.type].label)}</dd></div></dl>
+    ${lateBy > 0 ? `<div class="alert info mt">${ic('clock')}<span>${T('Arrived')} ${lateBy} ${T('min after the appointment time.')}</span><button class="btn" data-act="resched" data-arg="${a.id}">${T('Reschedule instead')}</button></div>` : ''}
+    <h3 style="margin-top:20px">${T('Consent form')}</h3>
+    ${need ? `<div class="reveal" style="border-inline-start-color:var(--warning);margin:0 0 4px"><p style="margin:0 0 12px"><b>${T('First visit: consent form not signed yet')}</b><br><small class="muted">${T('Print the form, let the patient sign it, then tick below.')}</small></p>
+      <div class="row" style="margin-bottom:14px"><button class="btn" data-act="printConsent">${ic('printer')}${T('Print consent form')}</button>${check('signed', T('Signed by patient'))}</div></div>`
+      : `<p class="muted">${ic('circle-check')} ${T('Consent form already signed.')}</p>`}
+    <div class="form-actions"><button class="btn" data-act="openAppt" data-arg="${a.id}">${T('Cancel')}</button>
+      <button class="btn" data-act="doCheckin" data-arg="fee" ${ok ? '' : 'disabled'}>${T('Check in and take visit fee')} <span class="r2tag">R2</span></button>
       <button class="btn primary" data-act="doCheckin" ${ok ? '' : 'disabled'}>${T('Check in')}</button></div>
-    ${need && !ok ? `<p class="muted" style="text-align:end"><small>${T('Tick "Signed by patient" to check in.')}</small></p>` : ''}</div>`;
+    ${need && !ok ? `<p class="muted" style="text-align:end;margin:8px 0 0"><small>${T('Tick "Signed by patient" to check in.')}</small></p>` : ''}</div>`;
 }
 
 /* ---------- W-07 late / absent ---------- */
 function moveOptions(a){
   const d = D(a.doc), out = [];
-  S.doctors.filter(x => x.field === d.field && !x.absent).forEach(x => freeSlots(x.id, 0, a.dur, a.id).slice(0, 3).forEach(t => out.push({doc:x.id, t})));
+  S.doctors.filter(x => x.field === d.field && !x.absent).forEach(x => freeSlots(x.id, a.day, a.dur, a.id).slice(0, 3).forEach(t => out.push({doc:x.id, t})));
   return out.sort((x, y) => x.t - y.t).slice(0, 5);
 }
+function lateForm(){
+  def('ldoc', 'mona'); def('ltype', 'late'); def('luntil', '17:00'); def('lfrom', '19:00'); def('lreason', ''); def('lvFrom', ISO(1)); def('lvTo', ISO(3));
+  const t = S.ui.ltype;
+  let dep = '';
+  if (t === 'late') dep = fld(T('Arrives at'), inp('luntil', 'type="time" step="900" style="max-width:180px"'), {req:true, for: fid('luntil'), help: T('Patients booked before this time go to the call list.')});
+  else if (t === 'early') dep = fld(T('Leaves at'), inp('lfrom', 'type="time" step="900" style="max-width:180px"'), {req:true, for: fid('lfrom'), help: T('Patients booked from this time go to the call list.')});
+  else if (t === 'leave') dep = `<div class="form-2">${fld(T('From'), inp('lvFrom', `type="date" min="${ISO(0)}" max="${ISO(6)}"`), {req:true, for: fid('lvFrom')})}${fld(T('To'), inp('lvTo', `type="date" min="${ISO(0)}" max="${ISO(6)}"`), {req:true, for: fid('lvTo')})}</div><p class="muted" style="margin:0 0 14px"><small>${T('All appointments in these days go to the call list.')}</small></p>`;
+  else dep = `<p class="muted" style="margin:0 0 14px"><small>${T('All of today\'s appointments for this doctor go to the call list.')}</small></p>`;
+  return `<div class="card"><h2>${T('Record')}</h2><p class="muted" style="margin:-6px 0 16px">${T('The call list is built from this.')}</p>
+    ${fld(T('Doctor'), sel('ldoc', S.doctors.map(d => [d.id, T(d.name) + ' — ' + T(FIELDS[d.field])])), {for: fid('ldoc')})}
+    ${fld(T('What happened?'), `<div class="opt-list" style="margin:0">${[['late', 'Late today', 'clock'], ['absent', 'Absent today', 'alert'], ['early', 'Leaving early today', 'log-out'], ['leave', 'Leave (several days)', 'calendar']].map(([k, l, i]) =>
+      `<button class="opt-card ${t === k ? 'sel' : ''}" data-act="set" data-arg="ltype|${k}" role="radio" aria-checked="${t === k}"><span class="iconbox">${ic(i)}</span><span class="grow"><b>${T(l)}</b></span>${t === k ? ic('circle-check') : ''}</button>`).join('')}</div>`)}
+    ${reveal(dep)}
+    ${fld(T('Reason'), inp('lreason', `autocomplete="off" placeholder="${T('e.g. traffic')}"`), {opt:true, for: fid('lreason')})}
+    <div class="form-actions"><button class="btn primary" data-act="saveEvent" style="width:100%">${T('Save and build call list')}</button></div></div>`;
+}
 function scLate(){
-  def('ldoc', 'mona'); def('ltype', 'late'); def('luntil', '17:00'); def('lfrom', '19:00'); def('lreason', '');
-  let h = `<div class="card"><h2>${T('Record')}</h2>
-    ${field(T('Doctor'), sel('ldoc', S.doctors.map(d => [d.id, T(d.name) + ' — ' + T(FIELDS[d.field])])))}
-    <div class="field"><label>${T('Type')}</label><div class="row">${radio('ltype', 'late', T('Late until'))}${S.ui.ltype === 'late' ? inp('luntil', 'type="time" step="900"') : ''}
-      ${radio('ltype', 'absent', T('Absent today'))}${radio('ltype', 'early', T('Leaving early from'))}${S.ui.ltype === 'early' ? inp('lfrom', 'type="time" step="900"') : ''}${radio('ltype', 'leave', T('Leave (several days)'))}</div></div>
-    ${field(T('Reason'), inp('lreason', `autocomplete="off" placeholder="${T('e.g. traffic')}"`))}
-    <div class="row end"><button class="btn primary" data-act="saveEvent">${T('Save and build call list')}</button></div></div>`;
   const calls = S.calls.slice().sort((x, y) => {
     const rank = c => c.state === 'resolved' ? 3 : c.state === 'notreached' ? 2 : A(c.appt).status === 'arrived' ? 0 : 1;
-    return rank(x) - rank(y) || A(x.appt).t - A(y.appt).t; });
+    return rank(x) - rank(y) || A(x.appt).day - A(y.appt).day || A(x.appt).t - A(y.appt).t; });
   const done = calls.filter(c => c.state === 'resolved').length;
-  h += `<div class="card"><div class="row between"><h2 style="margin:0">${T('Call list')} — ${calls.length} ${T('affected appointments')}</h2><b>${done} ${T('of')} ${calls.length} ${T('resolved')}</b></div>`;
-  if (!calls.length) h += `<p class="mt muted">${T('No doctor is late or absent today.')}</p>`;
+  let h = `<div class="card"><div class="row between"><div><h2 style="margin:0">${T('Call list')}</h2><small class="muted">${calls.length} ${T('affected appointments')} · ${T('patients already here come first')}</small></div><span class="st ${done === calls.length ? 'completed' : 'open'}">${done} ${T('of')} ${calls.length} ${T('resolved')}</span></div><div style="margin-top:16px">`;
+  if (!calls.length) h += `<div class="empty">${ic('circle-check', 20)}${T('No doctor is late or absent today.')}</div>`;
   calls.forEach(c => {
     const a = A(c.appt), p = P(a.pid), d = D(a.doc);
-    h += `<div style="border-top:1px solid var(--line);padding:12px 0;margin-top:12px">`;
-    if (c.state === 'resolved'){ h += `<div class="row between"><span>${tm(a.t)} <b>${pname(p)}</b> → ${esc(c.text)}</span><span class="st resolved">${T('RESOLVED')}</span></div></div>`; return; }
+    if (c.state === 'resolved'){ h += `<div class="item done"><div class="item-head"><span class="grow"><b>${pname(p)}</b> <small class="muted">${T('was')} ${tm(a.t)}</small><br><small class="muted">${esc(c.text)}</small></span><span class="st resolved">${T('RESOLVED')}</span></div></div>`; return; }
     const here = a.status === 'arrived', opts = moveOptions(a), pick = getUI('mv.' + c.id), agreed = getUI('agree.' + c.id);
-    h += `<div class="row between"><span>${here ? `<span class="st arrived">${T('ALREADY HERE')}</span> ` : ''}${tm(a.t)} <b>${pname(p)}</b> · ${p.phone} · ${T(d.name)}</span>
-        ${c.state === 'notreached' ? `<span class="st open">${T('NOT REACHED — try again')}</span>` : `<span class="st open">${T('OPEN')}</span>`}</div>
-      <p class="mt" style="margin-bottom:6px"><small>${here ? T('Free now in the same field') : T('Earliest free times in the same field')}:</small></p>
-      <div class="chips">${opts.length ? opts.map(o => `<button class="chip ${pick && pick.doc === o.doc && pick.t === o.t ? 'on' : ''}" data-act="mvPick" data-arg="${c.id}|${o.doc}|${o.t}">${T(D(o.doc).name)} ${tm(o.t)}</button>`).join('') : `<span class="muted">${T('No free time today — reschedule.')}</span>`}</div>
-      <div class="row mt">${check('agree.' + c.id, T('Patient agreed'))}
-        <button class="btn primary" data-act="doMove" data-arg="${c.id}" ${pick && agreed ? '' : 'disabled'}>${T('Move')}</button>
-        <button class="btn" data-act="callResched" data-arg="${c.id}">${T('Reschedule')}</button>
-        <button class="btn" data-act="notReached" data-arg="${c.id}">${T('Not reached')}</button></div></div>`;
+    h += `<div class="item"><div class="item-head"><span class="grow"><b>${tm(a.t)} · ${pname(p)}</b>${a.paid ? ` <span class="flag money">R2 · ${T('paid')} ${money(a.paid)}</span>` : ''}<br><small class="muted">${p.phone} · ${T(d.name)}${a.day ? ' · ' + T(DAYS[a.day]) : ''}</small></span>
+        ${here ? `<span class="st arrived">${T('ALREADY HERE')}</span>` : ''}${c.state === 'notreached' ? `<span class="st open">${T('NOT REACHED — try again')}</span>` : `<span class="st open">${T('OPEN')}</span>`}</div>
+      <p style="margin:12px 0 6px"><small class="muted">${here ? T('Free now in the same field') : T('Quick move — earliest free times the same day')}:</small></p>
+      <div class="chips">${opts.length ? opts.map(o => `<button class="chip ${pick && pick.doc === o.doc && pick.t === o.t ? 'on' : ''}" data-act="mvPick" data-arg="${c.id}|${o.doc}|${o.t}">${T(D(o.doc).name)} · ${tm(o.t)}</button>`).join('') : `<span class="muted">${T('No free time that day — use Reschedule.')}</span>`}</div>
+      ${pick ? `<div class="row" style="margin-top:10px">${check('agree.' + c.id, T('Patient agreed'))}<button class="btn primary" data-act="doMove" data-arg="${c.id}" ${agreed ? '' : 'disabled'}>${T('Move to')} ${tm(pick.t)}</button></div>` : ''}
+      <div class="row" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)"><button class="btn" data-act="callResched" data-arg="${c.id}">${ic('calendar')}${T('Reschedule…')}</button>
+        <button class="btn ghost" data-act="notReached" data-arg="${c.id}">${T('Not reached')}</button></div></div>`;
   });
-  h += `<p class="muted mt"><small>${T('Not reached stays open and shows again at the end of the day. R2: moved patients get an apology discount at payment.')}</small></p></div>`;
-  return h;
+  h += `</div><p class="muted mt"><small>${T('Reschedule opens a window here, so you stay on the list. Not reached stays open and shows again at the end of the day.')}</small></p></div>`;
+  return `<div class="g-main">${h}${lateForm()}</div>`;
 }
 
 /* ---------- W-08 end of day ---------- */
@@ -945,7 +1163,7 @@ function scEod(){
 
 /* ---------- W-09 schedule ---------- */
 function scSchedule(){
-  def('sdoc', 'karim'); def('vfrom', '2027-01-01'); def('rreason', ''); def('rhours', '6');
+  def('sdoc', 'karim'); def('vfrom', '2027-01-01'); def('rreason', ''); def('rhours', '6'); def('rweek', 'w1');
   const d = D(S.ui.sdoc);
   if (!S.ui.draft) S.ui.draft = d.week.map(x => x ? {...x} : null);
   const dr = S.ui.draft;
@@ -954,71 +1172,87 @@ function scSchedule(){
   const removed = dr.map((x, i) => !x && d.week[i] ? i : -1).filter(i => i >= 0);
   const affected = S.appts.filter(a => a.doc === d.id && removed.includes(a.day) && !DEAD(a)).length;
   const okH = total >= 8;
-  let h = `<div class="card"><div class="row between">${field(T('Doctor'), sel('sdoc', S.doctors.map(x => [x.id, T(x.name) + ' — ' + T(FIELDS[x.field])])))}
-      ${field(T('Valid from'), inp('vfrom', 'type="date"'))}
-      <div><b style="font-size:18px">${T('Total')}: ${total} ${T('h / week')}</b> <span class="st ${okH ? 'completed' : 'noshow'}">${okH ? T('OK') : T('UNDER 8 h')}</span></div></div>
-    <div class="scroll"><table class="tbl"><thead><tr><th>${T('Day')}</th><th>${T('Shift')}</th><th>${T('Break (30 min)')}</th><th></th></tr></thead><tbody>
-    ${dr.map((x, i) => `<tr><td><b>${T(DSHORT[i])}</b></td>${x ? `<td><div class="row">${inp(`draft.${i}.s`, 'type="time" step="900"')} – ${inp(`draft.${i}.e`, 'type="time" step="900"')}</div></td><td>${inp(`draft.${i}.b`, 'type="time" step="900"')}</td>
-      <td><button class="btn" data-act="schRemove" data-arg="${i}">${T('Remove')}</button></td>` : `<td class="muted">— ${T('off')} —</td><td></td><td><button class="btn" data-act="schAdd" data-arg="${i}">+ ${T('Add shift')}</button></td>`}</tr>`).join('')}
+  return `<div class="card"><div class="form-2" style="max-width:640px">${fld(T('Doctor'), sel('sdoc', S.doctors.map(x => [x.id, T(x.name) + ' — ' + T(FIELDS[x.field])])), {for: fid('sdoc')})}
+      ${fld(T('Valid from'), inp('vfrom', 'type="date"'), {for: fid('vfrom'), help: T('Bookings before this date keep the old schedule.')})}</div>
+    <div class="row between" style="margin:4px 0 12px"><h3 style="margin:0">${T('Weekly shifts')}</h3><span><b>${T('Total')}: ${total} ${T('h / week')}</b> <span class="st ${okH ? 'completed' : 'noshow'}">${okH ? T('OK') : T('UNDER 8 h')}</span></span></div>
+    <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>${T('Day')}</th><th>${T('Starts')}</th><th>${T('Ends')}</th><th>${T('Break (30 min) at')}</th><th></th></tr></thead><tbody>
+    ${dr.map((x, i) => `<tr><td><b>${T(DLONG[i])}</b></td>${x ? `<td>${inp(`draft.${i}.s`, `type="time" step="900" aria-label="${T(DLONG[i])} ${T('Starts')}"`)}</td><td>${inp(`draft.${i}.e`, `type="time" step="900" aria-label="${T(DLONG[i])} ${T('Ends')}"`)}</td><td>${inp(`draft.${i}.b`, `type="time" step="900" aria-label="${T(DLONG[i])} ${T('Break')}"`)}</td>
+      <td style="text-align:end"><button class="btn ghost" data-act="schRemove" data-arg="${i}">${T('Remove shift')}</button></td>` : `<td colspan="3" class="muted">${T('Day off')}</td><td style="text-align:end"><button class="btn" data-act="schAdd" data-arg="${i}">+ ${T('Add shift')}</button></td>`}</tr>`).join('')}
     </tbody></table></div>
-    ${bad ? `<div class="alert danger mt">${T('Check the times: the break must be inside the shift.')}</div>` : ''}
-    ${!okH ? `<div class="alert danger mt">${T('Under 8 hours a week the standing schedule cannot be saved. For one short week use "Reduced week" below.')}</div>` : ''}
+    ${bad ? `<div class="alert danger mt">${ic('alert')}${T('Check the times: the break must be inside the shift.')}</div>` : ''}
+    ${!okH ? `<div class="alert danger mt">${ic('alert')}${T('Under 8 hours a week the standing schedule cannot be saved. For one short week use "Reduced week" below.')}</div>` : ''}
     ${affected ? `<div class="alert warn mt">${ic('alert')}${affected} ${T('booked appointments are on the removed days. After saving they go to the call list.')}</div>` : ''}
-    <div class="row end mt"><button class="btn" data-act="schReset">${T('Cancel')}</button><button class="btn primary" data-act="schSave" ${okH && !bad ? '' : 'disabled'}>${T('Save')}</button></div></div>
-  <div class="card"><h2>${T('Leave and exceptions')}</h2>
-    <div class="row"><button class="btn" data-act="leave">+ ${T('Leave')}</button></div>
-    <h3>${T('Reduced week')} <small>(${T('one week only')})</small></h3>
-    <div class="row">${field(T('Week'), sel('rweek', [['w1', '15–21 Feb 2027'], ['w2', '22–28 Feb 2027']]))}${field(T('Hours'), inp('rhours', 'type="number" min="0" max="8" style="width:90px"'))}
-      ${field(`${T('Reason')} <small>(${T('required')})</small>`, inp('rreason', 'autocomplete="off"'))}</div>
-    <div class="row end"><button class="btn primary" data-act="saveReduced" ${S.ui.rreason.trim() ? '' : 'disabled'}>${T('Save reduced week')}</button></div></div>`;
-  return h;
+    <div class="form-actions"><button class="btn" data-act="schReset">${T('Discard changes')}</button><button class="btn primary" data-act="schSave" ${okH && !bad ? '' : 'disabled'}>${T('Save schedule')}</button></div></div>
+  <div class="card"><div class="row between"><div><h2 style="margin:0">${T('Leave')}</h2><small class="muted">${T('Several days off. Appointments in those days go to the call list.')}</small></div><button class="btn" data-act="leave">+ ${T('Record leave')}</button></div></div>
+  <div class="card"><h2>${T('Reduced week')}</h2><p class="muted" style="margin:-6px 0 16px">${T('One week under 8 hours, e.g. for a conference. The standing schedule is not changed.')}</p>
+    <div class="form"><div class="form-2">${fld(T('Week'), sel('rweek', [['w1', '15 – 21 Feb 2027'], ['w2', '22 – 28 Feb 2027']]), {for: fid('rweek')})}${fld(T('Hours that week'), inp('rhours', 'type="number" min="0" max="8" inputmode="numeric"'), {for: fid('rhours'), help: T('0 to 8.')})}</div>
+      ${fld(T('Reason'), inp('rreason', 'autocomplete="off"'), {req:true, for: fid('rreason')})}</div>
+    <div class="form-actions"><button class="btn primary" data-act="saveReduced" ${S.ui.rreason.trim() ? '' : 'disabled'}>${T('Save reduced week')}</button></div></div>`;
 }
 
 /* ---------- W-10 accounts ---------- */
 const ROLELBL = {ra:'Receptionist Admin', rec:'Receptionist', doc:'Doctor', acc:'Accountant', own:'Owner'};
+const canCreate = () => S.role === 'own' ? ['ra', 'acc'] : S.role === 'ra' ? ['rec', 'doc'] : [];
+function newUserHtml(){
+  const can = canCreate(), em = S.ui.mu.email || '';
+  return `${fld(T('Full name'), inp('mu.name', 'autocomplete="off"'), {req:true, for: fid('mu.name')})}
+    ${fld(T('Email'), inp('mu.email', 'type="email" autocomplete="off" placeholder="name@clinic.example"'), {req:true, for: fid('mu.email'), help: T('The new user gets an email with a link to set the password.'), err: em && !em.includes('@') ? T('Enter a full email address.') : ''})}
+    ${fld(T('Role'), seg('mu.role', can.map(r => [r, T(ROLELBL[r])]), 'full'))}
+    ${S.ui.mu.role === 'doc' ? reveal(fld(T('Field'), sel('mu.field', Object.entries(FIELDS).map(([k, v]) => [k, T(v)])), {for: fid('mu.field')})) : ''}`;
+}
 function scAccounts(){
-  const can = S.role === 'own' ? ['ra', 'acc'] : S.role === 'ra' ? ['rec', 'doc'] : [];
-  def('nu_name', ''); def('nu_email', ''); def('nu_field', 'im'); if (!can.includes(S.ui.nu_role)) S.ui.nu_role = can[0];
-  let h = `<div class="row end" style="margin-bottom:12px"><button class="btn primary" data-act="newUser" ${can.length ? '' : 'disabled'}>+ ${T('New account')}</button></div>`;
-  if (S.ui.newu && can.length){
-    const ok = S.ui.nu_name.trim() && S.ui.nu_email.includes('@');
-    h += `<div class="card"><h2>${T('New account')}</h2><div class="row">${field(T('Name'), inp('nu_name', 'autocomplete="off"'))}${field(T('Email'), inp('nu_email', 'type="email" autocomplete="off"'))}
-      ${field(T('Role'), sel('nu_role', can.map(r => [r, T(ROLELBL[r])])))}${S.ui.nu_role === 'doc' ? field(T('Field'), sel('nu_field', Object.entries(FIELDS).map(([k, v]) => [k, T(v)]))) : ''}</div>
-      <small class="muted">${T('The new user gets an email with a link to set the password.')}</small>
-      <div class="row end"><button class="btn" data-act="cancelUser">${T('Cancel')}</button><button class="btn primary" data-act="createUser" ${ok ? '' : 'disabled'}>${T('Create account')}</button></div></div>`;
-  }
-  h += `<div class="card scroll"><table class="tbl"><thead><tr><th>${T('Name')}</th><th>${T('Email')}</th><th>${T('Role')}</th><th>${T('Field')}</th><th>${T('Active')}</th><th></th></tr></thead><tbody>
-    ${S.users.map((u, i) => `<tr><td><b>${esc(T(u.name))}</b></td><td>${esc(u.email)}</td><td>${T(ROLELBL[u.role])}</td><td>${u.field ? T(FIELDS[u.field]) : ''}</td>
-      <td>${u.active ? `<span class="st completed">${T('Yes')}</span>` : `<span class="st cancelled">${T('No')}</span>`}</td>
-      <td><button class="btn" data-act="toggleUser" data-arg="${i}" ${can.length ? '' : 'disabled'}>${u.active ? T('Deactivate') : T('Activate')}</button></td></tr>`).join('')}</tbody></table>
-    <p class="muted mt"><small>${T('Accounts are never deleted, only deactivated. Owner creates the Receptionist Admin and Accountant; the Receptionist Admin creates receptionists and doctors.')}</small></p></div>`;
-  return h;
+  const can = canCreate();
+  return `${!can.length ? `<div class="alert info">${ic('info')}${T('Only the Owner and the Receptionist Admin create accounts.')}</div>` : ''}
+    <div class="table-wrap"><table class="tbl"><thead><tr><th>${T('Name')}</th><th>${T('Role')}</th><th>${T('Field')}</th><th>${T('Status')}</th><th></th></tr></thead><tbody>
+    ${S.users.map((u, i) => `<tr><td><span class="t1">${esc(T(u.name))}</span><span class="t2">${esc(u.email)}</span></td><td>${T(ROLELBL[u.role])}</td><td>${u.field ? T(FIELDS[u.field]) : '<span class="muted">—</span>'}</td>
+      <td>${u.active ? `<span class="st completed">${T('Active')}</span>` : `<span class="st cancelled">${T('Deactivated')}</span>`}</td>
+      <td style="text-align:end"><button class="btn ${u.active ? 'ghost' : ''}" data-act="toggleUser" data-arg="${i}" ${can.length ? '' : 'disabled'}>${u.active ? T('Deactivate') : T('Activate')}</button></td></tr>`).join('')}</tbody></table></div>
+    <small class="muted">${T('Accounts are never deleted, only deactivated. Owner creates the Receptionist Admin and Accountant; the Receptionist Admin creates receptionists and doctors.')}</small>`;
 }
 
-/* ---------- W-11 my day ---------- */
+/* ---------- W-11 my day (doctor) ---------- */
+function dayPlan(d, day = 0){
+  const w = d.week[day]; if (!w) return [];
+  const items = S.appts.filter(a => a.doc === d.id && a.day === day && !DEAD(a)).map(a => ({k:'a', t:a.t, end:a.t + a.dur, a}));
+  items.push({k:'b', t: mn(w.b), end: mn(w.b) + 30});
+  items.sort((x, y) => x.t - y.t);
+  const out = []; let cur = mn(w.s); const end = d.early ? Math.min(mn(w.e), d.early) : mn(w.e);
+  for (const it of items){ if (it.t > cur) out.push({k:'free', t:cur, end:it.t}); out.push(it); cur = Math.max(cur, it.end); }
+  if (cur < end) out.push({k:'free', t:cur, end});
+  return out;
+}
+function timeline(d){
+  const plan = dayPlan(d); let nowDone = false, h = '<div class="tl">';
+  const nowLine = () => { nowDone = true; return `<div class="tl-now"><span>${tm(NOW)}</span><i></i></div>`; };
+  plan.forEach(it => {
+    if (!nowDone && it.t > NOW) h += nowLine();
+    const time = `<div class="tl-time">${tm(it.t)}</div>`;
+    if (it.k === 'b') h += `<div class="tl-row">${time}<div class="tl-block brk">${ic('clock')}<span class="grow">${T('Break')} · ${tm(it.t)} – ${tm(it.end)}</span></div></div>`;
+    else if (it.k === 'free') h += `<div class="tl-row">${time}<div class="tl-block free"><span class="grow">${it.end <= NOW ? T('No patient') : T('Free')} · ${it.end - it.t} ${T('min')}</span></div></div>`;
+    else { const a = it.a, p = P(a.pid), inRoom = d.inRoom === a.id;
+      h += `<div class="tl-row">${time}<div class="tl-block ${a.status} ${inRoom ? 'inroom' : ''}"><span class="grow"><b>${pname(p)}</b><br><small class="muted">${tm(a.t)} – ${tm(a.end || a.t + a.dur)} · ${T(TYPES[a.type].label)}${inRoom ? ' · <b>' + T('In your room') + '</b>' : ''}</small></span>
+        ${chip(a.status)}${a.status === 'arrived' ? `<button class="btn primary" data-act="askDone" data-arg="${a.id}">${T('Visit completed')}</button>` : ''}</div></div>`; }
+  });
+  if (!nowDone) h += nowLine();
+  return h + '</div>';
+}
 function scMyday(){
   def('dview', 'computer');
-  const d = D('hassan'), mine = S.appts.filter(a => a.doc === d.id && a.day === 0).sort((x, y) => x.t - y.t);
-  const arrived = mine.filter(a => a.status === 'arrived'), booked = mine.filter(a => a.status === 'booked'), done = mine.filter(a => a.status === 'completed');
-  const now = arrived[0];
-  let h = `<div class="row between" style="margin-bottom:12px"><span class="muted">${T(DAYS[0])} · ${T(d.name)}</span><div class="row">${radio('dview', 'computer', T('Room computer'))}${radio('dview', 'phone', T('Phone'))}
-    <a class="btn" href="#earnings">${T('My earnings')} (R2)</a></div></div>`;
-  const doneBtn = a => `<button class="btn primary" style="width:100%" data-act="askDone" data-arg="${a.id}">${T('Visit completed')}</button>`;
-  if (S.ui.dview === 'computer'){
-    const row = (lbl, a, btn) => `<tr class="${lbl === 'NOW' ? 'now' : ''}"><td><b>${T(lbl)}</b></td><td class="num">${tm(a.t)}</td><td><b>${pname(P(a.pid))}</b></td><td>${T(TYPES[a.type].label)}</td><td>${chip(a.status)}</td><td style="width:200px">${btn || ''}</td></tr>`;
-    h += `<div class="card scroll"><table class="tbl"><tbody>
-      ${now ? row('NOW', now, doneBtn(now)) : `<tr><td colspan="6" class="muted">${T('No patient waiting.')}</td></tr>`}
-      ${arrived.slice(1).map(a => row('WAITING', a, doneBtn(a))).join('')}
-      ${booked.map((a, i) => row(i === 0 ? 'NEXT' : '', a)).join('')}
-      ${done.map((a, i) => row(i === 0 ? 'DONE' : '', a)).join('')}</tbody></table></div>`;
-  } else {
-    h += `<div class="phone"><div class="ph-top">${T('My day')} · ${T(DAYS[0])}</div>
-      ${now ? `<div class="ph-card now"><small><b>${T('NOW')}</b> ${tm(now.t)}</small><div style="font-size:18px;font-weight:700;margin:4px 0">${pname(P(now.pid))}</div><div>${T(TYPES[now.type].label)} ${chip(now.status)}</div><div class="mt">${doneBtn(now)}</div></div>` : `<div class="ph-card muted">${T('No patient waiting.')}</div>`}
-      ${arrived.slice(1).map(a => `<div class="ph-card"><small><b>${T('WAITING')}</b> ${tm(a.t)}</small><div><b>${pname(P(a.pid))}</b> · ${T(TYPES[a.type].label)}</div></div>`).join('')}
-      ${booked.map((a, i) => `<div class="ph-card"><small>${i === 0 ? `<b>${T('NEXT')}</b> ` : ''}${tm(a.t)}</small><div><b>${pname(P(a.pid))}</b> · ${T(TYPES[a.type].label)} ${chip(a.status)}</div></div>`).join('')}
-      ${done.length ? `<div class="ph-card muted"><small><b>${T('DONE')}</b></small> ${done.map(a => tm(a.t) + ' ' + pname(P(a.pid))).join(' · ')}</div>` : ''}</div>`;
-  }
-  h += `<p class="muted mt"><small>${T('The nurse uses the same screen on the doctor\'s account but cannot open My earnings without the PIN. A completed visit cannot be undone here; only the Receptionist Admin can.')}</small></p>`;
+  const d = D('hassan'), mine = S.appts.filter(a => a.doc === d.id && a.day === 0 && !DEAD(a)).sort((x, y) => x.t - y.t);
+  const room = d.inRoom && A(d.inRoom), waiting = mine.filter(a => a.status === 'arrived' && a.id !== d.inRoom), next = mine.find(a => a.status === 'booked' && a.t >= NOW);
+  const w = d.week[0], ready = d.ready !== false;
+  const status = room ? ['with', T('With patient'), `${pname(P(room.pid))} · ${T('since')} ${tm(room.t)}`]
+    : ready ? ['free', T('Ready for the next patient'), T('Reception sees you as FREE and can send the next patient.')]
+    : ['notready', T('Not ready'), T('Reception sees NOT READY and will not send patients.')];
+  const early = S.ui.earlyBy ? `<div class="alert ok">${ic('circle-check')}<span>${T('You finished')} ${S.ui.earlyBy} ${T('min early.')} ${next ? `${T('Next booked patient')}: <b>${tm(next.t)}</b> ${pname(P(next.pid))}.` : ''} ${T('Are you ready for another patient now?')}</span></div>` : '';
+  const side = `<div class="card"><h2>${T('My status')}</h2><div class="row" style="margin-bottom:14px"><span class="ds ${status[0]}">${status[1]}</span></div><p class="muted" style="margin:-6px 0 14px"><small>${status[2]}</small></p>
+      <label class="switch-row ${ready ? 'on' : ''}" data-act="toggleReady"><input type="checkbox" class="switch" role="switch" ${ready ? 'checked' : ''} aria-label="${T('Ready for the next patient')}"><span><b>${T('Ready for the next patient')}</b><small>${T('Turn off for a short pause, e.g. after finishing early. Turn on when you are back.')}</small></span></label>
+      <dl class="kv"><div><dt>${T('Waiting')}</dt><dd>${waiting.length}</dd></div><div><dt>${T('Next booked')}</dt><dd>${next ? tm(next.t) : '—'}</dd></div>
+        <div><dt>${T('Shift')}</dt><dd>${w ? `${w.s} – ${w.e}` : '—'}</dd></div><div><dt>${T('Break')}</dt><dd>${w ? `${w.b} – ${tm(mn(w.b) + 30)}` : '—'}</dd></div></dl></div>`;
+  let h = `<div class="row between"><span class="muted">${ic('calendar')} ${T(DAYS[0])} · ${T(d.name)} · ${T(FIELDS[d.field])}</span>${seg('dview', [['computer', T('Room computer')], ['phone', T('Phone')]])}</div>${early}`;
+  if (S.ui.dview === 'computer') h += `<div class="g-main"><div class="card"><h2>${T('My day')}</h2>${timeline(d)}</div>${side}</div>`;
+  else h += `<div class="phone"><div class="ph-top">${T('My day')} · ${T(DAYS[0])}</div><div style="padding:10px">${side}<div class="card" style="margin-top:10px;padding:14px">${timeline(d)}</div></div></div>`;
+  h += `<small class="muted">${T('The nurse uses the same screen on the doctor\'s account but cannot open My earnings without the PIN. A completed visit cannot be undone here; only the Receptionist Admin can.')}</small>`;
   return h;
 }
 
@@ -1046,7 +1280,7 @@ function scEarnings(){
 function feeCtx(){
   let a = A(S.ui.feeAppt); if (!a) { a = A('a20'); S.ui.feeAppt = 'a20'; }
   const p = P(a.pid), d = D(a.doc);
-  if (S.ui.discFor !== a.id){ S.ui.discFor = a.id; S.ui.discs = a.apology ? [{type:'Apology', pct:50, reason:'Doctor was late'}] : []; S.ui.fins = p.ins ? 'yes' : 'no'; S.ui.fco = p.ins || 'misr'; S.ui.collectBal = false; S.ui.ex = []; S.ui.xnext = false; }
+  if (S.ui.discFor !== a.id){ S.ui.discFor = a.id; S.ui.discs = a.apology ? [{type:'Apology', pct: a.apologyPct || 50, reason: a.apologyReason || 'Doctor was late'}] : []; S.ui.fins = p.ins ? 'yes' : 'no'; S.ui.fco = p.ins || 'misr'; S.ui.collectBal = false; S.ui.ex = []; S.ui.xnext = false; }
   return {a, p, d};
 }
 function insCalc(price){
@@ -1055,29 +1289,36 @@ function insCalc(price){
     lines.push([`${T('Insurance discount')} ${co.disc}%`, -disc], [T('Price after insurance discount'), after, true], [`${T('Paid by insurer')} (${co.cov}%)`, -insr]); share = after - insr; }
   return {lines, share};
 }
+const billRow = (l, v, strong) => `<tr><td>${l}</td><td class="num" ${strong ? 'style="font-weight:600"' : ''}>${v < 0 ? '− ' + money(-v) : money(v)}</td></tr>`;
 function scFee(){
-  const {a, p, d} = feeCtx(); def('fmethod', 'cash'); def('dtype', 'New patient'); def('dpct', ''); def('dreason', '');
+  const {a, p, d} = feeCtx(); def('fmethod', 'cash');
   const price = S.prices[d.field][a.type], icx = insCalc(price);
-  let amt = icx.share; const dl = S.ui.discs.map((x, i) => { const v = Math.round(amt * x.pct / 100); amt -= v; return [`${T(x.type)} ${x.pct}% — ${esc(T(x.reason))}`, -v, false, i]; });
+  let amt = icx.share; const dl = S.ui.discs.map((x, i) => { const v = Math.round(amt * x.pct / 100); amt -= v; return {x, v, i}; });
   const total = amt + (S.ui.collectBal ? (p.balance || 0) : 0);
-  const pct = +S.ui.dpct, okD = pct >= 1 && pct <= 50 && S.ui.dreason.trim();
-  return `<div class="card"><div class="row between"><b style="font-size:17px">${pname(p)} · ${T(d.name)} · ${T(TYPES[a.type].label)}</b><button class="btn ghost" data-act="go" data-arg="today">${T('Today')}</button></div>
-    <div class="row mt"><span>${T('Insured')}</span>${radio('fins', 'no', T('No'))}${radio('fins', 'yes', T('Yes'))}${S.ui.fins === 'yes' ? sel('fco', S.insurers.filter(i => i.active).map(i => [i.id, T(i.name) + ' — ' + i.cov + '%'])) + `<small class="muted">${T('coverage set by the owner')}</small>` : ''}</div></div>
-  <div class="card scroll"><table class="tbl"><tbody>
-    <tr><td>${T('Price on booking date')}</td><td class="num">${money(price)}</td><td></td></tr>
-    ${icx.lines.map(l => `<tr><td>${l[0]}</td><td class="num" ${l[2] ? 'style="font-weight:700"' : ''}>${l[1] < 0 ? '− ' + money(-l[1]) : money(l[1])}</td><td></td></tr>`).join('')}
-    <tr><td><b>${T('Patient share')}</b></td><td class="num"><b>${money(icx.share)}</b></td><td></td></tr>
-    ${dl.map(l => `<tr><td>${l[0]}</td><td class="num">− ${money(-l[1])}</td><td><button class="btn ghost" data-act="rmDisc" data-arg="${l[3]}" aria-label="${T('Remove')}">✕</button></td></tr>`).join('')}
-    ${S.ui.collectBal ? `<tr><td>${T('Earlier balance')}</td><td class="num">${money(p.balance)}</td><td></td></tr>` : ''}
-    <tr class="total"><td>${T('TO PAY NOW (in full)')}</td><td class="num">${egp(total)}</td><td></td></tr></tbody></table></div>
-  <div class="card"><h2>${T('Add discount')}</h2><div class="row">${field(T('Type'), sel('dtype', [['New patient', T('New patient')], ['Apology', T('Apology')], ['Other', T('Other')]]))}
-    ${field(T('Percent (up to 50)'), inp('dpct', 'type="number" min="1" max="50" style="width:110px"'))}${field(`${T('Reason')} <small>(${T('required')})</small>`, inp('dreason', 'autocomplete="off"'))}</div>
-    <div class="row end"><button class="btn" data-act="addDisc" ${okD ? '' : 'disabled'}>+ ${T('Add discount')}</button></div>
-    <small class="muted">${T('Several discounts are applied one after another, each on the amount left.')}</small></div>
-  <div class="card"><div class="field"><label>${T('Method')}</label><div class="row">${radio('fmethod', 'cash', T('Cash'))}${radio('fmethod', 'card', T('Card'))}${radio('fmethod', 'bank', T('Bank transfer'))}</div></div>
-    ${p.balance ? `<div class="alert warn">${ic('alert')}${T('Earlier balance')}: ${egp(p.balance)} ${T('due today')}<button class="btn" data-act="toggleBal">${S.ui.collectBal ? T('Do not collect now') : T('Collect balance')}</button></div>` : ''}
-    <div class="row end"><button class="btn" data-act="openExtras" data-arg="${a.id}">${T('Extra charges')}</button><button class="btn primary" data-act="payFee" data-arg="${total}">${T('Pay and print receipt')}</button></div>
-    <small class="muted">${T('The visit fee is paid in full; only extra charges can be split.')}</small></div>`;
+  return `<div class="card" style="padding:16px 24px"><div class="profile"><span class="avatar">${initials(p.name)}</span><div class="grow"><b style="font-size:16px">${pname(p)}</b><br><small class="muted">${T(d.name)} · ${T(FIELDS[d.field])} · ${T(TYPES[a.type].label)} · ${tm(a.t)}</small></div><button class="btn ghost" data-act="openAppt" data-arg="${a.id}">${T('Appointment')}</button></div></div>
+  <div class="g-main"><div class="card scroll"><h2>${T('Bill')}</h2><div style="overflow-x:auto"><table class="tbl"><tbody>
+    ${billRow(T('Price on booking date'), price)}
+    ${icx.lines.map(l => billRow(l[0], l[1], l[2])).join('')}
+    ${billRow(`<b>${T('Patient share')}</b>`, icx.share, true)}
+    ${dl.map(({x, v, i}) => `<tr><td>${T(x.type)} ${x.pct}% <small class="muted">— ${esc(T(x.reason))}</small> <button class="btn ghost icon" style="height:28px;width:28px" data-act="rmDisc" data-arg="${i}" aria-label="${T('Remove')}" title="${T('Remove')}">✕</button></td><td class="num">− ${money(v)}</td></tr>`).join('')}
+    ${S.ui.collectBal ? billRow(T('Earlier balance'), p.balance) : ''}
+    <tr class="total"><td>${T('To pay now')}</td><td class="num">${egp(total)}</td></tr></tbody></table></div>
+    <div class="row" style="padding:16px 24px"><button class="btn" data-act="askDisc">+ ${T('Add discount')}</button><small class="muted">${T('Several discounts are applied one after another, each on the amount left.')}</small></div></div>
+  <div class="card"><h2>${T('Payment')}</h2>
+    ${fld(T('Insurance'), seg('fins', [['no', T('Not insured')], ['yes', T('Insured')]], 'full'))}
+    ${S.ui.fins === 'yes' ? reveal(fld(T('Insurance company'), sel('fco', S.insurers.filter(i => i.active).map(i => [i.id, T(i.name)])), {for: fid('fco'), help: `${T('Discount')} ${INS(S.ui.fco).disc}% · ${T('Coverage')} ${INS(S.ui.fco).cov}% — ${T('set by the owner')}`})) : ''}
+    ${fld(T('Method'), seg('fmethod', [['cash', T('Cash')], ['card', T('Card')], ['bank', T('Bank transfer')]], 'full'))}
+    ${p.balance ? `<label class="switch-row ${S.ui.collectBal ? 'on' : ''}" data-act="toggleBal"><input type="checkbox" class="switch" role="switch" ${S.ui.collectBal ? 'checked' : ''}><span><b>${T('Collect earlier balance')}</b><small>${egp(p.balance)} ${T('due today')}</small></span></label>` : ''}
+    <div class="row between" style="padding:12px 0;border-top:1px solid var(--border)"><span class="muted">${T('To pay now')}</span><b style="font-size:22px">${egp(total)}</b></div>
+    <button class="btn primary" style="width:100%;height:40px" data-act="payFee" data-arg="${total}">${T('Pay and print receipt')}</button>
+    <button class="btn ghost" style="width:100%;margin-top:8px" data-act="openExtras" data-arg="${a.id}">${T('Extra charges')}</button>
+    <p class="muted" style="margin:10px 0 0"><small>${T('The visit fee is paid in full; only extra charges can be split.')}</small></p></div></div>`;
+}
+function discHtml(){
+  const pct = S.ui.md.pct;
+  return `${fld(T('Type'), seg('md.type', [['New patient', T('New patient')], ['Apology', T('Apology')], ['Other', T('Other')]], 'full'))}
+    ${fld(T('Percent'), inp('md.pct', 'type="number" min="1" max="50" inputmode="numeric" style="max-width:140px"'), {req:true, for: fid('md.pct'), help: T('1 to 50%. Applied to the amount left.'), err: pct !== '' && !(+pct >= 1 && +pct <= 50) ? T('Enter 1 to 50.') : ''})}
+    ${fld(T('Reason'), inp('md.reason', 'autocomplete="off"'), {req:true, for: fid('md.reason')})}`;
 }
 
 /* ---------- W-14 extras ---------- */
@@ -1086,55 +1327,58 @@ function scExtras(){
   const sub = S.ui.ex.filter(i => S.services[i]).reduce((s, i) => s + S.services[i].p, 0), icx = insCalc(sub), total = icx.share;
   const min = Math.ceil(total / 2), now = S.ui.xnow === '' ? min : toP(S.ui.xnow);
   const okSplit = S.ui.xmode === 'full' || (now >= min && now <= total && S.ui.xnext);
-  return `<div class="card"><b style="font-size:17px">${T('Extra charges')} — ${pname(p)} · ${T('from')} ${T(d.name)}${T('\'s list')}</b>
-    <div class="row mt">${sel('xsel', S.services.map((s, i) => [i, T(s.n) + ' — ' + money(s.p)]))}<button class="btn" data-act="addEx">+ ${T('Service')}</button></div>
-    <table class="tbl mt"><tbody>${S.ui.ex.map((i, k) => `<tr><td>${T(S.services[i].n)}</td><td class="num">${money(S.services[i].p)}</td><td><button class="btn ghost" data-act="rmEx" data-arg="${k}" aria-label="${T('Remove')}">✕</button></td></tr>`).join('') || `<tr><td class="muted">${T('No service added yet.')}</td></tr>`}
+  return `<div class="card" style="padding:16px 24px"><div class="profile"><span class="avatar">${initials(p.name)}</span><div class="grow"><b style="font-size:16px">${pname(p)}</b><br><small class="muted">${T('Services from')} ${T(d.name)}${T('\'s list')}</small></div></div></div>
+  <div class="g-main"><div class="card"><h2>${T('Services')}</h2>
+    ${fld(T('Add a service'), `<div class="row" style="flex-wrap:nowrap">${sel('xsel', S.services.map((s, i) => [i, T(s.n) + ' — ' + money(s.p)]), 'style="flex:1"')}<button class="btn" data-act="addEx">+ ${T('Add')}</button></div>`, {for: fid('xsel')})}
+    <div style="overflow-x:auto"><table class="tbl"><tbody>${S.ui.ex.map((i, k) => `<tr><td>${T(S.services[i].n)}</td><td class="num">${money(S.services[i].p)}</td><td style="width:40px"><button class="btn ghost icon" data-act="rmEx" data-arg="${k}" aria-label="${T('Remove')}">✕</button></td></tr>`).join('') || `<tr><td class="muted" colspan="3">${T('No service added yet.')}</td></tr>`}
       ${icx.lines.map(l => `<tr><td>${l[0]}</td><td class="num">${l[1] < 0 ? '− ' + money(-l[1]) : money(l[1])}</td><td></td></tr>`).join('')}
-      <tr class="total"><td>${T('TOTAL EXTRAS FOR PATIENT')}</td><td class="num">${egp(total)}</td><td></td></tr></tbody></table></div>
-  <div class="card"><div class="row">${radio('xmode', 'full', T('Pay in full'))}${radio('xmode', 'split', T('Split'))}</div>
-    ${S.ui.xmode === 'split' ? `<div class="mt">${field(`${T('Pay now')} (${T('at least')} ${money(min)} = 50%)`, inp('xnow', `type="number" min="0" step="0.01" placeholder="${money(min)}" style="width:160px"`))}
-      <div class="row">${S.ui.xnext ? `<span class="st completed">${T('Next appointment booked')}</span> <span>${T('Rest due there')}: ${egp(total - now)}</span>` : `<span>${T('Next appointment: none booked')}</span><button class="btn" data-act="xBookNext">${T('Book next appointment')}</button>`}</div>
-      ${!S.ui.xnext ? `<div class="alert warn mt">${ic('alert')}${T('Split needs a booked next appointment. The rest is due there, at most 1 year later.')}</div>` : ''}
-      ${now < min ? `<div class="alert danger mt">${T('Pay now must be at least 50%.')}</div>` : ''}</div>` : ''}
-    <div class="row end mt"><button class="btn primary" data-act="payEx" ${total && okSplit ? '' : 'disabled'}>${T('Pay and print receipt')}</button></div></div>`;
+      <tr class="total"><td>${T('Total for the patient')}</td><td class="num">${egp(total)}</td><td></td></tr></tbody></table></div></div>
+  <div class="card"><h2>${T('Payment')}</h2>
+    ${fld(T('How will the patient pay?'), seg('xmode', [['full', T('Pay in full')], ['split', T('Split in two')]], 'full'))}
+    ${S.ui.xmode === 'split' ? reveal(`${fld(T('Pay now'), inp('xnow', `type="number" min="0" step="0.01" inputmode="decimal" placeholder="${money(min)}"`), {req:true, for: fid('xnow'), help: `${T('At least 50%')}: ${egp(min)}`, err: now < min ? T('Pay now must be at least 50%.') : now > total ? T('More than the total.') : ''})}
+      ${fld(T('Next appointment'), S.ui.xnext ? `<span class="st completed">${T('Booked')}</span>` : `<button class="btn" data-act="xBookNext">${ic('calendar-plus')}${T('Book next appointment')}</button>`, {req:true, help: S.ui.xnext ? `${T('Rest due there')}: ${egp(Math.max(0, total - now))}` : T('The rest is due there, at most 1 year later.')})}`) : ''}
+    <button class="btn primary" style="width:100%;height:40px" data-act="payEx" ${total && okSplit ? '' : 'disabled'}>${T('Pay and print receipt')}</button>
+    ${!total ? `<p class="muted" style="margin:8px 0 0"><small>${T('Add a service first.')}</small></p>` : ''}</div></div>`;
 }
 
 /* ---------- W-15 refund ---------- */
 function scRefund(){
   def('rmode', 'refund'); def('rfreason', ''); def('rnew', '70.00'); def('rmeth', 'cash');
   const isRA = S.role === 'ra', ok = isRA && S.ui.rfreason.trim();
-  return `${!isRA ? `<div class="alert warn">${T('Receptionist Admin only. Switch the role at the top to Salma.')}</div>` : ''}
-  <div class="card"><b>${T('Payment')} #R-2026-01842 · 70.00 ${T('EGP')} ${T('cash')} · 12 Dec 16:05 · ${T('by')} ${T('Nour')}</b>
-    <div class="row mt">${radio('rmode', 'refund', T('Refund'))}${radio('rmode', 'correct', T('Correct amount or method'))}</div>
-    ${S.ui.rmode === 'correct' ? `<div class="row mt">${field(T('Correct amount'), inp('rnew', 'type="number" step="0.01" style="width:140px"'))}${field(T('Method'), sel('rmeth', [['cash', T('Cash')], ['card', T('Card')], ['bank', T('Bank transfer')]]))}</div>` : ''}
-    ${field(`${T('Reason')} <small>(${T('required')})</small>`, inp('rfreason', `autocomplete="off" placeholder="${T('e.g. patient left without being seen')}"`))}
-    <div class="row end"><button class="btn" data-act="go" data-arg="today">${T('Cancel')}</button><button class="btn primary" data-act="doRefund" ${ok ? '' : 'disabled'}>${S.ui.rmode === 'refund' ? T('Refund and print') : T('Save correction')}</button></div>
-    <p class="muted"><small>${T('The original payment stays; the refund or correction is a new line in the audit trail.')}</small></p></div>
-  ${S.refundLines.length ? `<div class="card"><h2>${T('New lines')}</h2><ul>${S.refundLines.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}`;
+  return `${!isRA ? `<div class="alert warn">${ic('lock')}${T('Receptionist Admin only. Switch the role at the top to Salma.')}</div>` : ''}
+  <div class="g-main"><div class="card"><h2>${T('Payment')} #R-2026-01842</h2>
+    <dl class="kv" style="margin-bottom:20px"><div><dt>${T('Amount')}</dt><dd>70.00 ${T('EGP')}</dd></div><div><dt>${T('Method')}</dt><dd>${T('Cash')}</dd></div><div><dt>${T('When')}</dt><dd>12 Dec 16:05</dd></div><div><dt>${T('By')}</dt><dd>${T('Nour')}</dd></div></dl>
+    <div class="form">${fld(T('What do you want to do?'), seg('rmode', [['refund', T('Refund')], ['correct', T('Correct amount or method')]], 'full'))}
+    ${S.ui.rmode === 'correct' ? reveal(`${fld(T('Correct amount'), inp('rnew', 'type="number" step="0.01" inputmode="decimal" style="max-width:180px"'), {req:true, for: fid('rnew')})}${fld(T('Method'), seg('rmeth', [['cash', T('Cash')], ['card', T('Card')], ['bank', T('Bank transfer')]]))}`) : ''}
+    ${fld(T('Reason'), inp('rfreason', `autocomplete="off" placeholder="${T('e.g. patient left without being seen')}"`), {req:true, for: fid('rfreason'), help: T('Saved in the audit trail.')})}</div>
+    <div class="form-actions"><button class="btn" data-act="go" data-arg="today">${T('Cancel')}</button><button class="btn primary" data-act="doRefund" ${ok ? '' : 'disabled'}>${S.ui.rmode === 'refund' ? T('Refund and print') : T('Save correction')}</button></div></div>
+  <div class="card"><h2>${T('Refunds and corrections today')}</h2>${S.refundLines.length ? S.refundLines.map(x => `<div class="item">${esc(x)}</div>`).join('') : `<p class="muted">${T('None yet.')}</p>`}
+    <p class="muted mt"><small>${T('The original payment stays; the refund or correction is a new line in the audit trail.')}</small></p></div></div>`;
 }
 
 /* ---------- W-16 cash ---------- */
 function scCash(){
   def('cnt', ''); def('creason', '');
   const c = S.cash || (S.cash = {cash:425000, card:210000, bank:60000, refunds:7000, disc:52000, discN:8, insurers:336000, balances:90000});
-  const expected = c.cash - c.refunds, counted = S.ui.cnt === '' ? null : toP(S.ui.cnt), diff = counted == null ? 0 : counted - expected;
+  const refunds = c.refunds + (S.rsRefunds || 0);
+  const expected = c.cash - refunds, counted = S.ui.cnt === '' ? null : toP(S.ui.cnt), diff = counted == null ? 0 : counted - expected;
   const canCount = S.role === 'rec' || S.role === 'ra', canSave = canCount && counted != null && (!diff || S.ui.creason.trim());
-  const tile = (l, v, cls = '') => `<div class="tile ${cls}"><small>${T(l)}</small><b>${v}</b></div>`;
-  return `<p class="muted">${T(DAYS[0])} · ${T('Main branch')}</p>
-  <div class="tiles">${tile('Cash', money(c.cash))}${tile('Card', money(c.card))}${tile('Bank transfer', money(c.bank))}${tile('Refunds', '− ' + money(c.refunds))}
+  const tile = (l, v) => `<div class="tile"><small>${T(l)}</small><b>${v}</b></div>`;
+  const savedDiff = S.counted != null ? S.counted - expected : diff;
+  return `<p class="muted" style="margin:0">${T(DAYS[0])} · ${T('Main branch')}</p>
+  <div class="tiles">${tile('Cash', money(c.cash))}${tile('Card', money(c.card))}${tile('Bank transfer', money(c.bank))}${tile('Refunds', '− ' + money(refunds))}
     ${tile('Discounts', money(c.disc) + ` <small>(${c.discN})</small>`)}${tile('Insurers owe', money(c.insurers))}${tile('New balances', money(c.balances))}</div>
-  <div class="card"><h2>${T('Cash count')}</h2><table class="tbl"><tbody>
-    <tr><td>${T('Expected cash in drawer')}</td><td class="num"><b>${money(expected)}</b></td></tr>
-    <tr><td>${T('Counted by receptionist')}</td><td class="num">${S.counted != null ? money(S.counted) : inp('cnt', `type="number" step="0.01" style="width:150px" ${canCount ? '' : 'disabled'}`)}</td></tr>
-    ${counted != null || S.counted != null ? `<tr><td>${T('Difference')}</td><td class="num" style="color:${(S.counted != null ? S.counted - expected : diff) ? 'var(--danger)' : 'var(--brand-strong)'}"><b>${money((S.counted != null ? S.counted : counted) - expected)}</b></td></tr>` : ''}</tbody></table>
-    ${S.counted == null ? `${diff ? field(`${T('Reason for the difference')} <small>(${T('required')})</small>`, inp('creason', 'autocomplete="off"')) : ''}
-      ${!canCount ? `<p class="muted">${T('The receptionist counts the drawer. Switch the role to Nour to try it.')}</p>` : ''}
-      <div class="row end"><button class="btn primary" data-act="saveCount" ${canSave ? '' : 'disabled'}>${T('Save count')}</button></div>`
-      : `<div class="alert ok mt">${ic('circle-check')} ${T('Count saved by')} ${T(S.countedBy)}.</div>`}</div>
-  <div class="card"><h2>${T('Accountant')}</h2><div class="row">
-    ${S.cashConfirmed ? `<span class="st completed">${T('Received and confirmed')}</span>` : `<button class="btn primary" data-act="confirmCash" ${S.role === 'acc' && S.counted != null ? '' : 'disabled'}>${T('Confirm received')} ${S.counted != null ? money(S.counted) : ''}</button>`}
-    <button class="btn" data-act="export">${T('Export PDF / Excel')}</button></div>
-    ${S.role !== 'acc' ? `<p class="muted mt"><small>${T('Confirming is for the accountant (Mr. Tarek), after the count is saved.')}</small></p>` : ''}</div>`;
+  <div class="g-main"><div class="card"><h2>${T('Cash count')}</h2>
+    <div class="row between" style="padding:10px 0;border-bottom:1px solid var(--border);margin-bottom:16px"><span>${T('Expected cash in drawer')}</span><b style="font-size:18px">${egp(expected)}</b></div>
+    ${S.counted == null ? `<div class="form">${fld(T('Cash counted in the drawer'), inp('cnt', `type="number" step="0.01" inputmode="decimal" style="max-width:220px" ${canCount ? '' : 'disabled'}`), {req:true, for: fid('cnt'), help: canCount ? T('Count the notes, then type the total.') : T('The receptionist counts the drawer. Switch the role to Nour to try it.')})}
+      ${counted != null ? `<div class="alert ${diff ? 'warn' : 'ok'}" style="margin-bottom:14px">${ic(diff ? 'alert' : 'circle-check')}${diff ? `${T('Difference')}: ${diff < 0 ? '− ' : '+ '}${egp(Math.abs(diff))}` : T('Matches the expected amount.')}</div>` : ''}
+      ${diff ? reveal(fld(T('Reason for the difference'), inp('creason', 'autocomplete="off"'), {req:true, for: fid('creason')})) : ''}</div>
+      <div class="form-actions"><button class="btn primary" data-act="saveCount" ${canSave ? '' : 'disabled'}>${T('Save count')}</button></div>`
+      : `<div class="alert ${savedDiff ? 'warn' : 'ok'}">${ic('circle-check')} ${T('Count saved by')} ${T(S.countedBy)}: ${egp(S.counted)}${savedDiff ? ` · ${T('Difference')} ${money(savedDiff)}` : ''}</div>`}</div>
+  <div class="card"><h2>${T('Accountant')}</h2>
+    ${S.cashConfirmed ? `<span class="st completed">${T('Received and confirmed')}</span>` : `<button class="btn primary" style="width:100%" data-act="confirmCash" ${S.role === 'acc' && S.counted != null ? '' : 'disabled'}>${T('Confirm received')} ${S.counted != null ? money(S.counted) : ''}</button>`}
+    <button class="btn" style="width:100%;margin-top:8px" data-act="export">${T('Export PDF / Excel')}</button>
+    ${S.role !== 'acc' ? `<p class="muted" style="margin:10px 0 0"><small>${T('Confirming is for the accountant (Mr. Tarek), after the count is saved.')}</small></p>` : ''}</div></div>`;
 }
 
 /* ---------- W-17 reports ---------- */
@@ -1162,18 +1406,28 @@ function scReports(){
 }
 
 /* ---------- W-18 owner ---------- */
+function shareHtml(id){
+  const d = D(id), v = S.ui.msh.pct;
+  return `<p class="sub">${T('Now')}: ${d.share}% ${T('since')} 01 Jan 2027</p>
+    ${fld(T('New share %'), inp('msh.pct', 'type="number" min="0" max="100" inputmode="numeric" style="max-width:140px"'), {req:true, for: fid('msh.pct'), err: v !== '' && !(+v >= 0 && +v <= 100) ? T('Enter 0 to 100.') : ''})}
+    ${fld(T('Effective from'), inp('msh.from', 'type="date"'), {req:true, for: fid('msh.from'), help: T('Past visits keep the old share.')})}`;
+}
+function insHtml(){
+  return `${fld(T('Company name'), inp('mi.name', 'autocomplete="off"'), {req:true, for: fid('mi.name')})}
+    <div class="form-2">${fld(T('Discount %'), inp('mi.disc', 'type="number" min="0" max="100" inputmode="numeric"'), {req:true, for: fid('mi.disc'), help: T('Off the price, for insured patients.')})}
+      ${fld(T('Coverage %'), inp('mi.cov', 'type="number" min="0" max="100" inputmode="numeric"'), {req:true, for: fid('mi.cov'), help: T('Part of the rest the company pays.')})}</div>
+    ${fld(T('Effective from'), inp('mi.from', 'type="date"'), {req:true, for: fid('mi.from'), help: T('Past visits keep the old values.')})}`;
+}
 function scOwner(){
-  def('shpct', '25'); def('shfrom', '2027-02-01'); def('ico', ''); def('icov', '90'); def('idisc', '25'); def('ifrom', '2027-02-01');
   const isOwn = S.role === 'own';
-  return `${!isOwn ? `<div class="alert warn">${T('Owner only. Switch the role at the top to Dr. Amal.')}</div>` : ''}
-  <div class="card scroll"><h2>${T('Doctors\' share %')}</h2><table class="tbl"><tbody>
-    ${S.doctors.map(d => `<tr><td><b>${T(d.name)}</b></td><td>${d.share}% ${d.next ? `→ <b>${d.next.pct}%</b> ${T('from')} ${d.next.from}` : ''}<br><small class="muted">${T('since')} 01 Jan 2027</small></td>
-      <td>${S.ui.shEdit === d.id ? `<div class="row">${inp('shpct', 'type="number" min="0" max="100" style="width:90px"')} % ${T('from')} ${inp('shfrom', 'type="date"')}<button class="btn primary" data-act="saveShare" data-arg="${d.id}">${T('Save')}</button></div>`
-        : `<button class="btn" data-act="editShare" data-arg="${d.id}" ${isOwn ? '' : 'disabled'}>${T('Change')}</button>`}</td></tr>`).join('')}</tbody></table></div>
-  <div class="card scroll"><h2>${T('Insurance companies')}</h2><table class="tbl"><thead><tr><th>${T('Company')}</th><th class="num">${T('Discount')}</th><th class="num">${T('Coverage')}</th><th>${T('Since')}</th><th>${T('Active')}</th></tr></thead><tbody>
-    ${S.insurers.map(i => `<tr><td><b>${esc(T(i.name))}</b></td><td class="num">${i.disc}%</td><td class="num">${i.cov}%</td><td>${i.since}</td><td>${i.active ? `<span class="st completed">${T('Yes')}</span>` : ''}</td></tr>`).join('')}</tbody></table>
-    <h3>+ ${T('Add company')}</h3><div class="row">${field(T('Name'), inp('ico', 'autocomplete="off"'))}${field(T('Discount %'), inp('idisc', 'type="number" style="width:90px"'))}${field(T('Coverage %'), inp('icov', 'type="number" style="width:90px"'))}${field(T('From'), inp('ifrom', 'type="date"'))}</div>
-    <div class="row end"><button class="btn primary" data-act="addIns" ${isOwn && S.ui.ico.trim() ? '' : 'disabled'}>${T('Save')}</button></div>
+  return `${!isOwn ? `<div class="alert warn">${ic('lock')}${T('Owner only. Switch the role at the top to Dr. Amal.')}</div>` : ''}
+  <div class="card scroll"><h2>${T('Doctors\' share %')}</h2><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>${T('Doctor')}</th><th>${T('Share')}</th><th>${T('Next change')}</th><th></th></tr></thead><tbody>
+    ${S.doctors.map(d => `<tr><td><span class="t1">${T(d.name)}</span><span class="t2">${T(FIELDS[d.field])}</span></td><td><b>${d.share}%</b> <small class="muted">${T('since')} 01 Jan 2027</small></td>
+      <td>${d.next ? `<b>${d.next.pct}%</b> ${T('from')} ${d.next.from}` : '<span class="muted">—</span>'}</td>
+      <td style="text-align:end"><button class="btn" data-act="editShare" data-arg="${d.id}" ${isOwn ? '' : 'disabled'}>${T('Change')}</button></td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card scroll"><div class="row between" style="padding:20px 24px 0"><h2 style="margin:0">${T('Insurance companies')}</h2><button class="btn" data-act="askIns" ${isOwn ? '' : 'disabled'}>+ ${T('Add company')}</button></div>
+    <div style="overflow-x:auto;margin-top:12px"><table class="tbl"><thead><tr><th>${T('Company')}</th><th class="num">${T('Discount')}</th><th class="num">${T('Coverage')}</th><th>${T('Since')}</th><th>${T('Status')}</th></tr></thead><tbody>
+    ${S.insurers.map(i => `<tr><td><b>${esc(T(i.name))}</b></td><td class="num">${i.disc}%</td><td class="num">${i.cov}%</td><td>${i.since}</td><td>${i.active ? `<span class="st completed">${T('Active')}</span>` : ''}</td></tr>`).join('')}</tbody></table></div>
     <p class="muted"><small>${T('Past visits keep the old values.')}</small></p></div>`;
 }
 
@@ -1181,13 +1435,12 @@ function scOwner(){
 function scPrices(){
   def('pfrom', '2027-01-01');
   if (!S.ui.pr) S.ui.pr = JSON.parse(JSON.stringify(Object.fromEntries(Object.entries(S.prices).map(([f, o]) => [f, Object.fromEntries(Object.entries(o).map(([k, v]) => [k, String(v / 100)]))]))));
-  return `<div class="card"><div class="row between">${field(T('New prices effective from'), inp('pfrom', 'type="date"'))}</div>
-    <div class="scroll"><table class="tbl"><thead><tr><th>${T('Field')}</th><th>${T('New')}</th><th>${T('Follow-up')}</th><th>${T('Procedure')}</th></tr></thead><tbody>
-    ${Object.keys(FIELDS).map(f => `<tr><td><b>${T(FIELDS[f])}</b></td>${['N', 'FU', 'P'].map(k => `<td>${inp(`pr.${f}.${k}`, 'type="number" min="0" style="width:110px"')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    <div class="row end mt"><button class="btn primary" data-act="savePrices" ${S.role === 'ra' ? '' : 'disabled'}>${T('Save new prices')}</button></div>
-    <p class="muted"><small>${T('Old prices are kept. A booking keeps the price of its booking date.')}</small></p></div>
-  <div class="card"><h2>${T('Procedures and services')}</h2><div class="chips">${S.services.map(s => `<span class="chip" style="cursor:default">${T(s.n)} · ${money(s.p)}</span>`).join('')}</div>
-    <div class="row mt"><button class="btn" data-act="todo">+ ${T('Procedure')}</button></div></div>`;
+  return `<div class="card"><div class="form">${fld(T('New prices effective from'), inp('pfrom', 'type="date" style="max-width:220px"'), {req:true, for: fid('pfrom'), help: T('Old prices are kept. A booking keeps the price of its booking date.')})}</div>
+    <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>${T('Field')}</th><th>${T('New')} (${T('EGP')})</th><th>${T('Follow-up')} (${T('EGP')})</th><th>${T('Procedure')} (${T('EGP')})</th></tr></thead><tbody>
+    ${Object.keys(FIELDS).map(f => `<tr><td><b>${T(FIELDS[f])}</b></td>${['N', 'FU', 'P'].map(k => `<td>${inp(`pr.${f}.${k}`, `type="number" min="0" inputmode="decimal" style="width:120px" aria-label="${T(FIELDS[f])} ${T(TYPES[k].label)}"`)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="form-actions"><button class="btn primary" data-act="savePrices" ${S.role === 'ra' ? '' : 'disabled'}>${T('Save new prices')}</button></div></div>
+  <div class="card"><div class="row between"><h2 style="margin:0">${T('Procedures and services')}</h2><button class="btn" data-act="todo">+ ${T('Add service')}</button></div>
+    <div class="chips mt">${S.services.map(s => `<span class="chip" style="cursor:default">${T(s.n)} · ${money(s.p)}</span>`).join('')}</div></div>`;
 }
 
 /* ---------- W-20 prints ---------- */
@@ -1222,16 +1475,19 @@ function scPrints(){
 
 /* ---------- actions ---------- */
 const hist = (a, txt) => a.hist.push('12 Dec ' + tm(NOW) + ' — ' + txt);
+const openModal = m => { S.modal = m; };
 const ACT = {
   go: r => go(r),
+  set: arg => { const i = arg.indexOf('|'); setUI(arg.slice(0, i), arg.slice(i + 1)); },
   open: r => { const s = SCREENS[r]; if (s.role) S.role = s.role;
     if (r === 'appointment' && !A(S.ui.appt)) S.ui.appt = 'a10';
+    if (r === 'patient' && !P(S.ui.prof)) S.ui.prof = 'p2';
     if (r === 'checkin'){ const a = A(S.ui.appt); if (!a || a.status !== 'booked') S.ui.appt = A('a11').status === 'booked' ? 'a11' : (S.appts.find(x => x.day === 0 && x.status === 'booked') || {}).id; }
-    if (r === 'book' && !P(S.ui.bookPid)) S.ui.bookPid = 'p1';
+    if (r === 'book'){ ACT.startBook(); return; }
     go(r); },
   task: id => { S = SEED(); S.ui = {};
-    if (id === 'T1'){ S.role = 'rec'; go('today'); toast(T('T1: press + Book, find Mariam Adel and book Orthopedics tomorrow.')); }
-    if (id === 'T2'){ S.role = 'rec'; go('today'); toast(T('T2: press + Walk-in and add a new patient.')); }
+    if (id === 'T1'){ S.role = 'rec'; go('today'); toast(T('T1: press Book, find Mariam Adel and book Orthopedics tomorrow.')); }
+    if (id === 'T2'){ S.role = 'rec'; go('today'); toast(T('T2: press Walk-in and add a new patient.')); }
     if (id === 'T3'){ S.role = 'rec'; go('today'); toast(T('T3: open the call list from the yellow bar.')); }
     if (id === 'T4'){ S.role = 'rec'; go('today'); toast(T('T4: find Laila Fathy in Dr. Karim\'s column.')); }
     if (id === 'T5'){ // 22:00: everything handled except 1 visit not marked completed and 2 patients who never came
@@ -1242,7 +1498,6 @@ const ACT = {
   lang: () => { LANG = LANG === 'en' ? 'ar' : 'en'; },
   role: k => { setUI('$role', k); },
   navToggle: () => { S.ui.navOpen = !S.ui.navOpen; },
-  theme: () => { const h = document.documentElement; h.dataset.theme = h.dataset.theme === 'dark' ? 'light' : 'dark'; },
   reset: () => { S = SEED(); toast(T('Sample data reset.')); },
   closeModal: () => { S.modal = null; },
   todo: () => toast(T('Not part of this prototype.')),
@@ -1255,57 +1510,82 @@ const ACT = {
     const map = {nour:'rec', salma:'ra', hassan:'doc', tarek:'acc', amal:'own'};
     S.role = map[S.ui.email.split('@')[0].toLowerCase()] || 'rec'; S.ui.loginErr = false; S.ui.tries = 0;
     go(ROLES[S.role].nav[0]); toast(T('Signed in as') + ' ' + T(ME())); },
-  startBook: w => { S.ui.walkin = w === 'walkin'; S.ui.prefill = null; S.ui.resched = null; S.ui.newp = false; S.ui.pid = null; S.ui.q = ''; go('patients'); },
-  bookFree: arg => { const [doc, t] = arg.split('|'); S.ui.prefill = {doc, t: +t}; S.ui.walkin = false; S.ui.resched = null; S.ui.newp = false; S.ui.pid = null; S.ui.q = ''; go('patients'); },
-  openAppt: id => { S.ui.appt = id; go('appointment'); },
-  openCheckin: id => { S.ui.appt = id; S.ui.signed = false; go('checkin'); },
-  openFee: id => { S.ui.feeAppt = id; go('fee'); },
-  openExtras: id => { S.ui.feeAppt = id; go('extras'); },
-  newPatient: () => { S.ui.newp = true; S.ui.np_name = undefined; S.ui.np_phone = undefined; S.ui.np_consent = false; },
-  cancelNew: () => { S.ui.newp = false; },
-  savePatient: () => { const id = nid('p'); const ph = digits(S.ui.np_phone);
-    S.patients.push({id, name: S.ui.np_name.trim(), phone: ph.slice(0, 4) + ' ' + ph.slice(4, 7) + ' ' + ph.slice(7), ins: S.ui.np_ins === 'yes' ? S.ui.np_co : null, last:'—', consent:false, consentChannel: S.ui.np_ch});
-    S.ui.pid = id; S.ui.newp = false; toast(T('Patient saved. Verbal consent recorded.')); ACT.continueBook(); },
-  continueBook: () => { const pf = S.ui.prefill; S.ui.bookPid = S.ui.pid; S.ui.resched = null; S.ui.conflict = null; S.ui.bday = 0;
-    if (pf){ S.ui.bmode = 'doctor'; S.ui.bdoc = pf.doc; S.ui.bfield = D(pf.doc).field; S.ui.btype = 'N'; S.ui.slot = freeSlots(pf.doc, 0, 30).includes(pf.t) ? {doc: pf.doc, t: pf.t} : null; }
-    else { S.ui.bmode = 'field'; S.ui.slot = null; if (S.ui.walkin) S.ui.bday = 0; }
+  /* patients */
+  findPatient: q => { S.ui.pq = q; S.ui.plist = 'all'; go('patients'); },
+  openPatient: id => { S.ui.prof = id; go('patient'); },
+  editPatient: id => { const p = P(id); S.ui.me = {name: p.name, phone: p.phone, ins: p.ins ? 'yes' : 'no', co: p.ins || 'misr'};
+    openModal({title: T('Edit patient details'), html: () => `${fld(T('Full name'), inp('me.name', 'autocomplete="off"'), {req:true, for: fid('me.name')})}
+      ${fld(T('Mobile number'), inp('me.phone', 'type="tel" inputmode="tel" autocomplete="off"'), {req:true, for: fid('me.phone'), help: T('11 digits. Family members may share one number.')})}
+      ${fld(T('Insurance'), seg('me.ins', [['no', T('Not insured')], ['yes', T('Insured')]], 'full'))}
+      ${S.ui.me.ins === 'yes' ? reveal(fld(T('Insurance company'), sel('me.co', S.insurers.filter(i => i.active).map(i => [i.id, T(i.name)])), {for: fid('me.co')})) : ''}`,
+      can: () => S.ui.me.name.trim() && digits(S.ui.me.phone).length === 11, ok: T('Save changes'), act:'savePEdit', arg:id}); },
+  savePEdit: id => { const p = P(id), m = S.ui.me; p.name = m.name.trim(); p.phone = m.phone.trim(); p.ins = m.ins === 'yes' ? m.co : null; S.modal = null; toast(T('Patient details saved.')); },
+  /* booking */
+  startBook: arg => { arg = arg || ''; const q = (S.ui.pq || '').trim();
+    Object.assign(S.ui, {walkin: arg === 'walkin', bookPid: arg.startsWith('pid:') ? arg.slice(4) : null, pmode: arg === 'new' ? 'new' : 'existing', bq: '', npTried: false,
+      slot: null, conflict: null, bdate: ISO(0), bmode: 'field', btype: 'N', bpdur: '30', np_name: '', np_phone: '', np_consent: false, np_ins: 'no', np_ch: 'reception'});
+    if (arg === 'new' && q){ if (digits(q).length >= 3) S.ui.np_phone = q; else S.ui.np_name = q; }
     go('book'); },
-  day: d => { S.ui.bday = Math.min(6, Math.max(0, +S.ui.bday + +d)); S.ui.slot = null; S.ui.conflict = null; },
-  setDay: d => { S.ui.bday = +d; S.ui.slot = null; S.ui.conflict = null; },
+  bookFree: arg => { const [doc, t] = arg.split('|'); ACT.startBook(); Object.assign(S.ui, {bmode:'doctor', bdoc:doc, bfield:D(doc).field, slot: freeSlots(doc, 0, 30).includes(+t) ? {doc, t:+t} : null}); },
+  pickPatient: id => { S.ui.bookPid = id; },
+  changePatient: () => { S.ui.bookPid = null; S.ui.pmode = 'existing'; },
+  newFromSearch: () => { const q = (S.ui.bq || '').trim(); S.ui.pmode = 'new'; S.ui.npTried = false; if (digits(q).length >= 3) S.ui.np_phone = q; else S.ui.np_name = q; },
+  savePatient: () => { const ph = digits(S.ui.np_phone);
+    if (!S.ui.np_name.trim() || ph.length !== 11 || !S.ui.np_consent){ S.ui.npTried = true; return; }
+    const id = nid('p');
+    S.patients.push({id, name: S.ui.np_name.trim(), phone: ph.slice(0, 4) + ' ' + ph.slice(4, 7) + ' ' + ph.slice(7), ins: S.ui.np_ins === 'yes' ? S.ui.np_co : null, last:'—', consent:false, consentChannel: S.ui.np_ch});
+    S.ui.bookPid = id; S.ui.npTried = false; toast(T('Patient saved. Verbal consent recorded.')); },
   pickSlot: arg => { const [doc, t] = arg.split('|'); S.ui.slot = {doc, t: +t}; S.ui.conflict = null; },
   copyWA: txt => { try { navigator.clipboard.writeText(txt).catch(() => {}); } catch (e) {} toast(T('Copied') + ': ' + esc(txt)); },
   doBook: () => {
-    const sl = S.ui.slot, day = +S.ui.bday, dur = bookDur(); if (!sl) return;
+    const sl = S.ui.slot, day = dayOf(S.ui.bdate), dur = bookDur(); if (!sl || day < 0 || !P(S.ui.bookPid)) return;
     if (!S.conflictDone && sl.t === 18 * 60){ // simulate: another receptionist took this time a moment ago
       S.conflictDone = true; S.appts.push(Object.assign(ap(nid('a'), 'p15', sl.doc, day, '18:00', 'N', 'booked'), {hist:['12 Dec 16:19 — Booked by Ahmed']}));
       S.ui.conflict = sl.t; S.ui.slot = null; return; }
-    const re = S.ui.resched && A(S.ui.resched);
-    if (re){
-      const was = `${T(D(re.doc).name)} ${T(DAYS[re.day])} ${tm(re.t)}`;
-      Object.assign(re, {doc: sl.doc, t: sl.t, day, dur, type: S.ui.btype, status:'booked'});
-      hist(re, `Rescheduled ${was} → ${D(sl.doc).name} ${DAYS[day]} ${tm(sl.t)} by ${ME()}`);
-      const c = S.calls.find(x => x.appt === re.id && x.state !== 'resolved'); if (c){ c.state = 'resolved'; c.text = `${T('Rescheduled to')} ${T(DAYS[day])} ${tm(sl.t)}`; }
-      if (D(re.doc).inRoom === re.id) D(re.doc).inRoom = null;
-      S.ui.resched = null; S.ui.appt = re.id; toast(T('Saved') + ': ' + T(D(sl.doc).name) + ' · ' + T(DAYS[day]) + ' · ' + tm(sl.t));
-      go(S.ui.backTo || 'appointment'); S.ui.backTo = null; return; }
     const id = nid('a');
     S.appts.push(Object.assign(ap(id, S.ui.bookPid, sl.doc, day, tm(sl.t), S.ui.btype, 'booked'), {dur, hist:['12 Dec ' + tm(NOW) + ' — Booked by ' + ME() + (S.ui.walkin ? ' (walk-in)' : '')]}));
     S.ui.appt = id; S.ui.slot = null; toast(T('Booked') + ': ' + T(D(sl.doc).name) + ' · ' + T(DAYS[day]) + ' · ' + tm(sl.t));
     if (S.ui.walkin){ S.ui.signed = false; go('checkin'); } else go('appointment'); },
-  resched: id => { const a = A(id); Object.assign(S.ui, {resched:id, bookPid:a.pid, bmode:'doctor', bdoc:a.doc, bfield:D(a.doc).field, btype:a.type, bday:a.day, slot:null, conflict:null, walkin:false}); go('book'); },
-  moveDoc: id => { ACT.resched(id); S.ui.bmode = 'field'; S.ui.bday = A(id).day; },
-  askCancel: id => { S.ui.mreason = ''; S.modal = {title: T('Cancel this appointment?'), html: '', ok: T('Cancel appointment'), act:'doCancel', arg:id, need:'mreason', danger:true}; },
+  /* reschedule dialog */
+  resched: id => { const a = A(id);
+    S.ui.mr = {mode:'same', date: ISO(a.day), slot:null, apo:false, pct:'', reason:'', refm:'cash', refunded:false, agreed:false};
+    openModal({title: T('Reschedule appointment'), html: () => reschedHtml(A(id)), can: () => rsState(A(id)).ok, ok: T('Save new time'), act:'doResched', arg:id, wide:true}); },
+  callResched: cid => { const c = S.calls.find(x => x.id === cid), a = A(c.appt); ACT.resched(c.appt);
+    Object.assign(S.ui.mr, {mode:'field', date: ISO(Math.min(6, a.day + 1)), apo:true, pct:'25', reason: T('Doctor was late')}); },
+  mrPick: arg => { const [doc, t] = arg.split('|'); S.ui.mr.slot = {doc, t: +t}; },
+  doResched: id => { const a = A(id), st = rsState(a), m = S.ui.mr; if (!st.ok) return;
+    const was = `${D(a.doc).name} ${DAYS[a.day]} ${tm(a.t)}`;
+    if (D(a.doc).inRoom === a.id) D(a.doc).inRoom = null;
+    Object.assign(a, {doc: m.slot.doc, t: m.slot.t, day: st.day, status: 'booked'});
+    hist(a, `Rescheduled ${was} → ${D(a.doc).name} ${DAYS[a.day]} ${tm(a.t)} by ${ME()} (patient agreed)`);
+    let msg = T('Saved') + ': ' + T(D(a.doc).name) + ' · ' + T(DAYS[a.day]) + ' · ' + tm(a.t);
+    if (m.apo){ hist(a, `Apology discount ${m.pct}% agreed: ${String(m.reason).trim()}`);
+      if (st.refund){ a.paid -= st.refund; a.apology = false; a.refunded = (a.refunded || 0) + st.refund; if (m.refm === 'cash') S.rsRefunds = (S.rsRefunds || 0) + st.refund;
+        S.refundLines.push(`Refund −${money(st.refund)} EGP (${m.refm}) · apology ${m.pct}% · ${P(a.pid).name} · by ${ME()} · given to the patient`);
+        hist(a, `Refund ${money(st.refund)} EGP (${m.refm}) given back to the patient by ${ME()}`); msg += ' · ' + T('Refund recorded') + ': ' + egp(st.refund); }
+      else { a.apology = true; a.apologyPct = +m.pct; a.apologyReason = String(m.reason).trim(); } }
+    const c = S.calls.find(x => x.appt === a.id && x.state !== 'resolved');
+    if (c){ c.state = 'resolved'; c.text = `${T('Rescheduled to')} ${T(D(a.doc).name)} · ${T(DAYS[a.day])} ${tm(a.t)}${m.apo ? ` · ${T('apology')} ${m.pct}%` : ''}${st.refund ? ` · ${T('refunded')} ${money(st.refund)}` : ''}`; }
+    S.modal = null; toast(msg); },
+  askCancel: id => { S.ui.mreason = ''; openModal({title: T('Cancel this appointment?'), html: `<p class="sub">${T('The time becomes free for others. This is recorded in the audit trail.')}</p>`, ok: T('Cancel appointment'), act:'doCancel', arg:id, need:'mreason', danger:true}); },
   doCancel: id => { const a = A(id); a.status = 'cancelled'; hist(a, `Cancelled by ${ME()}: ${S.ui.mreason}`); S.modal = null;
     const c = S.calls.find(x => x.appt === id && x.state !== 'resolved'); if (c){ c.state = 'resolved'; c.text = T('Cancelled'); } toast(T('Appointment cancelled.')); },
-  askUndo: id => { S.ui.mreason = ''; S.modal = {title: T('Undo completed?'), html: `<p>${T('The visit goes back to ARRIVED. This is recorded in the audit trail.')}</p>`, ok: T('Undo completed'), act:'doUndo', arg:id, need:'mreason', danger:true}; },
+  askUndo: id => { S.ui.mreason = ''; openModal({title: T('Undo completed?'), html: `<p class="sub">${T('The visit goes back to ARRIVED. This is recorded in the audit trail.')}</p>`, ok: T('Undo completed'), act:'doUndo', arg:id, need:'mreason', danger:true}); },
   doUndo: id => { const a = A(id); a.status = 'arrived'; hist(a, `Completed undone by ${ME()}: ${S.ui.mreason}`); S.modal = null; toast(T('Visit is ARRIVED again.')); },
+  openAppt: id => { S.ui.appt = id; go('appointment'); },
+  openCheckin: id => { S.ui.appt = id; S.ui.signed = false; go('checkin'); },
+  openFee: id => { S.ui.feeAppt = id; go('fee'); },
+  openExtras: id => { S.ui.feeAppt = id; go('extras'); },
   printConsent: () => { S.ui.ptab = 'consent'; toast(T('Consent form sent to the printer (simulated).')); },
   doCheckin: arg => { const a = A(S.ui.appt), p = P(a.pid); a.status = 'arrived'; if (S.ui.signed) p.consent = true; hist(a, 'Checked in by ' + ME() + (S.ui.signed ? ' · consent form signed' : ''));
     S.ui.signed = false; toast(pname(p) + ' ' + T('checked in.')); if (arg === 'fee'){ S.ui.feeAppt = a.id; go('fee'); } else go('today'); },
+  /* late / absent */
   saveEvent: () => { const d = D(S.ui.ldoc), type = S.ui.ltype; let aff;
-    const live = S.appts.filter(a => a.doc === d.id && a.day === 0 && (a.status === 'booked' || a.status === 'arrived'));
-    if (type === 'late'){ d.late = mn(S.ui.luntil); aff = live.filter(a => a.t < d.late); }
-    else if (type === 'early'){ d.early = mn(S.ui.lfrom); aff = live.filter(a => a.t + a.dur > d.early); }
+    const live = S.appts.filter(a => a.doc === d.id && a.day === 0 && liveA(a));
+    if (type === 'late'){ if (!S.ui.luntil) return toast(T('Enter the time.')); d.late = mn(S.ui.luntil); aff = live.filter(a => a.t < d.late); }
+    else if (type === 'early'){ if (!S.ui.lfrom) return toast(T('Enter the time.')); d.early = mn(S.ui.lfrom); aff = live.filter(a => a.t + a.dur > d.early); }
+    else if (type === 'leave'){ const f = dayOf(S.ui.lvFrom), t = dayOf(S.ui.lvTo); if (f < 0 || t < f) return toast(T('Check the dates.'));
+      d.leave = [f, t]; if (f === 0){ d.absent = true; d.inRoom = null; } aff = S.appts.filter(a => a.doc === d.id && a.day >= f && a.day <= t && liveA(a)); }
     else { d.absent = true; d.inRoom = null; aff = live; }
     let n = 0; aff.forEach(a => { if (!S.calls.some(c => c.appt === a.id && c.state !== 'resolved')){ S.calls.push({id: nid('c'), appt: a.id, state:'open'}); n++; } });
     toast(`${T(d.name)}: ${n} ${T('appointments added to the call list.')}`); },
@@ -1314,35 +1594,43 @@ const ACT = {
     if (D(a.doc).inRoom === a.id) D(a.doc).inRoom = null;
     a.doc = pick.doc; a.t = pick.t; a.apology = true; hist(a, `Moved from ${from} to ${D(pick.doc).name} ${tm(pick.t)} by ${ME()} (patient agreed)`);
     c.state = 'resolved'; c.text = `${T('Moved to')} ${T(D(pick.doc).name)} ${tm(pick.t)}`; toast(T('Moved. Tell the patient the new time.')); },
-  callResched: cid => { const c = S.calls.find(x => x.id === cid); ACT.resched(c.appt); S.ui.bday = 1; S.ui.backTo = 'late'; },
   notReached: cid => { S.calls.find(x => x.id === cid).state = 'notreached'; toast(T('Kept open. It shows again at the end of the day.')); },
+  /* end of day */
   eodTab: k => { S.ui.eodTab = k; },
   eodDone: id => { const a = A(id); a.status = 'completed'; hist(a, `Completed by ${ME()} on the doctor's confirmation`); if (D(a.doc).inRoom === id) D(a.doc).inRoom = null; },
-  askLeft: id => { S.ui.mreason = 'Left without being seen'; S.modal = {title: T('Left without being seen?'), html: `<p>${T('The appointment is cancelled with this reason. R2: the visit fee is refunded.')}</p>`, ok: T('Confirm'), act:'doLeft', arg:id, need:'mreason', danger:true}; },
+  askLeft: id => { S.ui.mreason = 'Left without being seen'; openModal({title: T('Left without being seen?'), html: `<p class="sub">${T('The appointment is cancelled with this reason. R2: the visit fee is refunded.')}</p>`, ok: T('Confirm'), act:'doLeft', arg:id, need:'mreason', danger:true}); },
   doLeft: id => { const a = A(id); a.status = 'cancelled'; hist(a, `Cancelled by ${ME()}: ${S.ui.mreason}`); if (D(a.doc).inRoom === id) D(a.doc).inRoom = null; S.modal = null; },
   markNoShow: () => { const list = eodCounts().nci.filter(a => getUI('ns.' + a.id) !== false);
     list.forEach(a => { a.status = 'noshow'; hist(a, 'Marked No-show by ' + ME()); const c = S.calls.find(x => x.appt === a.id && x.state !== 'resolved'); if (c){ c.state = 'resolved'; c.text = T('No-show'); } });
     toast(list.length + ' ' + T('marked as No-show.')); },
   closeDay: () => { S.closed = true; toast(T('The day is closed.')); },
+  /* schedule */
   schRemove: i => { S.ui.draft[+i] = null; },
   schAdd: i => { S.ui.draft[+i] = {s:'16:00', e:'22:00', b:'19:00'}; },
   schReset: () => { S.ui.draft = null; },
   schSave: () => { const d = D(S.ui.sdoc); d.week = S.ui.draft.map(x => x ? {...x} : null); S.ui.draft = null; toast(T('Schedule saved.')); },
   leave: () => { S.ui.ldoc = S.ui.sdoc; S.ui.ltype = 'leave'; go('late'); },
   saveReduced: () => { S.ui.rreason = ''; toast(T('Reduced week saved for one week.')); },
-  newUser: () => { S.ui.newu = true; S.ui.nu_name = ''; S.ui.nu_email = ''; },
-  cancelUser: () => { S.ui.newu = false; },
-  createUser: () => { S.users.push({name: S.ui.nu_name.trim(), email: S.ui.nu_email.trim(), role: S.ui.nu_role, field: S.ui.nu_role === 'doc' ? S.ui.nu_field : '', active:true}); S.ui.newu = false; toast(T('Account created. Email with a link to set the password sent (simulated).')); },
+  /* accounts */
+  newUser: () => { const can = canCreate(); S.ui.mu = {name:'', email:'', role: can[0], field:'im'};
+    openModal({title: T('New account'), html: newUserHtml, can: () => S.ui.mu.name.trim() && S.ui.mu.email.includes('@'), ok: T('Create account'), act:'createUser'}); },
+  createUser: () => { const m = S.ui.mu; S.users.push({name: m.name.trim(), email: m.email.trim(), role: m.role, field: m.role === 'doc' ? m.field : '', active:true}); S.modal = null; toast(T('Account created. Email with a link to set the password sent (simulated).')); },
   toggleUser: i => { const u = S.users[+i]; u.active = !u.active; toast(esc(T(u.name)) + ': ' + (u.active ? T('active') : T('deactivated'))); },
-  askDone: id => { const p = P(A(id).pid); S.modal = {title: T('Mark') + ' ' + pname(p) + ' ' + T('as completed?'), html: `<p>${T('Reception will see that you are free.')}</p><p class="muted">${T('You cannot undo this. Only the Receptionist Admin can.')}</p>`, ok: T('Visit completed'), act:'doDone', arg:id}; },
-  doDone: id => { const a = A(id); a.status = 'completed'; hist(a, 'Completed by ' + ME()); D(a.doc).inRoom = null; S.modal = null; toast(T('Done. Reception sees you are free.')); },
+  /* doctor */
+  askDone: id => { const p = P(A(id).pid); openModal({title: T('Mark') + ' ' + pname(p) + ' ' + T('as completed?'), html: `<p class="sub">${T('Then choose on the Ready switch whether reception can send the next patient.')}</p><p class="muted">${T('You cannot undo this. Only the Receptionist Admin can.')}</p>`, ok: T('Visit completed'), act:'doDone', arg:id}); },
+  doDone: id => { const a = A(id), d = D(a.doc); a.status = 'completed'; hist(a, 'Completed by ' + ME()); d.inRoom = null; S.modal = null;
+    const left = a.t + a.dur - NOW; S.ui.earlyBy = left > 0 ? left : 0; toast(T('Visit completed.')); },
+  toggleReady: () => { const d = D('hassan'); d.ready = d.ready === false; S.ui.earlyBy = 0; toast(d.ready ? T('Reception sees you as FREE.') : T('Reception sees you as NOT READY.')); },
   pin: k => { if (k === 'del'){ S.ui.pin = S.ui.pin.slice(0, -1); return; } if (S.ui.pin.length >= 4) return; S.ui.pin += k;
     if (S.ui.pin.length === 4){ if (S.ui.pin === '1234'){ S.ui.pinOk = true; S.ui.ptries = 0; } else { S.ui.ptries++; } S.ui.pin = ''; } },
   pinLock: () => { S.ui.pinOk = false; },
   pinReset: () => { S.ui.ptries = 0; },
   forgotPin: () => toast(T('Reset with your password and a code sent to your email (simulated).')),
   eper: k => { S.ui.eper = k; },
-  addDisc: () => { S.ui.discs.push({type: S.ui.dtype, pct: +S.ui.dpct, reason: S.ui.dreason.trim()}); S.ui.dpct = ''; S.ui.dreason = ''; },
+  /* payments */
+  askDisc: () => { S.ui.md = {type:'New patient', pct:'', reason:''};
+    openModal({title: T('Add discount'), html: discHtml, can: () => +S.ui.md.pct >= 1 && +S.ui.md.pct <= 50 && S.ui.md.reason.trim(), ok: T('Add discount'), act:'addDisc'}); },
+  addDisc: () => { const m = S.ui.md; S.ui.discs.push({type: m.type, pct: +m.pct, reason: m.reason.trim()}); S.modal = null; },
   rmDisc: i => { S.ui.discs.splice(+i, 1); },
   toggleBal: () => { S.ui.collectBal = !S.ui.collectBal; },
   payFee: total => { const {a, p, d} = feeCtx(), price = S.prices[d.field][a.type], icx = insCalc(price);
@@ -1359,9 +1647,12 @@ const ACT = {
   confirmCash: () => { S.cashConfirmed = true; toast(T('Cash confirmed by the accountant.')); },
   rtab: k => { S.ui.rtab = k; },
   badDebt: i => { S.balances[+i].state = 'bad'; toast(T('Recorded as bad debt.')); },
-  editShare: id => { S.ui.shEdit = id; },
-  saveShare: id => { D(id).next = {pct: +S.ui.shpct, from: S.ui.shfrom}; S.ui.shEdit = null; toast(T('New share saved. Past visits keep the old share.')); },
-  addIns: () => { S.insurers.push({id: nid('i'), name: S.ui.ico.trim(), disc: +S.ui.idisc, cov: +S.ui.icov, since: S.ui.ifrom, active:true}); S.ui.ico = ''; toast(T('Insurance company added.')); },
+  editShare: id => { S.ui.msh = {pct: String(D(id).share), from: '2027-02-01'};
+    openModal({title: T('Change share') + ' — ' + T(D(id).name), html: () => shareHtml(id), can: () => S.ui.msh.pct !== '' && +S.ui.msh.pct >= 0 && +S.ui.msh.pct <= 100 && S.ui.msh.from, ok: T('Save'), act:'saveShare', arg:id}); },
+  saveShare: id => { D(id).next = {pct: +S.ui.msh.pct, from: S.ui.msh.from}; S.modal = null; toast(T('New share saved. Past visits keep the old share.')); },
+  askIns: () => { S.ui.mi = {name:'', disc:'25', cov:'90', from:'2027-02-01'};
+    openModal({title: T('Add insurance company'), html: insHtml, can: () => S.ui.mi.name.trim() && S.ui.mi.disc !== '' && S.ui.mi.cov !== '' && S.ui.mi.from, ok: T('Save'), act:'addIns'}); },
+  addIns: () => { const m = S.ui.mi; S.insurers.push({id: nid('i'), name: m.name.trim(), disc: +m.disc, cov: +m.cov, since: m.from, active:true}); S.modal = null; toast(T('Insurance company added.')); },
   savePrices: () => { toast(T('New prices saved. Old prices are kept.')); },
   ptab: k => { S.ui.ptab = k; },
 };
@@ -1369,15 +1660,17 @@ const ACT = {
 /* ---------- events ---------- */
 document.addEventListener('click', e => {
   if (S.ui.navOpen && e.target.classList && e.target.classList.contains('app')){ S.ui.navOpen = false; render(); return; }
+  if (S.modal && e.target.classList && e.target.classList.contains('overlay')){ S.modal = null; render(); return; }
   const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
   e.preventDefault(); const f = ACT[el.dataset.act]; if (f){ f(el.dataset.arg, el); render(); }
 });
 document.addEventListener('input', e => { const el = e.target; if (!el.dataset || !el.dataset.in || el.type === 'checkbox' || el.type === 'radio' || el.tagName === 'SELECT') return; setUI(el.dataset.in, el.value); render(); });
 document.addEventListener('change', e => { const el = e.target; if (!el.dataset || !el.dataset.in) return;
   if (el.tagName !== 'SELECT' && el.type !== 'checkbox' && el.type !== 'radio') return; setUI(el.dataset.in, el.type === 'checkbox' ? el.checked : el.value); render(); });
-document.addEventListener('submit', e => { e.preventDefault(); const f = e.target; if (f.dataset.form === 'search'){ const q = f.q.value; ACT.startBook(); S.ui.q = q; render(); } });
+document.addEventListener('submit', e => { e.preventDefault(); const f = e.target; if (f.dataset.form === 'search'){ ACT.findPatient(f.q.value); render(); } });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && S.modal){ S.modal = null; render(); return; }
+  if (e.key === 'Enter' && e.target.matches && e.target.matches('tr.click')){ e.target.click(); return; }
   // Enter in a text field presses the main (green) button of its dialog, card or sign-in form
   const el = e.target;
   if (e.key === 'Enter' && !e.isComposing && el.tagName === 'INPUT' && !['checkbox', 'radio'].includes(el.type) && !el.closest('form')){
@@ -1389,6 +1682,217 @@ window.addEventListener('hashchange', render);
 
 /* ---------- Arabic ---------- */
 const AR = {
+  "Remove shift":"إزالة الوردية",
+  "0 to 8.":"من 0 إلى 8.",
+  "1 to 50%.":"من 1 إلى 50%.",
+  "1 to 50%. Applied to the amount left.":"من 1 إلى 50%. يُطبق على المبلغ المتبقي.",
+  "11 digits. Family members may share one number.":"11 رقمًا. يمكن لأفراد الأسرة استخدام رقم واحد.",
+  "A balance is due at this appointment":"يوجد مبلغ مستحق في هذا الموعد",
+  "Add":"إضافة",
+  "Add a service":"إضافة خدمة",
+  "Add a service first.":"أضف خدمة أولًا.",
+  "Add as new patient":"إضافة كمريض جديد",
+  "Add insurance company":"إضافة شركة تأمين",
+  "Add new patient":"إضافة مريض جديد",
+  "Add service":"إضافة خدمة",
+  "Agreed discount %":"نسبة الخصم المتفق عليها %",
+  "All appointments in these days go to the call list.":"كل المواعيد في هذه الأيام تذهب لقائمة الاتصال.",
+  "All of today's appointments for this doctor go to the call list.":"كل مواعيد هذا الطبيب اليوم تذهب لقائمة الاتصال.",
+  "All patients":"كل المرضى",
+  "Already paid":"مدفوع مسبقًا",
+  "Any doctor in":"أي طبيب في",
+  "Apology discount":"خصم اعتذار",
+  "Appointment":"الموعد",
+  "Are you ready for another patient now?":"هل أنت جاهز لمريض آخر الآن؟",
+  "Arrives at":"يصل الساعة",
+  "At least 50%":"50% على الأقل",
+  "Balance":"الرصيد",
+  "Bill":"الفاتورة",
+  "Book appointment":"حجز موعد",
+  "Bookings before this date keep the old schedule.":"الحجوزات قبل هذا التاريخ تبقى على الجدول القديم.",
+  "Break (30 min) at":"الاستراحة (30 دقيقة) الساعة",
+  "By":"بواسطة",
+  "Cancel is not possible — reschedule instead; the balance moves with it.":"لا يمكن الإلغاء — أعد الجدولة بدلًا من ذلك؛ ينتقل الرصيد معه.",
+  "Cash counted in the drawer":"النقدية المعدودة في الدرج",
+  "Change share":"تغيير النسبة",
+  "Check the dates.":"راجع التواريخ.",
+  "Check the spelling or search all patients.":"راجع الكتابة أو ابحث في كل المرضى.",
+  "Choose a date to see the free times.":"اختر تاريخًا لرؤية الأوقات المتاحة.",
+  "Choose a date.":"اختر تاريخًا.",
+  "Choose a field to see every doctor in it, or one doctor.":"اختر تخصصًا لرؤية كل أطبائه، أو طبيبًا واحدًا.",
+  "Choose a free time (step 3).":"اختر وقتًا متاحًا (الخطوة 3).",
+  "Choose a patient from the list.":"اختر مريضًا من القائمة.",
+  "Choose the patient (step 1).":"اختر المريض (الخطوة 1).",
+  "Click a patient to see the profile, the visits and what you can do for them.":"اضغط على المريض لرؤية ملفه وزياراته وما يمكنك فعله له.",
+  "Close":"إغلاق",
+  "Collect earlier balance":"تحصيل الرصيد السابق",
+  "Company name":"اسم الشركة",
+  "Consent form":"نموذج الموافقة",
+  "Consent form not signed":"نموذج الموافقة غير موقّع",
+  "Consent form not signed yet. It is signed at check-in on the first visit.":"نموذج الموافقة لم يوقّع بعد. يوقّع عند الحضور في أول زيارة.",
+  "Count the notes, then type the total.":"عُدّ النقود ثم اكتب الإجمالي.",
+  "Date and time":"التاريخ والوقت",
+  "Day off":"يوم إجازة",
+  "Deactivated":"موقوف",
+  "Details":"التفاصيل",
+  "Discard changes":"تجاهل التغييرات",
+  "Discount and coverage are set by the owner.":"الخصم ونسبة التغطية يحددهما المالك.",
+  "Edit details":"تعديل البيانات",
+  "Edit patient details":"تعديل بيانات المريض",
+  "Effective from":"يسري من",
+  "Ends":"ينتهي",
+  "Enter 0 to 100.":"أدخل من 0 إلى 100.",
+  "Enter 1 to 50.":"أدخل من 1 إلى 50.",
+  "Enter 11 digits, e.g. 0100 123 4567.":"أدخل 11 رقمًا، مثل 0100 123 4567.",
+  "Enter a full email address.":"أدخل بريدًا إلكترونيًا كاملًا.",
+  "Enter the patient's name.":"أدخل اسم المريض.",
+  "Enter the time.":"أدخل الوقت.",
+  "Existing patient":"مريض مسجل",
+  "Field (any doctor)":"التخصص (أي طبيب)",
+  "Free":"متاح",
+  "Friday":"الجمعة",
+  "Full name":"الاسم بالكامل",
+  "Hours that week":"ساعات ذلك الأسبوع",
+  "How was the patient told?":"كيف تم إبلاغ المريض؟",
+  "How will the patient pay?":"كيف سيدفع المريض؟",
+  "I gave":"أعطيت",
+  "In your room":"في غرفتك",
+  "Insurance":"التأمين",
+  "Insurance company":"شركة التأمين",
+  "Is this a new patient?":"هل هذا مريض جديد؟",
+  "Late today":"متأخر اليوم",
+  "Leaves at":"يغادر الساعة",
+  "Leaving early today":"يغادر مبكرًا اليوم",
+  "Longer than 30 minutes only when the doctor asks for it.":"أطول من 30 دقيقة فقط بطلب الطبيب.",
+  "Matches the expected amount.":"يطابق المبلغ المتوقع.",
+  "Medical notes are not stored in this system.":"الملاحظات الطبية لا تُحفظ في هذا النظام.",
+  "Mobile number":"رقم الموبايل",
+  "Monday":"الإثنين",
+  "More than the total.":"أكثر من الإجمالي.",
+  "Move to":"نقل إلى",
+  "My status":"حالتي",
+  "NOT READY":"غير جاهز",
+  "New date":"التاريخ الجديد",
+  "New share %":"النسبة الجديدة %",
+  "Next appointment":"الموعد القادم",
+  "Next booked":"الحجز التالي",
+  "Next booked patient":"المريض المحجوز التالي",
+  "Next change":"التغيير القادم",
+  "No free time that day — use Reschedule.":"لا يوجد وقت متاح ذلك اليوم — استخدم إعادة الجدولة.",
+  "No patient":"لا يوجد مريض",
+  "No patient found.":"لم يتم العثور على مريض.",
+  "No patient yet":"لم يُختر مريض بعد",
+  "No upcoming appointment.":"لا يوجد موعد قادم.",
+  "No visits yet.":"لا توجد زيارات بعد.",
+  "None yet.":"لا شيء بعد.",
+  "Not insured":"غير مؤمَّن",
+  "Not ready":"غير جاهز",
+  "Nothing paid yet: the discount is taken off at payment.":"لم يُدفع شيء بعد: يُخصم عند الدفع.",
+  "Off the price, for insured patients.":"من السعر، للمرضى المؤمَّن عليهم.",
+  "Offer an apology discount":"تقديم خصم اعتذار",
+  "On leave":"في إجازة",
+  "One week under 8 hours, e.g. for a conference. The standing schedule is not changed.":"أسبوع واحد أقل من 8 ساعات، مثل مؤتمر. لا يتغير الجدول الثابت.",
+  "Only the Owner and the Receptionist Admin create accounts.":"فقط المالك ومشرف الاستقبال ينشئون الحسابات.",
+  "Only times that fit the visit length, inside the schedule and outside breaks, are shown.":"تظهر فقط الأوقات التي تناسب مدة الزيارة داخل الجدول وخارج الاستراحات.",
+  "Paid":"مدفوع",
+  "Part of the rest the company pays.":"الجزء الذي تدفعه الشركة من الباقي.",
+  "Past visits keep the old share.":"الزيارات السابقة تبقى على النسبة القديمة.",
+  "Patient details saved.":"تم حفظ بيانات المريض.",
+  "Patient profile":"ملف المريض",
+  "Patients booked before this time go to the call list.":"المرضى المحجوزون قبل هذا الوقت يذهبون لقائمة الاتصال.",
+  "Patients booked from this time go to the call list.":"المرضى المحجوزون من هذا الوقت يذهبون لقائمة الاتصال.",
+  "Percent":"النسبة",
+  "Phone or name, e.g. 0100 123 4567":"الهاتف أو الاسم، مثل 0100 123 4567",
+  "Print the form, let the patient sign it, then tick below.":"اطبع النموذج، ودع المريض يوقّعه، ثم علّم بالأسفل.",
+  "Procedure length":"مدة الإجراء",
+  "Quick move — earliest free times the same day":"نقل سريع — أقرب الأوقات المتاحة في نفس اليوم",
+  "Ready for the next patient":"جاهز للمريض التالي",
+  "Reception sees NOT READY and will not send patients.":"يرى الاستقبال «غير جاهز» ولن يرسل مرضى.",
+  "Reception sees you as FREE and can send the next patient.":"يراك الاستقبال «متاح» ويمكنه إرسال المريض التالي.",
+  "Reception sees you as FREE.":"يراك الاستقبال «متاح».",
+  "Reception sees you as NOT READY.":"يراك الاستقبال «غير جاهز».",
+  "Record leave":"تسجيل إجازة",
+  "Refund method":"طريقة الاسترداد",
+  "Refund now":"المسترد الآن",
+  "Refund recorded":"تم تسجيل الاسترداد",
+  "Refunds and corrections today":"الاستردادات والتصحيحات اليوم",
+  "Reschedule appointment":"إعادة جدولة الموعد",
+  "Reschedule opens a window here, so you stay on the list. Not reached stays open and shows again at the end of the day.":"إعادة الجدولة تفتح نافذة هنا فتبقى على القائمة. «لم يتم الوصول» يبقى مفتوحًا ويظهر مجددًا آخر اليوم.",
+  "Reschedule…":"إعادة جدولة…",
+  "Results show after 3 characters.":"تظهر النتائج بعد 3 أحرف.",
+  "Same doctor":"نفس الطبيب",
+  "Saturday":"السبت",
+  "Save changes":"حفظ التغييرات",
+  "Save patient":"حفظ المريض",
+  "Save schedule":"حفظ الجدول",
+  "Saved in the audit trail.":"يُحفظ في سجل التدقيق.",
+  "Search by name or phone":"ابحث بالاسم أو الهاتف",
+  "Search first, so the same patient is not added twice.":"ابحث أولًا حتى لا يُضاف نفس المريض مرتين.",
+  "Services":"الخدمات",
+  "Services from":"خدمات من قائمة",
+  "Several days off. Appointments in those days go to the call list.":"عدة أيام إجازة. المواعيد في هذه الأيام تذهب لقائمة الاتصال.",
+  "Signed":"موقّع",
+  "Specific doctor":"طبيب محدد",
+  "Split in two":"على دفعتين",
+  "Starts":"يبدأ",
+  "Status":"الحالة",
+  "Sunday":"الأحد",
+  "T1: press Book, find Mariam Adel and book Orthopedics tomorrow.":"م1: اضغط «حجز»، وابحث عن مريم عادل واحجز عظام غدًا.",
+  "T2: press Walk-in and add a new patient.":"م2: اضغط «بدون موعد» وأضف مريضًا جديدًا.",
+  "The call list is built from this.":"تُبنى قائمة الاتصال من هذا.",
+  "The patient agreed to the new time":"وافق المريض على الموعد الجديد",
+  "The patient must agree before you save.":"يجب موافقة المريض قبل الحفظ.",
+  "The patient was told how their data is stored and agreed":"تم إبلاغ المريض بطريقة حفظ بياناته ووافق",
+  "The prototype has one week: choose 12 – 18 Dec 2026.":"النموذج يحتوي أسبوعًا واحدًا: اختر من 12 إلى 18 ديسمبر 2026.",
+  "The rest is due there, at most 1 year later.":"الباقي يُستحق هناك، بحد أقصى بعد سنة.",
+  "The signed form is collected at the first visit.":"يُستلم النموذج الموقّع في أول زيارة.",
+  "The time becomes free for others. This is recorded in the audit trail.":"يصبح الوقت متاحًا للآخرين. يُسجل ذلك في سجل التدقيق.",
+  "Then choose on the Ready switch whether reception can send the next patient.":"ثم اختر بمفتاح «جاهز» إن كان الاستقبال يستطيع إرسال المريض التالي.",
+  "Thursday":"الخميس",
+  "To":"إلى",
+  "To pay now":"المطلوب الآن",
+  "Total for the patient":"الإجمالي على المريض",
+  "Tuesday":"الثلاثاء",
+  "Turn off for a short pause, e.g. after finishing early. Turn on when you are back.":"أوقفه لاستراحة قصيرة، مثلًا بعد الانتهاء مبكرًا. شغّله عند عودتك.",
+  "Upcoming appointments":"المواعيد القادمة",
+  "Verbal only":"شفهي فقط",
+  "Visit":"الزيارة",
+  "Visit completed.":"تم الكشف.",
+  "Visit history":"سجل الزيارات",
+  "Waiting":"في الانتظار",
+  "Walk-in: the visit is booked for today. To book another day use Book.":"بدون موعد: تُحجز الزيارة لليوم. للحجز في يوم آخر استخدم «حجز».",
+  "Walk-ins are booked for today.":"الحضور بدون موعد يُحجز لليوم.",
+  "Wednesday":"الأربعاء",
+  "Weekly shifts":"الورديات الأسبوعية",
+  "What do you want to do?":"ماذا تريد أن تفعل؟",
+  "What happened?":"ماذا حدث؟",
+  "When":"الوقت",
+  "When the clinic caused the change, e.g. the doctor was late.":"عندما تكون العيادة سبب التغيير، مثل تأخر الطبيب.",
+  "With patient":"مع مريض",
+  "You finished":"انتهيت قبل الموعد بـ",
+  "apology":"اعتذار",
+  "at payment":"عند الدفع",
+  "back to the patient":"للمريض",
+  "due at the next appointment":"مستحق في الموعد القادم",
+  "min early.":"دقيقة.",
+  "more":"أخرى",
+  "of the amount paid":"من المبلغ المدفوع",
+  "optional":"اختياري",
+  "paid":"مدفوع",
+  "patients already here come first":"المرضى الموجودون أولًا",
+  "patients share this number — check the name.":"مرضى يستخدمون هذا الرقم — تأكد من الاسم.",
+  "refunded":"مسترد",
+  "set by the owner":"يحددها المالك",
+  "today":"اليوم",
+  "tomorrow":"غدًا",
+  "was":"كان",
+  "12 Dec":"12 ديسمبر",
+  "13 Dec":"13 ديسمبر",
+  "14 Dec":"14 ديسمبر",
+  "15 Dec":"15 ديسمبر",
+  "16 Dec":"16 ديسمبر",
+  "17 Dec":"17 ديسمبر",
+  "18 Dec":"18 ديسمبر",
   'Clinic Name':'اسم العيادة','Main branch':'الفرع الرئيسي','Search patient by phone or name':'ابحث عن مريض بالهاتف أو الاسم','Signed in as':'مسجل الدخول باسم',
   'Switch role to see other menus':'غيّر الدور لرؤية القوائم الأخرى','Dark / light':'داكن / فاتح','Clickable wireframe':'نموذج تفاعلي','Sample data — nothing is saved.':'بيانات تجريبية — لا يتم حفظ شيء.',
   'All screens and tasks':'كل الشاشات والمهام','Reset sample data':'إعادة البيانات التجريبية','Menu':'القائمة','Back':'رجوع','Reason':'السبب','required':'مطلوب',
@@ -1523,7 +2027,7 @@ const AR = {
   'Saved. The original payment is kept.':'تم الحفظ. الدفعة الأصلية محفوظة.','Count saved.':'تم حفظ الجرد.','Cash confirmed by the accountant.':'أكد المحاسب استلام النقدية.','Recorded as bad debt.':'سُجل كدين معدوم.',
   'New share saved. Past visits keep the old share.':'تم حفظ النسبة الجديدة. الزيارات السابقة تحتفظ بالنسبة القديمة.','Insurance company added.':'تمت إضافة شركة التأمين.','New prices saved. Old prices are kept.':'تم حفظ الأسعار الجديدة. القديمة محفوظة.',
   'Traffic':'زحام','View as':'عرض كـ','Sign out':'تسجيل الخروج','Front desk':'الاستقبال','Payments':'المدفوعات','Documents':'المستندات','Administration':'الإدارة','Finance':'المالية',
-  'Open':'فتح','UX · Phase 2 · Draft v0.2':'تجربة المستخدم · المرحلة 2 · مسودة 0.2','screens':'شاشة','user roles':'أدوار مستخدمين','usability tasks':'مهام اختبار','right-to-left ready':'يدعم الاتجاه من اليمين',
+  'Open':'فتح','UX · Phase 2 · Draft v0.3':'تجربة المستخدم · المرحلة 2 · مسودة 0.3','screens':'شاشة','user roles':'أدوار مستخدمين','usability tasks':'مهام اختبار','right-to-left ready':'يدعم الاتجاه من اليمين',
   'Use "View as" in the dark bar to see what each user sees.':'استخدم «عرض كـ» في الشريط الداكن لترى ما يراه كل مستخدم.','R2 screens (payments, reports) come in Release 2.':'شاشات R2 (المدفوعات والتقارير) في الإصدار الثاني.',
   'Reset sample data brings everything back to the start.':'«إعادة البيانات التجريبية» ترجع كل شيء للبداية.','Usability check':'اختبار سهولة الاستخدام','Release 1':'الإصدار الأول','Release 2':'الإصدار الثاني',
   'Every doctor, every appointment, one screen.':'كل الأطباء وكل المواعيد في شاشة واحدة.','Book in seconds, see who is late, and close the day without paper.':'احجز في ثوانٍ، واعرف من تأخر، وأغلق اليوم بدون ورق.',

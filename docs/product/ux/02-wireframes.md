@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Phase** | 2 · UX |
-| **Version** | 0.2 (Draft) |
+| **Version** | 0.3 (Draft) |
 | **Author** | Business Analyst / Designer |
 | **Related issue** | #8 |
 | **Based on** | [User Journeys](01-user-journeys.md) v0.1 · [SRS](../analysis/05-software-requirements.md) v1.0 |
@@ -28,6 +28,8 @@ The wireframes are a **clickable HTML page**: open the link above (Ctrl / ⌘ + 
 - Every screen shows its **ID (`W-xx`)**, its release (**R1** / **R2**) and the requirements it comes from (`UC-xx`, `FR-…`, `NFR-…`, `BR-…`, `J-xx`), so it can be traced back to the [SRS](../analysis/05-software-requirements.md).
 - **Arabic first, right-to-left**, with an English switch (P8, NFR-USE-03). Numbers, phone numbers and times stay left-to-right.
 - **Statuses** use the same colour everywhere: Booked (blue), Arrived (amber), Completed (green), Cancelled (grey), No-show (red).
+- **Forms** follow one pattern on every screen: the label sits above its field, one column, required fields marked `*`. A choice that opens more fields (for example *Book by → Field* or *Late → Arrives at*) shows them on the next line, under the choice, with its own label. Errors are shown under the field, in words that say how to fix it.
+- **Dates** are picked from one date field (no extra *Today* / *Tomorrow* buttons). Small edits — reschedule, add discount, new account, change share, add insurer, edit patient — open in a **dialog** over the page, so the user never loses their place.
 - The prototype clock is fixed at **Sat 12 Dec, 16:20** so the sample day always looks the same. **Reset sample data** at the top starts again.
 
 ## 2. App frame and menus
@@ -48,7 +50,7 @@ Every screen after sign-in sits in the same frame: top bar (clinic, patient sear
 |---|---|---|---|---|---|
 | W-01 | Sign in | All | R1 | UC-01 | — |
 | W-02 | Today (reception home) | Receptionists | R1 | UC-05, 08 | J-01, 03 |
-| W-03 | Find or create patient | Receptionists | R1 | UC-05 | J-01 |
+| W-03 | Patients: today's patients and all patients, with search | Receptionists | R1 | UC-05 | J-01 |
 | W-04 | Book an appointment | Receptionists | R1 | UC-05, 06 | J-01, 03 |
 | W-05 | Appointment details | Receptionists | R1 | UC-06, 07 | — |
 | W-06 | Check-in | Receptionists | R1 | UC-08 | J-03 |
@@ -56,7 +58,7 @@ Every screen after sign-in sits in the same frame: top bar (clinic, patient sear
 | W-08 | End-of-day review | Receptionists, Receptionist Admin | R1 | UC-10 | J-04 |
 | W-09 | Doctor schedule | Receptionist Admin | R1 | UC-03 | J-08 |
 | W-10 | Accounts | Receptionist Admin, Owner | R1 | UC-02 | — |
-| W-11 | Doctor: My day (computer and phone) | Doctor | R1 | UC-09 | J-05 |
+| W-11 | Doctor: My day — timeline with breaks and a *Ready* switch (computer and phone) | Doctor | R1 | UC-09 | J-05 |
 | W-12 | Doctor: My earnings | Doctor | R2 | UC-20 | J-05 |
 | W-13 | Visit fee at check-in | Receptionists | R2 | UC-14 | J-03 |
 | W-14 | Extra charges and split payment | Receptionists | R2 | UC-15, 16 | J-03 |
@@ -66,24 +68,27 @@ Every screen after sign-in sits in the same frame: top bar (clinic, patient sear
 | W-18 | Owner settings: share % and insurers | Owner | R2 | UC-21 | J-07 |
 | W-19 | Price list | Receptionist Admin | R2 | UC-13 | — |
 | W-20 | Printouts: receipt, consent form, paper fallback list | — | R1 / R2 | — | J-03 |
+| W-21 | Patient profile: details, upcoming appointments with actions, visit history | Receptionists | R1 | UC-05, 06, 07 | J-01 |
 
 ### Key rules shown in the screens
 
 | Screen | Rule | Ref |
 |---|---|---|
 | W-01 | Error never says whether the email or the password is wrong; locked after 5 tries for 15 minutes | UC-01 E1, NFR-SEC-03 |
-| W-02 | Doctor status: free / with patient / late / absent; free rows open booking with doctor and time filled in; warning bar while call-list items are open | FR-ATT-04, FR-BKG-03, P4 |
-| W-03 | Search after 3 characters; all patients on a shared phone are listed; verbal consent tick required to save a new patient | FR-BKG-02, BR-BKG-08, FR-DPR-01 |
-| W-04 | Only free times that fit the visit length, inside the schedule and outside breaks; a time taken meanwhile is refused with a clear message (try 18:00 to see it); walk-in books today | FR-BKG-03, 04, 07 |
+| W-02 | Doctor status: free / with patient / not ready / late / absent; free rows open booking with doctor and time filled in; warning bar while call-list items are open | FR-ATT-04, FR-BKG-03, P4 |
+| W-03 | Two lists: today's patients and all patients; search by name or phone; a row opens the patient profile (W-21) | FR-BKG-02 |
+| W-04 | Three steps on one page: 1 patient (search an existing patient first, or add a new one — consent tick required), 2 visit, 3 date and time. Only free times that fit the visit length, inside the schedule and outside breaks; a time taken meanwhile is refused with a clear message (try 18:00 to see it); walk-in books today | FR-BKG-02, 03, 04, 07, BR-BKG-08, FR-DPR-01 |
 | W-05 | Only the actions allowed for the status and role; cancel needs a reason and is refused when a balance is due there; undo "completed" only by the Receptionist Admin | FR-BKG-08, 10, UC-09 E1 |
 | W-06 | First visit: check-in blocked until the signed consent form is ticked | FR-DPR-01 |
-| W-07 | Call list sorted "already here" first; move only to the same field with the patient's agreement; "not reached" stays open | FR-BKG-09, UC-04 A2 |
+| W-07 | Call list sorted "already here" first; quick move to the same field the same day, or *Reschedule…* in a dialog without leaving the list; only with the patient's agreement; "not reached" stays open. Recording late / absent / leaving early / leave shows the matching time or dates under the choice | FR-BKG-09, FR-SCH-05, UC-04 A2 |
+| Reschedule dialog (W-05, W-07, W-21) | New date and free time (same doctor or any doctor in the field); optional apology discount (1 – 50 %, reason required). If the patient already paid, the refund = paid × agreed %, and the dialog cannot be saved until the receptionist confirms the money was given back (R2) | FR-BKG-08, UC-04, UC-17 |
 | W-08 | Close the day only by the Receptionist Admin, and only when all three tabs are empty | FR-ATT-06, BR-ATT-06 |
 | W-09 | Standing schedule under 8 h a week cannot be saved; reduced week needs a reason | FR-SCH-03, BR-OVR-03 |
-| W-11 | "Visit completed" asks for confirmation; no undo for the doctor | FR-ATT-04 |
+| W-11 | The day as a timeline: visits, the break, free gaps and a *now* line. "Visit completed" asks for confirmation; no undo for the doctor. After finishing early the doctor sets *Ready for the next patient* on or off; reception sees FREE or NOT READY | FR-ATT-04 |
 | W-12 | PIN first (prototype PIN 1234); locked after 5 wrong tries; own visits and share only | NFR-SEC-05, FR-RPT-06 |
 | W-13 | Calculation shown line by line (1,000 → 700 → insurer 560 → patient 140 → apology 50 % → 70); visit fee paid in full | FR-PAY-03, 05 |
 | W-14 | Split only for extras, at least 50 % now, next appointment booked | FR-PAY-06 |
+| W-21 | From the profile: book, check in (today), reschedule, cancel (reason required), edit details. Visit history without medical notes | FR-BKG-08, FR-DPR-01 |
 | W-15 – W-19 | Original payments, prices and percentages are never overwritten; changes are new lines with a date | UC-13, 17, 21 |
 
 ## 4. Screen map
@@ -91,15 +96,19 @@ Every screen after sign-in sits in the same frame: top bar (clinic, patient sear
 ```mermaid
 flowchart LR
   W01["W-01 Sign in"] --> W02["W-02 Today"]
-  W02 --> W03["W-03 Find / create patient"]
-  W03 --> W04["W-04 Book"]
+  W02 --> W04["W-04 Book"]
+  W02 --> W03["W-03 Patients"]
+  W03 --> W21["W-21 Patient profile"]
+  W21 --> W04
+  W21 --> RS(["Reschedule dialog"])
   W02 --> W05["W-05 Appointment"]
-  W05 --> W04
+  W05 --> RS
   W05 --> W06["W-06 Check-in"]
   W06 --> W13["W-13 Visit fee (R2)"]
   W13 --> W14["W-14 Extras / split (R2)"]
   W14 --> W04
   W02 --> W07["W-07 Doctor late / absent"]
+  W07 --> RS
   W02 --> W08["W-08 End of day"]
   W09["W-09 Doctor schedule"] --> W07
   W01 --> W11["W-11 Doctor: My day"]
@@ -117,6 +126,8 @@ flowchart LR
 | 2 | Exact consent form text | Owner, legal adviser |
 | 3 | Does reception want sound or a pop-up when a doctor becomes free, or is the status colour enough? | Receptionists (usability check) |
 | 4 | Is "Copy for WhatsApp" useful, or do they type the time themselves? | Receptionists (usability check) |
+| 5 | Apology discount: is 1 – 50 % the right range, and is there a usual % to suggest? | Owner |
+| 6 | Do doctors want the *Ready* switch, or is "Visit completed" enough to tell reception they are free? | Doctors |
 
 ## Revision history
 
@@ -124,3 +135,4 @@ flowchart LR
 |---|---|---|---|---|
 | 0.1 | 2026-12-05 | Initial wireframes W-01 … W-20, app frame, screen map | #8 | — |
 | 0.2 | 2026-12-05 | ASCII drawings replaced by the clickable HTML wireframes (green palette, Arabic / English, all 20 screens, tasks T1 … T5) | #8 | — |
+| 0.3 | 2026-12-05 | UX review of every form (labels above, one column, dependent fields underneath, one date field). Book in three steps with patient first. W-03 becomes the patient list; new W-21 patient profile. Reschedule in a dialog with apology discount and refund confirmation. Late / absent form redesigned. Doctor's day as a timeline with breaks and a *Ready* switch | #8 | — |

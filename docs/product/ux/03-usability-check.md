@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Phase** | 2 · UX |
-| **Version** | 0.1 (Template — not run yet) |
+| **Version** | 0.2 (Template — not run yet) |
 | **Author** | Business Analyst / Designer |
 | **Related issue** | #8 |
 | **Tested on** | [Clickable wireframes](https://amruiwizard.github.io/clinic-system/docs/product/ux/prototype/) — version: commit `_______` |
@@ -36,9 +36,9 @@ Check that the receptionists can do the key front-desk tasks on the clickable wi
 
 | Task | Journey | Screens | Success when |
 |---|---|---|---|
-| T1 Book a returning patient for orthopedics tomorrow | J-01 | W-02, W-03, W-04 | Booked in ≤ 60 s without help; time copied for WhatsApp |
-| T2 Book a new walk-in for Internal Medicine today | J-01 | W-03, W-04, W-06 | New patient saved with consent ticked; booked today |
-| T3 Dr. Mona is 1 hour late — handle her 4 patients | J-02 | W-02, W-07 | All 4 resolved; the patient already waiting handled first |
+| T1 Book a returning patient for orthopedics tomorrow | J-01 | W-02, W-04 | Booked in ≤ 60 s without help; time copied for WhatsApp |
+| T2 Book a new walk-in for Internal Medicine today | J-01 | W-04, W-06 | New patient saved with consent ticked; booked today |
+| T3 Dr. Mona is 1 hour late — handle her 4 patients | J-02 | W-02, W-07, reschedule dialog | All 4 resolved; the patient already waiting handled first |
 | T4 Check in Laila Fathy (first visit) and take the visit fee | J-03 | W-05, W-06, W-13 | Consent form marked signed; amount correct; receipt shown |
 | T5 Close the day (1 forgotten visit, 2 no-shows) | J-04 | W-08 | Day closed by the Receptionist Admin |
 
@@ -77,7 +77,7 @@ From [Wireframes §5](02-wireframes.md#5-open-points-for-the-prototype):
 
 ## 7. Changes to the wireframes
 
-Every *Change* decision from §5 becomes a change in the clickable wireframes and a new version of [Wireframes](02-wireframes.md) (v0.3).
+Every *Change* decision from §5 becomes a change in the clickable wireframes and a new version of [Wireframes](02-wireframes.md).
 
 | Finding | Change made | Screen | Wireframes version |
 |---|---|---|---|
@@ -96,3 +96,4 @@ Every *Change* decision from §5 becomes a change in the clickable wireframes an
 | Version | Date | Change | Source | Approved by |
 |---|---|---|---|---|
 | 0.1 | 2026-12-05 | Template: setup, tasks T1 … T5, result and findings tables | #8 | — |
+| 0.2 | 2026-12-05 | Task screens updated for wireframes v0.3 (patient chosen inside Book; reschedule dialog) | #8 | — |
