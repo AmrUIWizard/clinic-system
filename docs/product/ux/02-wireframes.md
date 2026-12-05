@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Phase** | 2 · UX |
-| **Version** | 0.3 (Draft) |
+| **Version** | 1.0 (Baselined) |
 | **Author** | Business Analyst / Designer |
 | **Related issue** | #8 |
 | **Based on** | [User Journeys](01-user-journeys.md) v0.1 · [SRS](../analysis/05-software-requirements.md) v1.0 |
@@ -80,9 +80,9 @@ Every screen after sign-in sits in the same frame: top bar (clinic, patient sear
 | W-04 | Three steps on one page: 1 patient (search an existing patient first, or add a new one — consent tick required), 2 visit, 3 date and time. Only free times that fit the visit length, inside the schedule and outside breaks; a time taken meanwhile is refused with a clear message (try 18:00 to see it); walk-in books today | FR-BKG-02, 03, 04, 07, BR-BKG-08, FR-DPR-01 |
 | W-05 | Only the actions allowed for the status and role; cancel needs a reason and is refused when a balance is due there; undo "completed" only by the Receptionist Admin | FR-BKG-08, 10, UC-09 E1 |
 | W-06 | First visit: check-in blocked until the signed consent form is ticked | FR-DPR-01 |
-| W-07 | Call list sorted "already here" first; quick move to the same field the same day, or *Reschedule…* in a dialog without leaving the list; only with the patient's agreement; "not reached" stays open. Recording late / absent / leaving early / leave shows the matching time or dates under the choice | FR-BKG-09, FR-SCH-05, UC-04 A2 |
+| W-07 | Call list sorted "already here" first; quick move to the same field the same day, or *Reschedule…* in a dialog without leaving the list; only with the patient's agreement; "not reached" stays open. A "How to work through the call list" box lists the steps (usability finding F-01). Recording late / absent / leaving early / leave shows the matching time or dates under the choice | FR-BKG-09, FR-SCH-05, UC-04 A2 |
 | Reschedule dialog (W-05, W-07, W-21) | New date and free time (same doctor or any doctor in the field); optional apology discount (1 – 50 %, reason required). If the patient already paid, the refund = paid × agreed %, and the dialog cannot be saved until the receptionist confirms the money was given back (R2) | FR-BKG-08, UC-04, UC-17 |
-| W-08 | Close the day only by the Receptionist Admin, and only when all three tabs are empty | FR-ATT-06, BR-ATT-06 |
+| W-08 | Close the day only by the Receptionist Admin, and only when all three tabs are empty. A "How to close the day" box lists the steps (usability finding F-02) | FR-ATT-06, BR-ATT-06 |
 | W-09 | Standing schedule under 8 h a week cannot be saved; reduced week needs a reason | FR-SCH-03, BR-OVR-03 |
 | W-11 | The day as a timeline: visits, the break, free gaps and a *now* line. "Visit completed" asks for confirmation; no undo for the doctor. After finishing early the doctor sets *Ready for the next patient* on or off; reception sees FREE or NOT READY | FR-ATT-04 |
 | W-12 | PIN first (prototype PIN 1234); locked after 5 wrong tries; own visits and share only | NFR-SEC-05, FR-RPT-06 |
@@ -120,14 +120,14 @@ flowchart LR
 
 ## 5. Open points for the prototype
 
-| # | Point | Decide with |
-|---|---|---|
-| 1 | Clinic name and logo (colours: green, agreed) | Owner |
-| 2 | Exact consent form text | Owner, legal adviser |
-| 3 | Does reception want sound or a pop-up when a doctor becomes free, or is the status colour enough? | Receptionists (usability check) |
-| 4 | Is "Copy for WhatsApp" useful, or do they type the time themselves? | Receptionists (usability check) |
-| 5 | Apology discount: is 1 – 50 % the right range, and is there a usual % to suggest? | Owner |
-| 6 | Do doctors want the *Ready* switch, or is "Visit completed" enough to tell reception they are free? | Doctors |
+| # | Point | Decide with | Status |
+|---|---|---|---|
+| 1 | Clinic name and logo (colours: green, agreed) | Owner | Open — needed before the build, not for the wireframes |
+| 2 | Exact consent form text | Owner, legal adviser | Open — needed before go-live |
+| 3 | Does reception want sound or a pop-up when a doctor becomes free, or is the status colour enough? | Receptionists (usability check) | ✅ Decided: **a sound** (usability check Q1) |
+| 4 | Is "Copy for WhatsApp" useful, or do they type the time themselves? | Receptionists (usability check) | ✅ Decided: **useful, keep it** (Q2) |
+| 5 | Apology discount: is 1 – 50 % the right range, and is there a usual % to suggest? | Owner | ✅ 1 – 50 % kept with the owner's approval of v1.0; a suggested default can be added later by change request |
+| 6 | Do doctors want the *Ready* switch, or is "Visit completed" enough to tell reception they are free? | Doctors | ✅ Kept with the owner's approval of v1.0; to confirm with the doctors in the first weeks of use |
 
 ## Revision history
 
@@ -136,3 +136,4 @@ flowchart LR
 | 0.1 | 2026-12-05 | Initial wireframes W-01 … W-20, app frame, screen map | #8 | — |
 | 0.2 | 2026-12-05 | ASCII drawings replaced by the clickable HTML wireframes (green palette, Arabic / English, all 20 screens, tasks T1 … T5) | #8 | — |
 | 0.3 | 2026-12-05 | UX review of every form (labels above, one column, dependent fields underneath, one date field). Book in three steps with patient first. W-03 becomes the patient list; new W-21 patient profile. Reschedule in a dialog with apology discount and refund confirmation. Late / absent form redesigned. Doctor's day as a timeline with breaks and a *Ready* switch | #8 | — |
+| 1.0 | 2026-12-05 | Baselined after the usability check: instruction boxes on W-07 and W-08 (F-01, F-02), *Home* in the View as bar, open points 3 – 6 decided | #8 | Clinic owner |

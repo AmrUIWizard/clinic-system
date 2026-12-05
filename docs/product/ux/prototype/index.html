@@ -433,6 +433,12 @@ td .t2{font-size:12px;color:var(--muted-foreground);display:block}
 .r2tag{display:inline-block;font-size:11px;line-height:16px;font-weight:600;padding:0 6px;border-radius:4px;background:var(--muted);color:var(--muted-foreground);vertical-align:middle}
 .card.scroll .tbl th:first-child,.card.scroll .tbl td:first-child{padding-inline-start:24px}
 .chip.more{border-style:dashed;color:var(--primary)}
+.howto{background:var(--info-bg);border:1px solid rgba(29,78,216,.2);border-radius:var(--radius-xl);padding:16px 20px;color:#1E3A8A}
+.howto-h{display:flex;gap:10px;align-items:center;font-weight:600;color:var(--info)}
+.howto-h b{flex:1}
+.howto ol{margin:10px 0 0;padding-inline-start:22px;display:flex;flex-direction:column;gap:6px}
+.howto li::marker{font-weight:600;color:var(--info)}
+.howto-open{align-self:flex-start;color:var(--info)}
 .ds.notready{background:var(--muted);color:var(--muted-foreground)}
 </style>
 </head>
@@ -618,6 +624,11 @@ const secHead = (no, title, sub, done) => `<div class="card-head"><span class="s
 const slotChips = (key, list, on, act, argOf) => { const all = getUI('more.' + key); let shown = all ? list : list.slice(0, 10); const picked = list.find(on); if (picked !== undefined && !shown.includes(picked)) shown = shown.concat(picked);
   return shown.map(t => `<button class="chip ${on(t) ? 'on' : ''}" data-act="${act}" data-arg="${argOf(t)}" aria-pressed="${!!on(t)}">${tm(t)}</button>`).join('')
     + (list.length > 10 && !all ? `<button class="chip more" data-act="set" data-arg="more.${key}|1">+${list.length - 10} ${T('more')}</button>` : ''); };
+/* "How it works" box: short numbered steps for screens that needed help in the usability check (F-01, F-02) */
+const howTo = (key, title, steps) => getUI('hide.' + key)
+  ? `<button class="btn ghost howto-open" data-act="set" data-arg="hide.${key}|">${ic('info')}${T('How does this work?')}</button>`
+  : `<section class="howto" aria-label="${T(title)}"><div class="howto-h">${ic('info', 18)}<b>${T(title)}</b><button class="btn ghost" style="height:28px" data-act="set" data-arg="hide.${key}|1">${T('Hide')}</button></div>
+    <ol>${steps.map(x => `<li>${T(x)}</li>`).join('')}</ol></section>`;
 const searchBox = (path, ph) => `<div class="input-wrap">${ic('search')}${inp(path, `type="search" autocomplete="off" placeholder="${ph}" aria-label="${ph}"`)}</div>`;
 /* dates: the prototype has one week, Sat 12 – Fri 18 Dec 2026 */
 const DLONG = ['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'];
@@ -802,7 +813,7 @@ function scIndex(){
     return `<button class="scard" data-act="open" data-arg="${r}"><span class="row"><span class="iconbox">${ic(r === 'signin' ? 'lock' : NAVICON[r] || 'grid', 18)}</span><span class="grow"></span><span class="wid">${s.w}</span><span class="rel ${s.rel === 'R2' ? 'r2' : ''}">${s.rel}</span></span>
       <span class="t">${T(s.title)}</span><small class="muted">${T('For')}: ${T(s.users)}</small><small class="refs">${s.refs}</small><span class="go">${T('Open')} ${ic('arrow-right', 14)}</span></button>`; };
   return `<div class="landing-inner">
-  <section class="hero"><span class="hero-tag">${T('UX · Phase 2 · Draft v0.3')}</span><h1>${T('Clinic system — clickable wireframes')}</h1>
+  <section class="hero"><span class="hero-tag">${T('UX · Phase 2 · v1.0')}</span><h1>${T('Clinic system — clickable wireframes')}</h1>
     <p>${T('Click through the screens the way the staff will use them. Every screen has its ID (W-xx) and the requirements it comes from, so you can trace it back to the SRS. The data is sample data and nothing is saved.')}</p>
     <div class="row mt"><button class="btn hw" data-act="open" data-arg="today">${ic('calendar')}${T('Open as receptionist')}</button><button class="btn hg" data-act="open" data-arg="signin">${ic('lock')}${T('Start from sign in')}</button></div>
     <div class="hero-stats"><div><b>21</b><small>${T('screens')}</small></div><div><b>5</b><small>${T('user roles')}</small></div><div><b>5</b><small>${T('usability tasks')}</small></div><div><b>AR · EN</b><small>${T('right-to-left ready')}</small></div></div></section>
@@ -1119,7 +1130,13 @@ function scLate(){
         <button class="btn ghost" data-act="notReached" data-arg="${c.id}">${T('Not reached')}</button></div></div>`;
   });
   h += `</div><p class="muted mt"><small>${T('Reschedule opens a window here, so you stay on the list. Not reached stays open and shows again at the end of the day.')}</small></p></div>`;
-  return `<div class="g-main">${h}${lateForm()}</div>`;
+  return howTo('late', 'How to work through the call list', [
+    'Patients marked ALREADY HERE are at the top. Handle them first.',
+    'Call the patient. To move them later today, pick a time under "Quick move", tick "Patient agreed", then press Move.',
+    'For another day press Reschedule… — a window opens here. Choose the date and time, offer the apology discount, and save.',
+    'No answer? Press Not reached. It stays open and comes back at the end of the day.',
+    'You are done when the counter shows every appointment resolved.'])
+    + `<div class="g-main">${h}${lateForm()}</div>`;
 }
 
 /* ---------- W-08 end of day ---------- */
@@ -1131,7 +1148,12 @@ function eodCounts(){
 function scEod(){
   const c = eodCounts(); def('eodTab', '1');
   const tab = (k, l, n) => `<button class="tab ${S.ui.eodTab === k ? 'on' : ''}" data-act="eodTab" data-arg="${k}">${k}. ${T(l)} (${n})</button>`;
-  let h = `<div class="alert info">${T('Prototype: the clock is moved to 22:00 for this review.')}</div>
+  let h = howTo('eod', 'How to close the day', [
+    'Work through the three tabs from left to right. The number on each tab is what is left.',
+    'Not completed: ask the doctor, then press "Completed — confirmed by doctor", or "Left without being seen".',
+    'Not checked in: tick the patients who never came and press "Mark selected as No-show". If one did come, press Check in.',
+    'Open call list: finish these on the call list, or mark them Not reached.',
+    'When all three tabs show 0, the Receptionist Admin presses "Close the day".']) + `<div class="alert info">${T('Prototype: the clock is moved to 22:00 for this review.')}</div>
     <div class="tabs" role="tablist">${tab('1', 'Not completed', c.nc.length)}${tab('2', 'Not checked in', c.nci.length)}${tab('3', 'Open call list', c.oc.length)}</div><div class="card">`;
   if (S.ui.eodTab === '1'){
     if (!c.nc.length) h += `<p class="muted">${ic('circle-check')} ${T('Nothing left here.')}</p>`;
@@ -1684,6 +1706,20 @@ window.addEventListener('hashchange', render);
 
 /* ---------- Arabic ---------- */
 const AR = {
+  "How does this work?":"كيف يعمل هذا؟",
+  "Hide":"إخفاء",
+  "How to work through the call list":"طريقة العمل على قائمة الاتصال",
+  "Patients marked ALREADY HERE are at the top. Handle them first.":"المرضى المعلَّمون «موجود بالفعل» في الأعلى. ابدأ بهم.",
+  "Call the patient. To move them later today, pick a time under \"Quick move\", tick \"Patient agreed\", then press Move.":"اتصل بالمريض. لنقله لوقت لاحق اليوم اختر وقتًا تحت «نقل سريع»، وعلّم «وافق المريض»، ثم اضغط «نقل».",
+  "For another day press Reschedule… — a window opens here. Choose the date and time, offer the apology discount, and save.":"ليوم آخر اضغط «إعادة جدولة…» — تفتح نافذة هنا. اختر التاريخ والوقت، وقدّم خصم الاعتذار، ثم احفظ.",
+  "No answer? Press Not reached. It stays open and comes back at the end of the day.":"لا يرد؟ اضغط «لم يتم الوصول». يبقى مفتوحًا ويعود آخر اليوم.",
+  "You are done when the counter shows every appointment resolved.":"تنتهي عندما يُظهر العداد أن كل المواعيد تم حلها.",
+  "How to close the day":"طريقة إغلاق اليوم",
+  "Work through the three tabs from left to right. The number on each tab is what is left.":"اعمل على التبويبات الثلاثة بالترتيب. الرقم على كل تبويب هو المتبقي.",
+  "Not completed: ask the doctor, then press \"Completed — confirmed by doctor\", or \"Left without being seen\".":"لم يكتمل: اسأل الطبيب، ثم اضغط «تم — بتأكيد الطبيب» أو «غادر دون كشف».",
+  "Not checked in: tick the patients who never came and press \"Mark selected as No-show\". If one did come, press Check in.":"لم يسجل حضور: علّم المرضى الذين لم يأتوا واضغط «تسجيل المحدد كعدم حضور». إن حضر أحدهم اضغط «تسجيل حضور».",
+  "Open call list: finish these on the call list, or mark them Not reached.":"قائمة الاتصال المفتوحة: أنهِها في قائمة الاتصال أو علّمها «لم يتم الوصول».",
+  "When all three tabs show 0, the Receptionist Admin presses \"Close the day\".":"عندما تُظهر التبويبات الثلاثة 0، يضغط مشرف الاستقبال «إغلاق اليوم».",
   "Home":"الرئيسية",
   "Remove shift":"إزالة الوردية",
   "0 to 8.":"من 0 إلى 8.",
@@ -2030,7 +2066,7 @@ const AR = {
   'Saved. The original payment is kept.':'تم الحفظ. الدفعة الأصلية محفوظة.','Count saved.':'تم حفظ الجرد.','Cash confirmed by the accountant.':'أكد المحاسب استلام النقدية.','Recorded as bad debt.':'سُجل كدين معدوم.',
   'New share saved. Past visits keep the old share.':'تم حفظ النسبة الجديدة. الزيارات السابقة تحتفظ بالنسبة القديمة.','Insurance company added.':'تمت إضافة شركة التأمين.','New prices saved. Old prices are kept.':'تم حفظ الأسعار الجديدة. القديمة محفوظة.',
   'Traffic':'زحام','View as':'عرض كـ','Sign out':'تسجيل الخروج','Front desk':'الاستقبال','Payments':'المدفوعات','Documents':'المستندات','Administration':'الإدارة','Finance':'المالية',
-  'Open':'فتح','UX · Phase 2 · Draft v0.3':'تجربة المستخدم · المرحلة 2 · مسودة 0.3','screens':'شاشة','user roles':'أدوار مستخدمين','usability tasks':'مهام اختبار','right-to-left ready':'يدعم الاتجاه من اليمين',
+  'Open':'فتح','UX · Phase 2 · v1.0':'تجربة المستخدم · المرحلة 2 · الإصدار 1.0','screens':'شاشة','user roles':'أدوار مستخدمين','usability tasks':'مهام اختبار','right-to-left ready':'يدعم الاتجاه من اليمين',
   'Use "View as" in the dark bar to see what each user sees.':'استخدم «عرض كـ» في الشريط الداكن لترى ما يراه كل مستخدم.','R2 screens (payments, reports) come in Release 2.':'شاشات R2 (المدفوعات والتقارير) في الإصدار الثاني.',
   'Reset sample data brings everything back to the start.':'«إعادة البيانات التجريبية» ترجع كل شيء للبداية.','Usability check':'اختبار سهولة الاستخدام','Release 1':'الإصدار الأول','Release 2':'الإصدار الثاني',
   'Every doctor, every appointment, one screen.':'كل الأطباء وكل المواعيد في شاشة واحدة.','Book in seconds, see who is late, and close the day without paper.':'احجز في ثوانٍ، واعرف من تأخر، وأغلق اليوم بدون ورق.',

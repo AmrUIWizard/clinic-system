@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Phase** | 2 · UX |
-| **Version** | 0.1 (Draft) |
+| **Version** | 1.0 (Baselined) |
 | **Author** | Business Analyst / Designer |
 | **Related issue** | #8 |
 | **Based on** | [SRS](../analysis/05-software-requirements.md) v1.0 · [TO-BE Process Models](../analysis/02-to-be-processes.md) v1.0 · [Interview notes](../discovery/notes/README.md) |
@@ -386,3 +386,4 @@ For each task record: completed (yes / with help / no), time, errors, and what t
 | Version | Date | Change | Source | Approved by |
 |---|---|---|---|---|
 | 0.1 | 2026-12-05 | Initial personas, journeys J-01 … J-08, design principles, usability check plan | #8 | — |
+| 1.0 | 2026-12-05 | Baselined: journeys confirmed by the usability check (all tasks T1 … T5 done without help) | #8 | Clinic owner |
