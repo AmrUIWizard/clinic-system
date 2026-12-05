@@ -47,7 +47,7 @@ Documents are added phase by phase. ✅ = baselined · 📝 = draft / working do
 | 1 · Analysis | [Business Rules Catalog](docs/product/analysis/03-business-rules-catalog.md) | BA | ✅ v1.2 |
 | 1 · Analysis | [Business Requirements Document (BRD)](docs/product/analysis/04-business-requirements.md) | BA | ✅ v1.1 |
 | 1 · Analysis | [Software Requirements Specification (SRS)](docs/product/analysis/05-software-requirements.md) | BA | ✅ v1.0 |
-| 2 · UX | User Journeys & Wireframes | Designer | ⏳ |
+| 2 · UX | [User Journeys](docs/product/ux/01-user-journeys.md) & [Wireframes](docs/product/ux/02-wireframes.md) | Designer | 📝 v0.1 |
 | 3 · Design | Technical Design Doc | Tech Lead | ⏳ |
 | 3 · Design | Architecture Decision Records | Engineers | ⏳ |
 | 4 · Backlog | Epics, User Stories, MVP Slice | BA / PO | ⏳ |
@@ -107,7 +107,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for commit, branch, issue and pull reques
 |---|---|---|
 | M0 · Discovery | Validate problem, stakeholders, priorities | ✅ Done |
 | M1 · Analysis | Processes, business rules, BRD, SRS | ✅ Done |
-| M2 · UX | Journeys, wireframes, prototype | 🟡 Next |
+| M2 · UX | Journeys, wireframes, prototype | 🟡 In progress |
 | M3 · Design | Technical design, ADRs | ⏳ |
 | M4 · Backlog Ready | Stories, MVP slice, release plan | ⏳ |
 | R1 · MVP | Scheduling release | ⏳ |
