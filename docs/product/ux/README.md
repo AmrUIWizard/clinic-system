@@ -19,7 +19,7 @@
 |---|---|---|---|---|
 | 01 | [User Journeys](01-user-journeys.md) | What is a real situation **like** for each user, today and with the system? | #8 | 📝 Draft v0.1 |
 | 02 | [Wireframes](02-wireframes.md) · [▶ clickable page](https://amruiwizard.github.io/clinic-system/docs/product/ux/prototype/) (source: [prototype/index.html](prototype/index.html)) | What is on **each screen**, how do screens connect, and can staff click through them? | #8 | 📝 Draft v0.3 |
-| 03 | [Usability Check](03-usability-check.md) | Can receptionists do the key tasks **without help**? What changes? | #8 | 📝 Template — not run yet |
+| 03 | [Usability Check](03-usability-check.md) | Can receptionists do the key tasks **without help**? What changes? | #8 | 📝 Run 1 done — re-test T3, T5 |
 
 ## 2. How the documents fit together
 

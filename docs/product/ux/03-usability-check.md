@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Phase** | 2 · UX |
-| **Version** | 0.2 (Template — not run yet) |
+| **Version** | 0.3 (Run 1 done — T3 and T5 to re-test) |
 | **Author** | Business Analyst / Designer |
 | **Related issue** | #8 |
-| **Tested on** | [Clickable wireframes](https://amruiwizard.github.io/clinic-system/docs/product/ux/prototype/) — version: commit `_______` |
+| **Tested on** | [Clickable wireframes](https://amruiwizard.github.io/clinic-system/docs/product/ux/prototype/) — version: commit `bf38203` (wireframes v0.3) |
 | **Plan** | [User Journeys §5](01-user-journeys.md#5-usability-check-plan) |
 
 [← Back to UX](README.md) · [Wireframes](02-wireframes.md)
@@ -48,13 +48,13 @@ Completed: **Yes** · **With help** · **No**. Time in seconds. Errors = wrong c
 
 | Task | P1 completed | P1 time | P1 errors | P2 completed | P2 time | P2 errors | Notes |
 |---|---|---|---|---|---|---|---|
-| T1 | | | | | | | |
-| T2 | | | | | | | |
-| T3 | | | | | | | |
-| T4 | | | | | | | |
-| T5 | | | | | | | |
+| T1 | Yes | __ | 0 | Yes | __ | 0 | Easy |
+| T2 | Yes | __ | 0 | Yes | __ | 0 | Easy |
+| T3 | With help | __ | __ | With help | __ | __ | Needed some help; in the end all 4 patients were handled correctly (F-01) |
+| T4 | Yes | __ | 0 | Yes | __ | 0 | Easy |
+| T5 | With help | __ | __ | With help | __ | __ | Needed some help; in the end the day was closed correctly (F-02) |
 
-**Summary:** __ of 10 task attempts completed without help · T1 average time __ s (target ≤ 60 s).
+**Summary:** 6 of 10 task attempts completed without help; the other 4 (T3, T5) finished with help, with the correct result · T1 average time __ s (target ≤ 60 s).
 
 ## 5. Findings
 
@@ -62,7 +62,8 @@ One row per problem seen. Severity: **Critical** = could not finish the task or 
 
 | ID | What happened | Task | Screen | Severity | What the participant said | Proposed change | Decision |
 |---|---|---|---|---|---|---|---|
-| F-01 | | | W-__ | | | | Change / Keep / Later |
+| F-01 | Needed help to work through the call list | T3 | W-07 | Major | __ | Make the next step on the call list clearer (details from the notes) | Change |
+| F-02 | Needed help to close the day | T5 | W-08 | Major | __ | Make it clearer what is left before the day can be closed (details from the notes) | Change |
 
 ## 6. Questions to ask after the tasks
 
@@ -81,15 +82,16 @@ Every *Change* decision from §5 becomes a change in the clickable wireframes an
 
 | Finding | Change made | Screen | Wireframes version |
 |---|---|---|---|
-| | | | |
+| F-01 | __ | W-07 | 0.4 |
+| F-02 | __ | W-08 | 0.4 |
 
 ## 8. Result
 
 | | |
 |---|---|
-| Exit criterion met? | Yes / No |
-| Critical findings open | __ |
-| Decision | Close M2 and baseline the UX documents v1.0 / Fix and test again |
+| Exit criterion met? | Not yet — T1, T2, T4 were done without help; T3 and T5 needed help, although every task ended with the correct result |
+| Critical findings open | 0 (2 Major: F-01, F-02) |
+| Decision | Fix F-01 and F-02 in the wireframes, then re-test T3 and T5. If both pass without help, close M2 and baseline the UX documents v1.0 |
 
 ## Revision history
 
@@ -97,3 +99,4 @@ Every *Change* decision from §5 becomes a change in the clickable wireframes an
 |---|---|---|---|---|
 | 0.1 | 2026-12-05 | Template: setup, tasks T1 … T5, result and findings tables | #8 | — |
 | 0.2 | 2026-12-05 | Task screens updated for wireframes v0.3 (patient chosen inside Book; reschedule dialog) | #8 | — |
+| 0.3 | 2026-12-05 | Run 1 results: T1, T2, T4 easy; T3 and T5 needed help (F-01, F-02); all tasks ended correctly | #8 | — |
