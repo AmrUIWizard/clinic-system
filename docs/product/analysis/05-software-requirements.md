@@ -1,0 +1,918 @@
+# Software Requirements Specification (SRS)
+
+| | |
+|---|---|
+| **Phase** | 1 · Analysis |
+| **Version** | 1.0 (Baselined) |
+| **Author** | Business Analyst |
+| **Approver** | Clinic Owner (Sponsor) |
+| **Status** | Approved — changes now require a Change request issue |
+| **Related issue** | #7 |
+| **Based on** | [BRD](04-business-requirements.md) v1.1 · [Business Rules Catalog](03-business-rules-catalog.md) v1.2 · [TO-BE Process Models](02-to-be-processes.md) v1.0 |
+
+[← Back to Analysis](README.md)
+
+---
+
+## 1. Introduction
+
+### 1.1 Purpose
+
+This document specifies **what the Clinic Management System must do** (functional requirements) and **how well it must do it** (non-functional requirements). It turns the business requirements (`BRQ-xx`) of the [BRD](04-business-requirements.md) into testable software requirements.
+
+**Readers:** designer (UX, #8), developers and tech lead (design, #9, #10), BA / PO (user stories, #11), testers, and the clinic owner (approval).
+
+### 1.2 Scope
+
+A web application used by clinic staff to manage doctor schedules, appointments, visits and payments, with reports for the owner, the accountant and doctors. Patients do not use the system. Delivered in two releases:
+
+- **R1 — scheduling:** accounts and roles, doctor schedules, booking, check-in, visit completion, end-of-day review, audit, data protection.
+- **R2 — payments and reporting:** price list, payments, discounts, insurance, outstanding balances, refunds, reports.
+
+Out of scope: see [BRD §4.2](04-business-requirements.md#42-out-of-scope).
+
+### 1.3 How to read this document
+
+| Element | Format | Example |
+|---|---|---|
+| Use case | `UC-xx` — goal of one actor, with main, alternate (`A`) and exception (`E`) flows | UC-05 Book an appointment |
+| Functional requirement | `FR-<area>-xx` — "The system shall …" | FR-BKG-03 |
+| Non-functional requirement | `NFR-<area>-xx` — a quality with a measurable target | NFR-PRF-01 |
+| Business requirement | `BRQ-xx` — from the BRD | BRQ-04 |
+| Business rule | `BR-<area>-xx` — from the catalog | BR-SCH-04 |
+| 🟡 Assumption | Filled in by the BA; must be confirmed (see §9). None left in this version | — |
+
+**Priority** (MoSCoW): **Must** = the release fails without it · **Should** = important, release still works · **Could** = nice to have.
+
+### 1.4 References
+
+[Problem Statement](../discovery/01-problem-statement.md) v1.3 · [Stakeholder Register](../discovery/02-stakeholder-register.md) v1.1 · [AS-IS](01-as-is-processes.md) v1.0 · [TO-BE](02-to-be-processes.md) v1.0 · [Business Rules Catalog](03-business-rules-catalog.md) v1.2 · [BRD](04-business-requirements.md) v1.1 · Egypt Personal Data Protection Law No. 151 of 2020 (PDPL) and its Executive Regulations (2025).
+
+## 2. Overall description
+
+### 2.1 Product perspective
+
+A new, stand-alone system that replaces the paper appointment sheet and payment list. It has **no integrations** in this project: no SMS / WhatsApp, no payment gateway (card payments are taken on the clinic's own card machine and only recorded), no insurer systems. Payment receipts are printed on a local printer (FR-PAY-12).
+
+When the internet is down the system is not available; staff use paper until it is back (NFR-AVL-02). Offline working is not in this project.
+
+The system is designed for **several branches** from the start (BRQ-23), but launches with one.
+
+### 2.2 User roles and permissions
+
+Each person has their own account. Nurses have no account; they use the doctor's account (BR-ACC-08).
+
+| Capability | Receptionist Admin | Receptionist | Doctor (and nurse) | Accountant | Owner | Release |
+|---|---|---|---|---|---|---|
+| Book, reschedule, cancel, check in | ✅ | ✅ | — | — | — | R1 |
+| Record doctor lateness / absence | ✅ | ✅ | — | — | — | R1 |
+| End-of-day review (complete forgotten visits, no-shows) | ✅ | ✅ | — | — | — | R1 |
+| Second check and close the day | ✅ | — | — | — | — | R1 |
+| Undo "Completed" on a visit (with reason) | ✅ | — | — | — | — | R1 |
+| Manage doctors, schedules, breaks, leave | ✅ | — | — | — | — | R1 |
+| Create Receptionist Admin and Accountant accounts | — | — | — | — | ✅ | R1 |
+| Manage receptionist and doctor accounts | ✅ | — | — | — | — | R1 |
+| Own daily list, mark visit completed | — | — | ✅ | — | — | R1 |
+| View audit trail | ✅ | — | — | — | ✅ | R1 |
+| Record payments, discounts, insurance | ✅ | ✅ | — | — | — | R2 |
+| Correct or cancel a saved payment | ✅ | — | — | — | — | R2 |
+| Manage price list | ✅ | — | — | — | — | R2 |
+| Daily reconciliation — confirm cash received | — | — | — | ✅ | — | R2 |
+| Clinic-wide and per-doctor reports | — | — | — | ✅ | ✅ | R2 |
+| Own visits and earnings (behind earnings PIN) | — | — | ✅ doctor only | — | — | R2 |
+| Set each doctor's share % | — | — | — | — | ✅ | R2 |
+| Manage insurance companies and coverage % | — | — | — | — | ✅ | R2 |
+
+Sources: BR-ACC-01, 02, 06 … 10, 12, BR-OVR-04, BR-ATT-06, BR-CMP-05, BR-INS-06.
+
+### 2.3 Operating environment
+
+| Item | Requirement |
+|---|---|
+| Clients | Reception computers (Windows), current Chrome or Edge. Doctors: the computer in their room (main), or their own phone |
+| Printer | An 80 mm receipt printer at reception (R2); a normal A4 printer for consent forms |
+| Internet outage | Paper until the internet is back; paper bookings and changes are then entered in the system (NFR-AVL-02) |
+| Network | Internet connection at the clinic (BRD A-01) |
+| Hosting | Cloud hosting; may be **outside Egypt** under the owner's PDPC approvals (BRD C-06, D-01) |
+| Languages | Arabic (right-to-left) and English (BRQ-26) |
+| Time zone · currency | Africa/Cairo · Egyptian pound (EGP) |
+
+### 2.4 Constraints, assumptions and dependencies
+
+As in [BRD §8–10](04-business-requirements.md#8-assumptions): budget about USD 20,000, maximum 6 months, non-technical users, multi-branch growth, PDPL compliance. Additional SRS assumptions are listed in §9.
+
+## 3. Use cases
+
+### 3.1 Overview
+
+```mermaid
+flowchart LR
+  RA(["Receptionist Admin"])
+  R(["Receptionist"])
+  D(["Doctor / Nurse"])
+  AC(["Accountant"])
+  O(["Owner"])
+  S(["System — scheduled"])
+
+  subgraph R1["Release 1"]
+    UC01["UC-01 Sign in"]
+    UC02["UC-02 Manage accounts"]
+    UC03["UC-03 Manage doctor schedule"]
+    UC04["UC-04 Record lateness / absence"]
+    UC05["UC-05 Book appointment"]
+    UC06["UC-06 Reschedule"]
+    UC07["UC-07 Cancel"]
+    UC08["UC-08 Check in"]
+    UC09["UC-09 Complete visit"]
+    UC10["UC-10 End-of-day review"]
+    UC11["UC-11 Patient data request"]
+    UC12["UC-12 Apply retention"]
+  end
+  subgraph R2["Release 2"]
+    UC13["UC-13 Manage price list"]
+    UC14["UC-14 Take visit fee"]
+    UC15["UC-15 Charge extras / split"]
+    UC16["UC-16 Collect balance"]
+    UC17["UC-17 Refund / correct payment"]
+    UC18["UC-18 Reconcile day"]
+    UC19["UC-19 View reports"]
+    UC20["UC-20 View own earnings"]
+    UC21["UC-21 Manage shares and insurers"]
+  end
+
+  R --- UC01 & UC04 & UC05 & UC06 & UC07 & UC08 & UC10 & UC14 & UC15 & UC16
+  RA --- UC02 & UC03 & UC11 & UC13 & UC17
+  D --- UC09 & UC20
+  AC --- UC18 & UC19
+  O --- UC19 & UC21 & UC02
+  S --- UC12
+```
+
+The Receptionist Admin can also do everything a Receptionist does.
+
+| ID | Use case | Primary actor | Release | BRQ |
+|---|---|---|---|---|
+| UC-01 | Sign in | Any user | R1 | BRQ-20, 26 |
+| UC-02 | Manage user and doctor accounts | Receptionist Admin, Owner | R1 | BRQ-01, 20, 23 |
+| UC-03 | Manage a doctor's weekly schedule | Receptionist Admin | R1 | BRQ-01 |
+| UC-04 | Record doctor lateness, absence or leave | Receptionist | R1 | BRQ-02, 08 |
+| UC-05 | Book an appointment | Receptionist | R1 | BRQ-03 … 07 |
+| UC-06 | Reschedule an appointment | Receptionist | R1 | BRQ-07, 08 |
+| UC-07 | Cancel an appointment | Receptionist | R1 | BRQ-07 |
+| UC-08 | Check a patient in | Receptionist | R1 | BRQ-09 |
+| UC-09 | Mark a visit completed | Doctor / Nurse | R1 | BRQ-09 |
+| UC-10 | End-of-day review | Receptionist, Receptionist Admin | R1 | BRQ-10 |
+| UC-11 | Handle a patient's data request | Receptionist Admin | R1 | BRQ-22 |
+| UC-12 | Apply the retention period | System | R1 | BRQ-22 |
+| UC-13 | Manage the price list | Receptionist Admin | R2 | BRQ-11 |
+| UC-14 | Take the visit fee at check-in | Receptionist | R2 | BRQ-12, 14, 15 |
+| UC-15 | Charge extras after the visit, with optional split | Receptionist | R2 | BRQ-12, 13 |
+| UC-16 | Collect an outstanding balance | Receptionist | R2 | BRQ-13 |
+| UC-17 | Refund or correct a payment | Receptionist Admin | R2 | BRQ-16 |
+| UC-18 | Reconcile the day | Receptionist, Accountant | R2 | BRQ-17 |
+| UC-19 | View reports | Owner, Accountant | R2 | BRQ-15, 18 |
+| UC-20 | View own visits and earnings | Doctor | R2 | BRQ-19 |
+| UC-21 | Manage doctors' share % and insurance companies | Owner | R2 | BRQ-15, 18 |
+
+### 3.2 Release 1 — scheduling
+
+#### UC-01 Sign in
+
+| | |
+|---|---|
+| **Actor** | Any user |
+| **Precondition** | The user has an active account |
+| **Postcondition** | The user sees the home screen for their role, in their chosen language |
+
+**Main flow**
+1. The user enters email and password.
+2. The system checks them and opens the home screen for the user's role and branch.
+
+**Alternate flows**
+- **A1 Change language:** the user switches between Arabic and English at any time; the choice is saved for next time.
+- **A2 Forgotten password:** the user asks for a reset; the system emails a single-use link valid for 30 minutes.
+
+**Exception flows**
+- **E1 Wrong credentials:** the system shows a general error without saying which field was wrong. After 5 failures in a row the account is locked for 15 minutes (NFR-SEC-03).
+- **E2 Deactivated account:** sign-in is refused.
+
+#### UC-02 Manage user and doctor accounts
+
+| | |
+|---|---|
+| **Actor** | Receptionist Admin (receptionists, doctors); Owner (Receptionist Admin, Accountant) — BR-ACC-06, 12 |
+| **Postcondition** | Account created, changed or deactivated; change audited |
+
+**Main flow**
+1. The admin (or the owner, for the Receptionist Admin and Accountant) creates an account: name, email, role, branch; for a doctor also the field (BR-ORG-02).
+2. The system emails the user a link to set their password (BR-ACC-07).
+
+**Alternate flows**
+- **A1 Deactivate:** a person leaves; the account is deactivated, never deleted, so history stays linked (BR-ACC-04).
+- **A2 Doctor leaves with future appointments:** the system lists them for rescheduling (continues in UC-04).
+
+**Exception flows**
+- **E1 Email already used:** the system refuses and shows which account uses it.
+
+#### UC-03 Manage a doctor's weekly schedule
+
+| | |
+|---|---|
+| **Actor** | Receptionist Admin |
+| **Precondition** | Schedule agreed with the doctor (BR-SCH-07) |
+| **Postcondition** | Schedule stored and repeated every week; used by every booking |
+
+**Main flow**
+1. The admin selects the doctor and enters the working shifts for each weekday (start and end time).
+2. For each shift the admin sets the 30-minute break time (BR-SCH-02, BR-SCH-06).
+3. The system checks the week totals **at least 8 hours** (BR-SCH-07).
+4. The system saves the schedule from a chosen start date and repeats it weekly.
+
+**Alternate flows**
+- **A1 Fewer than 8 hours for one week (exception):** the admin records reduced hours for a specific week and must enter a reason; the system allows it for that week only (BR-OVR-03).
+- **A2 Change affects existing bookings:** the system lists the affected appointments before saving; after saving they appear in the "to reschedule" list (continues in UC-06).
+
+**Exception flows**
+- **E1 Standing schedule under 8 hours:** the system refuses to save.
+- **E2 Break outside the shift or shifts overlap:** the system refuses to save and shows the problem.
+
+#### UC-04 Record doctor lateness, absence or leave
+
+| | |
+|---|---|
+| **Actor** | Receptionist (lateness, absence today); Receptionist Admin (planned leave) |
+| **Trigger** | Doctor or nurse reports it (BR-SCH-05) |
+| **Postcondition** | The time is blocked; every affected appointment is resolved |
+
+**Main flow**
+1. The receptionist selects the doctor and the type: **late** (until a time), **absent** (whole day), **leaving early** (from a time) or **leave** (date range).
+2. The system blocks that time for new bookings and lists the affected appointments with patient name and phone (BR-BKG-04).
+3. For each affected appointment the receptionist calls the patient and either:
+   - moves it to a free doctor **in the same field** the system suggests, after the patient approves (BR-BKG-05), or
+   - reschedules it to one of the earliest free slots the system suggests.
+4. The system marks the item resolved; the list is empty when all are handled.
+
+**Alternate flows**
+- **A1 Patient already at the clinic:** same as step 3; in R2, if the visit fee was paid, it is refunded when the appointment is not kept (BR-PAY-12, UC-17).
+- **A2 Patient cannot be reached:** the item stays in the list, marked "not reached"; the list is shown again at the end-of-day review.
+- **A3 Apology discount:** the system flags the moved appointment as eligible for an apology discount at payment (BR-DSC-05; R2).
+
+**Exception flows**
+- **E1 No free doctor in the field:** only rescheduling is offered.
+
+#### UC-05 Book an appointment
+
+| | |
+|---|---|
+| **Actor** | Receptionist |
+| **Trigger** | Patient asks by WhatsApp, social media, phone or in person |
+| **Postcondition** | Appointment **Booked**, visible to all staff at once |
+
+**Main flow**
+1. The receptionist searches the patient by phone number; the system shows every patient with that number (BR-BKG-08).
+2. The receptionist selects the patient, or creates a new one: name, phone, insured yes / no (BR-BKG-01).
+3. The receptionist selects a **field** (any doctor) or a **doctor** (BR-BKG-02), and the **visit type** (BR-VIS-01).
+4. The system shows the free slots, sized by the visit type's duration (BR-VIS-02), within schedules and outside breaks, leave and existing appointments (BR-SCH-03, 04).
+5. The receptionist agrees a slot with the patient and saves.
+6. The system checks the slot is still free and saves the appointment with status **Booked**.
+
+**Alternate flows**
+- **A1 Walk-in:** the system shows today's free slots first; if none, the next days (BR-BKG-03).
+- **A2 Longer procedure:** the receptionist sets a longer duration requested by the doctor (BR-VIS-03).
+- **A3 New patient record:** the receptionist tells the patient that their data will be stored and ticks **consent given**, with the channel (WhatsApp, social media, phone, in person). The system records date and user (FR-DPR-01).
+
+**Exception flows**
+- **E1 Slot taken meanwhile** (e.g. by the other receptionist): the system refuses the save, explains why and refreshes the free slots. Nobody can override this (BR-OVR-01).
+- **E2 No free slot in the period shown:** the receptionist moves to later dates; there is no limit on how far ahead (BR-SCH-08).
+
+#### UC-06 Reschedule an appointment
+
+| | |
+|---|---|
+| **Actor** | Receptionist |
+| **Precondition** | Appointment is **Booked** |
+| **Postcondition** | Appointment moved; old slot free at once; history kept |
+
+**Main flow**
+1. The receptionist finds the appointment by patient name or phone.
+2. The receptionist picks a new slot as in UC-05 steps 3–6.
+3. The system moves the appointment and frees the old slot.
+
+**Alternate flows**
+- **A1 Balance due at this appointment (R2):** the outstanding balance moves with the appointment (BR-PAY-07).
+- **A2 Very late patient:** started from check-in (UC-08 A1).
+
+**Exception flows**
+- **E1 New slot taken meanwhile:** as UC-05 E1.
+
+#### UC-07 Cancel an appointment
+
+| | |
+|---|---|
+| **Actor** | Receptionist |
+| **Precondition** | Appointment is **Booked** |
+| **Postcondition** | Appointment **Cancelled**; slot free at once; history kept |
+
+**Main flow**
+1. The receptionist finds the appointment and chooses Cancel.
+2. The system marks it **Cancelled** and frees the slot. No fee, no limit (BR-BKG-06).
+
+**Exception flows**
+- **E1 Outstanding balance is due at this appointment (R2):** the system refuses to cancel and offers to reschedule instead (BR-PAY-10).
+
+#### UC-08 Check a patient in
+
+| | |
+|---|---|
+| **Actor** | Receptionist |
+| **Precondition** | Appointment is **Booked** for today |
+| **Postcondition** | Status **Arrived**; patient appears in the doctor's daily list |
+
+**Main flow**
+1. The receptionist finds today's appointment and confirms the patient's identity (name and phone).
+2. The receptionist checks the patient in; the system sets **Arrived**.
+3. If the patient has not yet signed the consent form, the system reminds the receptionist and prints it; the patient signs and the receptionist marks it **signed** (FR-DPR-01).
+4. In R2, continue with UC-14 (visit fee).
+
+**Alternate flows**
+- **A1 Very late patient:** the receptionist judges the patient very late (about 1 hour) and reschedules to the earliest free slot (BR-ATT-03, UC-06).
+- **A2 Late check-in:** a patient may be checked in at any time on the day until the end-of-day review (BR-ATT-04).
+
+**Exception flows**
+- **E1 No appointment found:** treat as a walk-in (UC-05 A1).
+
+#### UC-09 Mark a visit completed
+
+| | |
+|---|---|
+| **Actor** | Doctor, or nurse on the doctor's account |
+| **Precondition** | Patient is **Arrived** |
+| **Postcondition** | Status **Completed**; reception sees the doctor is free |
+
+**Main flow**
+1. The doctor opens their daily list for today.
+2. The doctor marks the current patient's visit completed.
+3. The system sets **Completed** and shows the doctor as available on the reception screen.
+
+**Exception flows**
+- **E1 Marked by mistake:** the doctor cannot undo it. The doctor tells reception; only the Receptionist Admin can set the visit back to **Arrived**, at any time, with a reason (audited).
+
+#### UC-10 End-of-day review
+
+| | |
+|---|---|
+| **Actors** | Receptionist, then Receptionist Admin |
+| **Trigger** | End of the working day |
+| **Postcondition** | Every appointment of the day is Completed, Cancelled, rescheduled or No-show; the day is closed |
+
+**Main flow**
+1. The system lists today's appointments still **Arrived** (not completed), grouped by doctor.
+2. The receptionist reviews them with each doctor; on the doctor's confirmation marks each one **Completed**. The system records that it was completed by the receptionist on the doctor's confirmation (BR-ATT-06).
+3. The system lists today's appointments still **Booked** (not checked in).
+4. The receptionist marks them **No-show** (BR-ATT-02). No fee, no restriction (BR-ATT-05).
+5. The system shows any unresolved items from UC-04 ("not reached").
+6. The Receptionist Admin checks the day a second time and **closes** it (BR-ATT-06).
+
+**Alternate flows**
+- **A1 Patient arrived but left without being seen:** the receptionist cancels the appointment with a reason; in R2 the visit fee is refunded (BR-PAY-14, UC-17).
+
+**Exception flows**
+- **E1 Close with open items:** the system refuses to close the day while any appointment is still Booked or Arrived.
+- **E2 Change after close:** only the Receptionist Admin can change appointments of a closed day; each change needs a reason and is audited.
+
+#### UC-11 Handle a patient's data request
+
+| | |
+|---|---|
+| **Actor** | Receptionist Admin |
+| **Trigger** | A patient asks to see, correct or delete their data (PDPL) |
+| **Postcondition** | Request handled and recorded |
+
+**Main flow**
+1. The admin finds the patient and the request type.
+2. **See:** the system exports the patient's personal data and appointment history as a PDF.
+3. **Correct:** the admin edits the data; the change is audited.
+4. **Delete:** the system anonymizes the patient (name and phone removed); visits and payments stay for reports and legal records.
+
+**Exception flows**
+- **E1 Outstanding balance:** deletion is refused until the balance is paid or written off (BR-PAY-13).
+
+#### UC-12 Apply the retention period
+
+| | |
+|---|---|
+| **Actor** | System (scheduled, monthly) |
+| **Postcondition** | Patients whose last visit is more than 10 years old are anonymized (BR-ACC-11) |
+
+**Main flow**
+1. The system finds patients with no visit in the last 10 years.
+2. It anonymizes them as in UC-11 step 4 and logs how many were processed.
+
+### 3.3 Release 2 — payments and reporting
+
+#### UC-13 Manage the price list
+
+| | |
+|---|---|
+| **Actor** | Receptionist Admin (BR-ACC-09) |
+| **Postcondition** | New prices apply to bookings made from the effective date |
+
+**Main flow**
+1. The admin sets a price for each **field × visit type**, and for each **procedure** (BR-PAY-01, 02).
+2. The admin sets the effective date; the system keeps old prices.
+
+**Business effect:** each appointment keeps the visit price valid **on its booking date** (BR-PAY-11). Extra charges use the price valid on the visit date.
+
+#### UC-14 Take the visit fee at check-in
+
+| | |
+|---|---|
+| **Actor** | Receptionist |
+| **Precondition** | Patient checked in (UC-08) |
+| **Postcondition** | Visit fee paid in full and linked to the visit |
+
+**Main flow**
+1. The system shows the booked visit price and any outstanding balance from earlier visits (BR-PAY-07).
+2. If the patient is insured, the receptionist selects the insurance company; the system applies the 30% insurance discount and the company's coverage % automatically (BR-INS-04, 06).
+3. The receptionist adds any other discount: type (new patient, apology), percentage up to 50% and a reason (BR-DSC-01 … 08).
+4. The system calculates the amount to pay (§4).
+5. The receptionist records the payment method (cash, card, bank transfer) and the amount; it must be paid **in full** (BR-PAY-03, 05).
+6. The system prints a receipt (FR-PAY-12).
+
+**Alternate flows**
+- **A1 Several discounts:** applied one after another, each up to 50% (BR-DSC-07, 08).
+- **A2 Balance due today:** continue with UC-16.
+
+**Exception flows**
+- **E1 Discount over 50% or without reason:** refused (BR-OVR-02, BR-DSC-04).
+- **E2 Amount less than the visit fee:** refused; the visit fee cannot be split (BR-PAY-06).
+
+#### UC-15 Charge extras after the visit, with optional split
+
+| | |
+|---|---|
+| **Actor** | Receptionist |
+| **Trigger** | Doctor gives the list of services performed (BR-PAY-04) |
+| **Postcondition** | Extras paid in full, or split with the remainder due at the next appointment |
+
+**Main flow**
+1. The receptionist enters the services from the doctor's list; the system prices them from the price list.
+2. The system applies the same insurance and discounts as the visit and shows the total.
+3. The patient pays in full; the receptionist records method and amount; the system prints a receipt.
+
+**Alternate flows**
+- **A1 Split payment:** the patient pays at least 50% now (BR-PAY-06). The receptionist books the next appointment (UC-05); the system records the remainder as an **outstanding balance due at that appointment** (BR-PAY-07, 09) and blocks its cancellation (BR-PAY-10).
+
+**Exception flows**
+- **E1 Split without a next appointment, or under 50% now:** refused (BR-PAY-09, 06).
+
+#### UC-16 Collect an outstanding balance
+
+| | |
+|---|---|
+| **Actor** | Receptionist |
+| **Precondition** | Patient has an outstanding balance |
+
+**Main flow**
+1. At check-in the system shows the balance and its due date.
+2. The receptionist records the payment; the balance is reduced or cleared; the system prints a receipt.
+
+**Alternate flows**
+- **A1 Partial payment of the balance:** the remainder stays due at the next booked appointment.
+- **A2 Unpaid after 1 year:** the system notifies the accountant, who must confirm it as **bad debt** (BR-PAY-13).
+
+#### UC-17 Refund or correct a payment
+
+| | |
+|---|---|
+| **Actor** | Receptionist Admin (BR-OVR-04) |
+| **Postcondition** | Refund or correction recorded with reason; original kept in history |
+
+**Main flow**
+1. The admin selects the payment and chooses **refund** (clinic cancelled a paid visit, BR-PAY-12, or the patient left without being seen, BR-PAY-14) or **correct** (wrong amount or method).
+2. The admin enters a reason; the system records the change against the original payment and prints a refund receipt. Nothing is deleted.
+
+**Exception flows**
+- **E1 Day already reconciled:** the correction appears in the next day's reconciliation as an adjustment.
+
+#### UC-18 Reconcile the day
+
+| | |
+|---|---|
+| **Actors** | Receptionist, Accountant |
+| **Trigger** | End of the working day (BR-PAY-08) |
+| **Postcondition** | Cash counted and handed over; difference, if any, recorded |
+
+**Main flow**
+1. The system produces the daily report (FR-RPT-01).
+2. The receptionist counts the cash and enters the counted amount; the system shows the difference from the expected cash total.
+3. The receptionist hands the cash to the accountant, who confirms the amount received in the system.
+
+**Exception flows**
+- **E1 Difference:** a reason is required; the difference stays visible in the report.
+
+#### UC-19 View reports
+
+| | |
+|---|---|
+| **Actors** | Owner, Accountant |
+
+**Main flow**
+1. The user selects a report and a period (day, month, custom range), branch and doctor.
+2. The system shows it on screen and can export it (PDF, Excel).
+
+Reports: FR-RPT-01 … 06.
+
+#### UC-20 View own visits and earnings
+
+| | |
+|---|---|
+| **Actor** | Doctor (BR-ACC-02) |
+
+**Main flow**
+1. The doctor opens "My earnings" and enters the **earnings PIN** (BR-ACC-10).
+2. The system shows the doctor's own number of visits and **share amount** per day, week and month. It does not show the amount the clinic received.
+
+**Alternate flows**
+- **A1 First use:** the doctor sets the PIN (4–6 digits) after confirming their password.
+- **A2 Forgotten PIN:** only the doctor can reset it, with their account password and a code sent to their email.
+
+**Exception flows**
+- **E1 Wrong PIN 5 times:** the earnings page is locked until the PIN is reset.
+
+#### UC-21 Manage doctors' share % and insurance companies
+
+| | |
+|---|---|
+| **Actor** | Owner (BR-ACC-12) |
+| **Postcondition** | New values apply to visits from their effective date |
+
+**Main flow**
+1. **Share %:** the owner sets a doctor's share % (default 20%) and the date it applies from (BR-CMP-05).
+2. **Insurance companies:** the owner adds or edits a company and its coverage % and the date it applies from (BR-INS-06).
+3. The system keeps the old values; visits before the effective date keep the old %.
+
+**Exception flows**
+- **E1 % outside 0–100:** refused.
+- **E2 Deactivate a company used by open balances or future appointments:** allowed; existing visits keep the company.
+
+## 4. Calculation rules
+
+All amounts are in EGP and **stored as whole piasters** (minor units: 1 EGP = 100 piasters, so 20.00 EGP is stored as `2000`), never as decimal numbers. When a percentage gives a fraction of a piaster, it is rounded to the nearest piaster (half up) at that step. *Example: 30% of 3.33 EGP = 99.9 piasters → 100 piasters.* Amounts are shown with 2 decimals.
+
+### 4.1 Patient not insured
+
+| Step | Calculation | Example (1,000 EGP, new-patient 30%, then apology 50%) |
+|---|---|---|
+| 1 | Price = price list on the **booking date** (BR-PAY-11) | 1,000 |
+| 2 | Each discount in order, on the amount left (BR-DSC-08) | 1,000 → 700 → 350 |
+| 3 | Patient pays | **350** |
+| 4 | Clinic receives | 350 |
+| 5 | Doctor's share = amount received × the doctor's share % on the visit date, here 20% (BR-CMP-02, 04, 05) | 70 |
+
+### 4.2 Patient insured
+
+| Step | Calculation | Example (1,000 EGP, 80% coverage, apology 50%) |
+|---|---|---|
+| 1 | Price on the booking date | 1,000 |
+| 2 | Insurance discount 30%, automatic (BR-INS-04) | 700 |
+| 3 | Insurer's share = the company's coverage % × step 2 (BR-INS-06) | 560 |
+| 4 | Patient's share = rest | 140 |
+| 5 | Other discounts apply to the patient's share only (BR-INS-05) | 140 → 70 |
+| 6 | Patient pays | **70** |
+| 7 | Clinic receives = insurer + patient (BR-CMP-04) | 630 |
+| 8 | Doctor's share, here 20% (BR-CMP-05) | 126 |
+
+### 4.3 Split payment
+
+Only extra charges can be split. At least 50% now, the rest due at the next booked appointment, at most 1 year (BR-PAY-06, 07, 09, 13). *Example: extras 600 → pays 300 now → balance 300 due at the next appointment.*
+
+## 5. Functional requirements
+
+"The system shall …". Each requirement traces to a use case, a business requirement and, where relevant, business rules.
+
+### 5.1 Accounts and access — `FR-USR`
+
+| ID | Requirement | UC | BRQ · Rules | Rel. | Priority |
+|---|---|---|---|---|---|
+| FR-USR-01 | Allow sign-in with email and password; one account per person. | UC-01 | BRQ-20 | R1 | Must |
+| FR-USR-02 | Enforce the role permissions of §2.2 on every action. | all | BRQ-20 · BR-ACC-01, 06 … 10 | R1 | Must |
+| FR-USR-03 | Let the Owner create the Receptionist Admin and Accountant accounts, and the Receptionist Admin create receptionist and doctor accounts; accounts are deactivated, never deleted. | UC-02 | BRQ-20 · BR-ACC-06, 07, 12 | R1 | Must |
+| FR-USR-04 | Let each user choose Arabic or English and remember the choice. | UC-01 | BRQ-26 | R1 | Must |
+| FR-USR-05 | Protect the doctor's earnings page with a separate earnings PIN, with set, reset and lockout. | UC-20 | BRQ-19 · BR-ACC-10 | R2 | Should |
+
+### 5.2 Organization and schedules — `FR-SCH`
+
+| ID | Requirement | UC | BRQ · Rules | Rel. | Priority |
+|---|---|---|---|---|---|
+| FR-SCH-01 | Store branches, fields and doctors; each doctor belongs to one field and one branch. | UC-02 | BRQ-23 · BR-ORG-01, 02 | R1 | Must |
+| FR-SCH-02 | Store each doctor's weekly shifts and the 30-minute break per shift, and repeat them weekly. | UC-03 | BRQ-01 · BR-SCH-01, 02, 06 | R1 | Must |
+| FR-SCH-03 | Refuse a standing weekly schedule under 8 hours; allow a single week under 8 hours only with a reason. | UC-03 | BRQ-01 · BR-SCH-07, BR-OVR-03 | R1 | Must |
+| FR-SCH-04 | Record lateness, absence, leaving early and leave; block that time for booking. | UC-04 | BRQ-02 · BR-SCH-05 | R1 | Must |
+| FR-SCH-05 | List all appointments affected by a schedule change or unavailability, with patient name and phone, until each is resolved. | UC-03, UC-04 | BRQ-02 · BR-BKG-04 | R1 | Must |
+| FR-SCH-06 | Suggest free doctors in the same field and the earliest free slots for an affected appointment. | UC-04 | BRQ-08 · BR-BKG-05 | R1 | Must |
+| FR-SCH-07 | Store visit types with default durations (New 30, Follow-up 15, Procedure 30 minutes), editable by the Receptionist Admin. | UC-05 | BRQ-03 · BR-VIS-01, 02 | R1 | Must |
+
+### 5.3 Patients and booking — `FR-BKG`
+
+| ID | Requirement | UC | BRQ · Rules | Rel. | Priority |
+|---|---|---|---|---|---|
+| FR-BKG-01 | Store patients with name, phone and insured flag; allow several patients per phone number. | UC-05 | BRQ-06 · BR-BKG-01, 08 | R1 | Must |
+| FR-BKG-02 | Find patients by phone or name (partial match) in under 1 second (NFR-PRF-01). | UC-05 | BRQ-06 | R1 | Must |
+| FR-BKG-03 | Show only free slots for a field or doctor, sized by visit duration, within schedules and outside breaks, unavailability and other appointments; with no limit on how far ahead. | UC-05 | BRQ-04 · BR-SCH-03, 04, 08 | R1 | Must |
+| FR-BKG-04 | Re-check the slot at save and refuse a conflicting booking, also when two users save at the same moment; no override for any role. | UC-05 | BRQ-04 · BR-SCH-04, BR-OVR-01 | R1 | Must |
+| FR-BKG-05 | Show new, changed and cancelled appointments to all users within 5 seconds without reloading the page. | UC-05 … 07 | BRQ-05 | R1 | Must |
+| FR-BKG-06 | Allow a longer duration for a procedure appointment. | UC-05 | BRQ-03 · BR-VIS-03 | R1 | Must |
+| FR-BKG-07 | Show today's free slots first for walk-ins. | UC-05 | BRQ-07 · BR-BKG-03 | R1 | Should |
+| FR-BKG-08 | Reschedule and cancel booked appointments at any time without fee; free the slot at once. | UC-06, UC-07 | BRQ-07 · BR-BKG-06 | R1 | Must |
+| FR-BKG-09 | Move an appointment to another doctor of the same field, recording the patient's approval. | UC-04 | BRQ-08 · BR-BKG-05 | R1 | Must |
+| FR-BKG-10 | Refuse to cancel an appointment at which an outstanding balance is due; move the balance when it is rescheduled. | UC-06, UC-07 | BRQ-13 · BR-PAY-07, 10 | R2 | Must |
+
+### 5.4 Attendance and visits — `FR-ATT`
+
+| ID | Requirement | UC | BRQ · Rules | Rel. | Priority |
+|---|---|---|---|---|---|
+| FR-ATT-01 | Keep each appointment in one status: Booked, Arrived, Completed, Cancelled, No-show (§6.2). | all | BRQ-09 | R1 | Must |
+| FR-ATT-02 | Check patients in, at any time on the appointment day until the day is closed. | UC-08 | BRQ-09 · BR-ATT-01, 04 | R1 | Must |
+| FR-ATT-03 | Show each doctor their own daily list with status. | UC-09 | BRQ-09 | R1 | Must |
+| FR-ATT-04 | Let the doctor (or nurse on the doctor's account) mark a visit completed and show the doctor as available to reception. Only the Receptionist Admin can undo "Completed", with a reason. | UC-09 | BRQ-09 · BR-ACC-08 | R1 | Must |
+| FR-ATT-05 | At the end-of-day review, list visits not completed and appointments not checked in; let the receptionist complete visits on the doctor's confirmation and mark No-shows. | UC-10 | BRQ-10 · BR-ATT-02, 06 | R1 | Must |
+| FR-ATT-06 | Let only the Receptionist Admin close the day, and only when no appointment is still Booked or Arrived; changes after closing need a reason. | UC-10 | BRQ-10 · BR-ATT-06 | R1 | Must |
+| FR-ATT-07 | Treat No-show as final, with no fee and no booking restriction. | UC-10 | BRQ-10 · BR-ATT-04, 05 | R1 | Must |
+
+### 5.5 Prices and payments — `FR-PAY`
+
+| ID | Requirement | UC | BRQ · Rules | Rel. | Priority |
+|---|---|---|---|---|---|
+| FR-PAY-01 | Store prices per field × visit type and per procedure, with effective dates; keep history. | UC-13 | BRQ-11 · BR-PAY-01, 02, BR-ACC-09 | R2 | Must |
+| FR-PAY-02 | Store the visit price valid on the booking date with each appointment. | UC-05 | BRQ-11 · BR-PAY-11 | R2 | Must |
+| FR-PAY-03 | Calculate amounts as in §4: insurance discount, coverage, discounts in order, each ≤ 50%, each with a reason. | UC-14, UC-15 | BRQ-14, 15 · BR-DSC-01 … 08, BR-INS-02, 04, 05, BR-OVR-02 | R2 | Must |
+| FR-PAY-04 | Record each payment with amount, method (cash, card, bank transfer), user and time, linked to its visit. | UC-14 … 16 | BRQ-12 · BR-PAY-03, 05 | R2 | Must |
+| FR-PAY-05 | Require the visit fee in full at check-in. | UC-14 | BRQ-12 · BR-PAY-03 | R2 | Must |
+| FR-PAY-06 | Allow splitting extra charges only with ≥ 50% paid now and a next appointment booked; record the balance due at that appointment. | UC-15 | BRQ-13 · BR-PAY-06, 07, 09 | R2 | Must |
+| FR-PAY-07 | Show a patient's outstanding balances at search, booking and check-in. | UC-14, UC-16 | BRQ-13 · BR-PAY-07 | R2 | Must |
+| FR-PAY-08 | Notify the accountant in the system when a balance is unpaid after 1 year; it becomes bad debt only when the accountant confirms. | UC-16 | BRQ-13 · BR-PAY-13 | R2 | Must |
+| FR-PAY-09 | Record the insurance company for insured visits and apply its coverage % automatically. | UC-14 | BRQ-15 · BR-INS-01, 02, 06 | R2 | Must |
+| FR-PAY-10 | Let only the Receptionist Admin refund or correct a payment, with a reason, keeping the original. | UC-17 | BRQ-16 · BR-PAY-12, 14, BR-OVR-04 | R2 | Must |
+| FR-PAY-11 | Flag appointments moved by the clinic as eligible for an apology discount (once, one visit). | UC-04 | BRQ-14 · BR-DSC-05 | R2 | Could |
+| FR-PAY-12 | Print a numbered receipt in Arabic or English for every payment and refund: clinic, patient, visit, charges, discounts, insurer share, amount paid, method, balance due, user, time; allow reprint marked "copy". | UC-14 … 17 | BRQ-12 | R2 | Must |
+| FR-PAY-13 | Let the Owner set each doctor's share % with an effective date (default 20%); keep the history. | UC-21 | BRQ-18 · BR-CMP-05, BR-ACC-12 | R2 | Must |
+| FR-PAY-14 | Let the Owner manage insurance companies and their coverage % with an effective date; keep the history. | UC-21 | BRQ-15 · BR-INS-06, BR-ACC-12 | R2 | Must |
+
+### 5.6 Reports — `FR-RPT`
+
+All reports can be filtered by branch and period and exported to PDF and Excel.
+
+| ID | Report | Users | BRQ · Rules | Rel. | Priority |
+|---|---|---|---|---|---|
+| FR-RPT-01 | **Daily report:** payments by method and doctor, discounts with reasons, insurer amounts, new and collected balances, refunds and corrections, expected cash total, counted cash and difference. | Receptionist, Accountant, Owner | BRQ-17 · BR-PAY-08 | R2 | Must |
+| FR-RPT-02 | **Visits:** number of visits per day / month, per branch, field, doctor, visit type and status (incl. no-shows). | Accountant, Owner | BRQ-18 | R2 | Must |
+| FR-RPT-03 | **Revenue per doctor:** amount received, share % and share amount per doctor per month (§4). | Accountant, Owner | BRQ-18 · BR-CMP-01 … 04 | R2 | Must |
+| FR-RPT-04 | **Outstanding balances:** patient, amount, due appointment, age; bad debt. | Accountant, Owner | BRQ-13 · BR-PAY-13 | R2 | Must |
+| FR-RPT-05 | **Insured visits:** per insurer, the amounts owed, for manual follow-up. | Accountant | BRQ-15 · BR-INS-03 | R2 | Must |
+| FR-RPT-06 | **My earnings:** the doctor's own number of visits and share amount per day, week, month, behind the PIN; not the amount the clinic received. | Doctor | BRQ-19 · BR-ACC-02, 10 | R2 | Should |
+
+### 5.7 Audit and data protection — `FR-AUD`, `FR-DPR`
+
+| ID | Requirement | UC | BRQ · Rules | Rel. | Priority |
+|---|---|---|---|---|---|
+| FR-AUD-01 | Record every create, change and status change of appointments, schedules, accounts, prices and payments: who, when, old and new value, reason if any. | all | BRQ-21 · BR-ACC-04 | R1 | Must |
+| FR-AUD-02 | Let the Receptionist Admin and the Owner view and filter the audit trail; nobody can change or delete it. | — | BRQ-21 | R1 | Must |
+| FR-DPR-01 | Record consent in two steps: verbal consent at booking (date, channel, user), then the signed paper form at the first visit (date, user); print the form in Arabic or English; remind reception at check-in while it is unsigned. | UC-05, UC-08 | BRQ-22 · BR-ACC-05 | R1 | Must |
+| FR-DPR-02 | Store no medical or clinical notes; free-text fields are limited to booking and payment reasons. | — | BRQ-22 · BR-ACC-03 | R1 | Must |
+| FR-DPR-03 | Export a patient's data, correct it, and anonymize the patient on request. | UC-11 | BRQ-22 · BR-ACC-05 | R1 | Must |
+| FR-DPR-04 | Anonymize patients whose last visit is more than 10 years ago, monthly. | UC-12 | BRQ-22 · BR-ACC-11 | R1 | Must |
+| FR-DPR-05 | Log who viewed or exported patient lists and reports. | — | BRQ-22 · BR-ACC-05 | R1 | Should |
+
+### 5.8 Go-live — `FR-MIG`
+
+| ID | Requirement | BRQ | Rel. | Priority |
+|---|---|---|---|---|
+| FR-MIG-01 | Allow schedules, doctors and accounts to be set up, and future paper appointments to be entered through normal booking, before the go-live date; report any that conflict with a schedule. | BRQ-25 | R1 | Must |
+| FR-MIG-02 | Allow the price list to be entered before R2 goes live. | BRQ-11 · D-03 | R2 | Must |
+
+## 6. Conceptual data model
+
+### 6.1 Entities and relationships
+
+```mermaid
+erDiagram
+  BRANCH ||--o{ USER : employs
+  BRANCH ||--o{ DOCTOR : has
+  FIELD ||--o{ DOCTOR : "specialty of"
+  USER |o--o| DOCTOR : "account of"
+  DOCTOR ||--o{ WEEKLY_SHIFT : works
+  DOCTOR ||--o{ UNAVAILABILITY : has
+  PATIENT ||--o{ APPOINTMENT : books
+  PATIENT ||--o{ CONSENT : gives
+  DOCTOR ||--o{ APPOINTMENT : sees
+  VISIT_TYPE ||--o{ APPOINTMENT : "type of"
+  APPOINTMENT ||--o{ CHARGE : "billed as"
+  PRICE_ITEM ||--o{ CHARGE : "priced from"
+  CHARGE ||--o{ DISCOUNT : reduced_by
+  INSURANCE_COMPANY ||--o{ APPOINTMENT : covers
+  INSURANCE_COMPANY ||--o{ COVERAGE_RATE : "has"
+  DOCTOR ||--o{ SHARE_RATE : "earns"
+  APPOINTMENT ||--o{ PAYMENT : "paid by"
+  APPOINTMENT ||--o{ BALANCE : "creates"
+  APPOINTMENT ||--o{ BALANCE : "is due at"
+  BRANCH ||--o{ DAY_CLOSE : closes
+  USER ||--o{ AUDIT_ENTRY : makes
+```
+
+| Entity | Meaning | Key attributes | Release |
+|---|---|---|---|
+| BRANCH | A clinic location | name, address | R1 |
+| FIELD | Medical specialty | name (AR / EN) | R1 |
+| USER | A person who signs in | name, email, role, branch, language, active | R1 |
+| DOCTOR | A doctor | name, field, branch, linked user | R1 |
+| WEEKLY_SHIFT | Repeating working time | weekday, start, end, break start, valid from / to | R1 |
+| UNAVAILABILITY | Lateness, absence, leaving early, leave, reduced week | type, from, to, reason | R1 |
+| VISIT_TYPE | New, Follow-up, Procedure | default duration | R1 |
+| PATIENT | A patient | name, phone, insured flag, anonymized flag | R1 |
+| CONSENT | Data-protection consent | verbal: date, channel, user · form: signed date, user | R1 |
+| APPOINTMENT | A booking and its visit | patient, doctor, visit type, start, duration, status, booked price, reason (cancel / move) | R1 |
+| DAY_CLOSE | End-of-day review result | branch, date, closed by, time | R1 |
+| AUDIT_ENTRY | One recorded change | user, time, entity, old / new value, reason | R1 |
+| PRICE_ITEM | A price | field × visit type or procedure, amount, effective from | R2 |
+| CHARGE | Visit fee or extra service on an appointment | price item, amount, type | R2 |
+| DISCOUNT | A discount on a charge | type, %, reason, order | R2 |
+| INSURANCE_COMPANY | An insurer | name, active | R2 |
+| COVERAGE_RATE | An insurer's coverage % | %, effective from (set by Owner) | R2 |
+| SHARE_RATE | A doctor's share % | %, effective from (set by Owner) | R2 |
+| PAYMENT | Money received or refunded (all money fields in whole piasters, §4) | receipt number, amount, method, kind (payment / refund / correction), user, time, reason | R2 |
+| BALANCE | Amount still owed from a split | origin appointment, due appointment, amount, status (open / paid / bad debt) | R2 |
+
+### 6.2 Appointment status
+
+```mermaid
+stateDiagram-v2
+  [*] --> Booked
+  Booked --> Booked: rescheduled / moved to another doctor
+  Booked --> Cancelled
+  Booked --> Arrived: check-in
+  Booked --> NoShow: end-of-day review
+  Arrived --> Completed: doctor, or receptionist at end-of-day review
+  Completed --> Arrived: undo by Receptionist Admin, with reason
+  Arrived --> Cancelled: left without being seen (fee refunded)
+  Cancelled --> [*]
+  NoShow --> [*]
+  Completed --> [*]
+```
+
+## 7. Non-functional requirements
+
+Each target is measurable; the **Test** column says how it is verified.
+
+| ID | Area | Requirement | Target | Test | Rel. |
+|---|---|---|---|---|---|
+| NFR-PRF-01 | Performance | Patient search and free-slot search | ≤ 1 s for 95% of requests | Load test with 10 concurrent users per branch and 2 years of data | R1 |
+| NFR-PRF-02 | Performance | Saving a booking, check-in or payment | ≤ 2 s for 95% of requests | Same load test | R1 |
+| NFR-PRF-03 | Performance | Daily report / monthly report | ≤ 5 s / ≤ 10 s | Same load test | R2 |
+| NFR-CON-01 | Concurrency | No double booking when two users save the same slot at the same moment | 0 double bookings in 1,000 simultaneous attempts; exactly one succeeds each time | Automated concurrency test | R1 |
+| NFR-CON-02 | Concurrency | Changes visible to other users | ≤ 5 s | Two-browser test | R1 |
+| NFR-AVL-01 | Availability | System available during clinic opening hours | ≥ 99.5% per month (about 1 hour downtime) | Uptime monitoring | R1 |
+| NFR-AVL-02 | Availability | Paper fallback during internet outages: the day's appointment list per doctor, with patient phones, can be printed | Printed each morning | Manual check | R1 |
+| NFR-REC-01 | Recovery | Data loss after a failure (RPO) | ≤ 1 hour | Restore test | R1 |
+| NFR-REC-02 | Recovery | Time to restore service (RTO) | ≤ 4 hours | Restore test every 3 months | R1 |
+| NFR-SEC-01 | Security | All traffic encrypted | HTTPS only, TLS 1.2 or higher | Security scan | R1 |
+| NFR-SEC-02 | Security | Passwords | ≥ 10 characters; stored with a strong one-way hash | Code review | R1 |
+| NFR-SEC-03 | Security | Repeated failed sign-ins | Locked 15 minutes after 5 failures | Test | R1 |
+| NFR-SEC-04 | Security | Idle sessions | Signed out after 30 minutes idle | Test | R1 |
+| NFR-SEC-05 | Security | Earnings PIN | 4–6 digits, hashed; asked again after 5 minutes idle; locked after 5 wrong tries | Test | R2 |
+| NFR-SEC-06 | Security | Permissions checked on the server, not only hidden in the screen | 100% of actions in §2.2 | Automated permission tests per role | R1 |
+| NFR-PRV-01 | Privacy | Data encrypted at rest, including backups | All stored data | Hosting configuration review | R1 |
+| NFR-PRV-02 | Privacy | Hosting outside Egypt only under the PDPC permit (D-01) | Permit on file before go-live | Owner confirmation | R1 |
+| NFR-PRV-03 | Privacy | Data breach | Affected patients identified within 24 h, so the owner can notify the PDPC within 72 h | Breach drill once a year | R1 |
+| NFR-PRV-04 | Privacy | Retention | Anonymized ≤ 1 month after reaching 10 years | Automated test with dated data | R1 |
+| NFR-AUD-01 | Audit | Audit trail cannot be changed or deleted, and is kept 10 years | No update / delete possible for any role | Permission test | R1 |
+| NFR-USE-01 | Usability | A new receptionist books correctly after training | ≤ 1 day (BO-06) | Observed with the next new receptionist | R1 |
+| NFR-USE-02 | Usability | Booking a returning patient | ≤ 60 seconds, ≤ 5 steps | Timed test with receptionists | R1 |
+| NFR-USE-03 | Usability | Every screen, message, report and export in Arabic (right-to-left) and English | 100% of texts | Review in both languages | R1 |
+| NFR-USE-04 | Usability | Readable on all devices used | Reception from 1366 × 768; doctor screens (daily list, complete visit, my earnings) also on phones from 360 px wide | Test | R1 |
+| NFR-CMP-01 | Compatibility | Browsers | Current and previous version of Chrome and Edge; on phones, Chrome (Android) and Safari (iPhone) | Test | R1 |
+| NFR-PRN-01 | Printing | Receipts and consent forms | Print correctly in Arabic and English: receipts on the 80 mm receipt printer at reception; consent forms on A4 | Test | R2 |
+| NFR-SCL-01 | Scalability | Growth without redesign | 5 branches, 25 doctors, 60 users, 300 appointments / day / branch with NFR-PRF targets met | Load test | R1 |
+| NFR-LOC-01 | Localization | Formats | Dates dd/mm/yyyy, 24-hour or 12-hour by language, EGP shown with 2 decimals, Africa/Cairo time | Review | R1 |
+| NFR-ACC-01 | Accuracy | Money calculations | Stored as integer piasters; 0 rounding differences between receipts, daily report and monthly reports for the same visits | Automated tests with the §4 examples | R2 |
+
+## 8. Glossary
+
+| Term | Meaning |
+|---|---|
+| **Anonymize** | Remove a patient's name and phone so they cannot be identified; visit and payment numbers stay for reports. |
+| **Apology discount** | A discount given because the clinic caused a problem, e.g. the doctor was absent (BR-DSC-05). |
+| **Appointment** | A booking of one patient with one doctor at a date, time and duration. After check-in it is also called a **visit**. |
+| **Audit trail** | The permanent record of who changed what and when. |
+| **Bad debt** | An outstanding balance unpaid after 1 year, recorded as not expected to be collected (BR-PAY-13). |
+| **Baselined** | A document approved by the sponsor; changed only through a change request. |
+| **Break** | The fixed 30-minute pause in the middle of each shift; no bookings allowed. |
+| **Check-in** | Reception confirms the patient has arrived; status becomes Arrived. |
+| **Coverage** | The percentage of the price paid by the insurance company (e.g. 80%), set per company by the owner. |
+| **Day close** | The end of the end-of-day review, done by the Receptionist Admin. |
+| **Earnings PIN** | A short code, known only to the doctor, needed to open their earnings page. |
+| **End-of-day review** | Daily check of all appointments: complete forgotten visits, mark no-shows, second check by the Receptionist Admin. |
+| **Extra charges** | Services or procedures charged after the visit, from the doctor's list. |
+| **Field** | Medical specialty, e.g. Internal Medicine, Orthopedics, Dentistry. |
+| **Insurance discount** | Fixed 30% off the price for insured patients, applied before coverage (BR-INS-04). |
+| **No-show** | A patient who did not come; set at the end-of-day review. |
+| **Outstanding balance** | The unpaid part of a split payment, due at the next booked appointment. |
+| **PDPL / PDPC** | Egypt's Personal Data Protection Law No. 151 of 2020 / the Personal Data Protection Center that enforces it. |
+| **Receptionist Admin** | A receptionist who also manages settings: accounts, schedules, leave, price list. |
+| **Release (R1, R2)** | A version of the system handed to users. R1 = scheduling, R2 = payments and reporting. |
+| **Shift** | A continuous working period of a doctor on a weekday. |
+| **Slot** | A free time period in a doctor's schedule long enough for the visit type. |
+| **Split payment** | Paying extra charges partly now (≥ 50%) and the rest at the next appointment. |
+| **Unavailability** | Time a doctor cannot see patients: lateness, absence, leaving early, leave. |
+| **Receipt** | Printed proof of a payment or refund, given to the patient. |
+| **Share %** | The percentage of the amount received for a visit that goes to the doctor; set per doctor by the owner (now 20%). |
+| **Visit fee** | The price of the visit type, paid in full at check-in. |
+| **Visit type** | New, Follow-up or Procedure; sets the default duration and price. |
+| **Walk-in** | A patient who comes without an appointment and is booked on the spot. |
+
+## 9. Open questions and assumptions
+
+### 9.1 Answered (2026-12-05)
+
+| # | Question | Answer |
+|---|---|---|
+| Q1 | Devices for doctors | Computer in each room (main), also their own phone → NFR-USE-04, NFR-CMP-01 |
+| Q2 | Receipts | Printed receipt → FR-PAY-12 |
+| Q3 | Consent for WhatsApp / phone bookings | Verbal consent ticked at booking, signed form at first visit → FR-DPR-01 |
+| Q4 | Doctor's share % | 20% now; owner sets it per doctor, with an effective date → FR-PAY-13 |
+| Q5 | Earnings PIN reset | Only the doctor, with password and email code → UC-20 |
+| Q6 | Insurance and discounts on extra charges | Yes, same calculation → UC-15 |
+| Q7 | Internet outage | No offline mode in this project; staff use paper until the internet is back → NFR-AVL-02 |
+| Q8 | Bad debt after 1 year | Accountant is notified and must confirm → FR-PAY-08 |
+| Q9 | Patient leaves without being seen | Cancelled with a reason; fee refunded → UC-10, UC-17 |
+| Q10 | Who creates Receptionist Admin and Accountant accounts | The owner → FR-USR-03 |
+| Q11 | Insurance coverage % | Kept per company, set by the owner, applied automatically → FR-PAY-14 |
+
+Q4, Q9, Q10 and Q11 change approved documents; they are handled in a change request (see revision history).
+
+### 9.2 Answered later (2026-12-05)
+
+| # | Question | Answer |
+|---|---|---|
+| Q12 | What the doctor sees in "My earnings" | Number of visits and own share only → UC-20, FR-RPT-06 |
+| Q13 | Receipt printer | 80 mm receipt printer → NFR-PRN-01 |
+| Q14 | Undoing "Completed" | The doctor cannot undo; only the Receptionist Admin, at any time, with a reason → UC-09, FR-ATT-04 |
+
+### 9.3 Small assumptions — confirmed (2026-12-05)
+
+| # | Point | Answer |
+|---|---|---|
+| Q15 | Part-paid balance | The rest stays due at the next booked appointment → UC-16 |
+| Q16 | Price of extra charges | Price list valid on the visit day → UC-13 |
+| Q17 | Money and rounding | Stored as whole piasters (minor units), rounded to the nearest piaster when a percentage is applied → §4, NFR-ACC-01 |
+
+No open questions remain.
+
+## 10. Traceability
+
+| BRQ | Use cases | Functional requirements |
+|---|---|---|
+| BRQ-01 | UC-02, 03 | FR-SCH-01 … 03 |
+| BRQ-02 | UC-04 | FR-SCH-04, 05 |
+| BRQ-03 | UC-05 | FR-SCH-07, FR-BKG-06 |
+| BRQ-04 | UC-05 | FR-BKG-03, 04, NFR-CON-01 |
+| BRQ-05 | UC-05 … 07 | FR-BKG-05, NFR-CON-02 |
+| BRQ-06 | UC-05 | FR-BKG-01, 02 |
+| BRQ-07 | UC-05 … 07 | FR-BKG-07, 08 |
+| BRQ-08 | UC-04, 06 | FR-SCH-06, FR-BKG-09 |
+| BRQ-09 | UC-08, 09 | FR-ATT-01 … 04 |
+| BRQ-10 | UC-10 | FR-ATT-05 … 07 |
+| BRQ-11 | UC-13 | FR-PAY-01, 02, FR-MIG-02 |
+| BRQ-12 | UC-14, 15 | FR-PAY-04, 05, 12, NFR-PRN-01 |
+| BRQ-13 | UC-15, 16 | FR-PAY-06 … 08, FR-BKG-10, FR-RPT-04 |
+| BRQ-14 | UC-14 | FR-PAY-03, 11 |
+| BRQ-15 | UC-14, 19, 21 | FR-PAY-03, 09, 14, FR-RPT-05 |
+| BRQ-16 | UC-17 | FR-PAY-10 |
+| BRQ-17 | UC-18 | FR-RPT-01 |
+| BRQ-18 | UC-19, 21 | FR-PAY-13, FR-RPT-02, 03 |
+| BRQ-19 | UC-20 | FR-USR-05, FR-RPT-06, NFR-SEC-05 |
+| BRQ-20 | UC-01, 02 | FR-USR-01 … 03, NFR-SEC-01 … 06 |
+| BRQ-21 | all | FR-AUD-01, 02, NFR-AUD-01 |
+| BRQ-22 | UC-11, 12 | FR-DPR-01 … 05, NFR-PRV-01 … 04 |
+| BRQ-23 | UC-02 | FR-SCH-01, NFR-SCL-01 |
+| BRQ-24 | — | NFR-USE-01, 02, 04 |
+| BRQ-25 | — | FR-MIG-01 |
+| BRQ-26 | UC-01 | FR-USR-04, NFR-USE-03, NFR-LOC-01 |
+
+## 11. Approval
+
+| Role | Name | Decision | Date |
+|---|---|---|---|
+| Sponsor — Clinic Owner (SH-01) | Clinic owner | ✅ [Approved](https://github.com/AmrUIWizard/clinic-system/issues/7#issuecomment-7443003263) | 2026-12-05 |
+
+Consulted before approval: receptionists, doctors, accountant, designer, development team.
+
+## Revision history
+
+| Version | Date | Change | Source | Approved by |
+|---|---|---|---|---|
+| 0.1 | 2026-12-05 | Initial SRS: use cases, functional requirements, calculation rules, conceptual data model, NFRs, glossary | #7 | — |
+| 0.2 | 2026-12-05 | Answers Q1–Q11: doctors on room computer or phone, printed receipts, two-step consent, share % and insurer coverage set by the owner (UC-21), PIN reset by doctor, paper fallback instead of offline, bad debt confirmed by accountant, refund when patient leaves unseen | #7 | — |
+| 0.3 | 2026-12-05 | Q12–Q14: doctor sees own share only; 80 mm receipt printer; only the Receptionist Admin can undo "Completed" | #7 | — |
+| 0.4 | 2026-12-05 | Q15–Q17 confirmed: part-paid balance, visit-day price for extras, money stored as whole piasters (NFR-ACC-01) | #7 | — |
+| 1.0 | 2026-12-05 | Baselined: approved by the sponsor | #7 | Clinic owner |

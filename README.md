@@ -2,7 +2,7 @@
 
 > Replacing paper-and-phone appointment handling with a single digital source of truth for doctor schedules, appointments, visits and payments.
 
-**Status:** 🟡 Phase 1 — Analysis
+**Status:** 🟡 Phase 2 — UX
 
 ---
 
@@ -46,7 +46,7 @@ Documents are added phase by phase. ✅ = baselined · 📝 = draft / working do
 | 1 · Analysis | [AS-IS](docs/product/analysis/01-as-is-processes.md) / [TO-BE](docs/product/analysis/02-to-be-processes.md) Process Models | BA | ✅ v1.0 |
 | 1 · Analysis | [Business Rules Catalog](docs/product/analysis/03-business-rules-catalog.md) | BA | ✅ v1.2 |
 | 1 · Analysis | [Business Requirements Document (BRD)](docs/product/analysis/04-business-requirements.md) | BA | ✅ v1.1 |
-| 1 · Analysis | Software Requirements Specification (SRS) | BA | ⏳ |
+| 1 · Analysis | [Software Requirements Specification (SRS)](docs/product/analysis/05-software-requirements.md) | BA | ✅ v1.0 |
 | 2 · UX | User Journeys & Wireframes | Designer | ⏳ |
 | 3 · Design | Technical Design Doc | Tech Lead | ⏳ |
 | 3 · Design | Architecture Decision Records | Engineers | ⏳ |
@@ -106,8 +106,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for commit, branch, issue and pull reques
 | Milestone | Goal | Status |
 |---|---|---|
 | M0 · Discovery | Validate problem, stakeholders, priorities | ✅ Done |
-| M1 · Analysis | Processes, business rules, BRD, SRS | 🟡 In progress |
-| M2 · UX | Journeys, wireframes, prototype | ⏳ |
+| M1 · Analysis | Processes, business rules, BRD, SRS | ✅ Done |
+| M2 · UX | Journeys, wireframes, prototype | 🟡 Next |
 | M3 · Design | Technical design, ADRs | ⏳ |
 | M4 · Backlog Ready | Stories, MVP slice, release plan | ⏳ |
 | R1 · MVP | Scheduling release | ⏳ |

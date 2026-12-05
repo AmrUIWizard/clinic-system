@@ -18,7 +18,7 @@
 | 02 | [TO-BE Process Models](02-to-be-processes.md) | How will it work **with the system**? | #4 | ✅ Baselined v1.0 |
 | 03 | [Business Rules Catalog](03-business-rules-catalog.md) | Which **policies** must always hold? | #5 | ✅ Baselined v1.2 |
 | 04 | [Business Requirements Document (BRD)](04-business-requirements.md) | What does the **business** need, and why? | #6 | ✅ Baselined v1.1 |
-| 05 | Software Requirements Specification (SRS) | What exactly must the **software** do? | #7 | ⏳ |
+| 05 | [Software Requirements Specification (SRS)](05-software-requirements.md) | What exactly must the **software** do? | #7 | ✅ Baselined v1.0 |
 
 ## 2. How the documents fit together
 
@@ -99,6 +99,9 @@ Every process and business rule is tagged with the release it belongs to.
 | `P-xx` | Process | AS-IS / TO-BE process models |
 | `BR-<area>-xx` | Business rule | Business Rules Catalog |
 | `BRQ-xx` | Business requirement | BRD |
+| `UC-xx` | Use case | SRS |
+| `FR-<area>-xx` | Functional requirement | SRS |
+| `NFR-<area>-xx` | Non-functional requirement | SRS |
 | `PP-xx` | Pain point | Problem Statement §3 |
 | `F-xx` | Interview finding | Interview notes index |
 | `CBR-xx` | Candidate rule from interviews | Interview notes index |
