@@ -3,9 +3,10 @@
 | | |
 |---|---|
 | **Phase** | 1 · Analysis |
-| **Version** | 0.4 (Draft) |
+| **Version** | 1.0 (Baselined) |
 | **Author** | Business Analyst |
 | **Approver** | Clinic Owner (Sponsor) |
+| **Status** | Approved — changes now require a Change request issue |
 | **Related issue** | #7 |
 | **Based on** | [BRD](04-business-requirements.md) v1.1 · [Business Rules Catalog](03-business-rules-catalog.md) v1.2 · [TO-BE Process Models](02-to-be-processes.md) v1.0 |
 
@@ -902,7 +903,7 @@ No open questions remain.
 
 | Role | Name | Decision | Date |
 |---|---|---|---|
-| Sponsor — Clinic Owner (SH-01) | | ⏳ Pending | |
+| Sponsor — Clinic Owner (SH-01) | Clinic owner | ✅ [Approved](https://github.com/AmrUIWizard/clinic-system/issues/7#issuecomment-7443003263) | 2026-12-05 |
 
 Consulted before approval: receptionists, doctors, accountant, designer, development team.
 
@@ -914,3 +915,4 @@ Consulted before approval: receptionists, doctors, accountant, designer, develop
 | 0.2 | 2026-12-05 | Answers Q1–Q11: doctors on room computer or phone, printed receipts, two-step consent, share % and insurer coverage set by the owner (UC-21), PIN reset by doctor, paper fallback instead of offline, bad debt confirmed by accountant, refund when patient leaves unseen | #7 | — |
 | 0.3 | 2026-12-05 | Q12–Q14: doctor sees own share only; 80 mm receipt printer; only the Receptionist Admin can undo "Completed" | #7 | — |
 | 0.4 | 2026-12-05 | Q15–Q17 confirmed: part-paid balance, visit-day price for extras, money stored as whole piasters (NFR-ACC-01) | #7 | — |
+| 1.0 | 2026-12-05 | Baselined: approved by the sponsor | #7 | Clinic owner |
