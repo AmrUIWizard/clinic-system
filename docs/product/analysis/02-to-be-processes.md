@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Phase** | 1 · Analysis |
-| **Version** | 0.2 (Draft) |
+| **Version** | 0.3 (Draft) |
 | **Author** | Business Analyst |
 | **Related issue** | #4 |
-| **Based on** | [AS-IS Process Models](01-as-is-processes.md) v0.2 · [Business Rules Catalog](03-business-rules-catalog.md) v0.2 |
+| **Based on** | [AS-IS Process Models](01-as-is-processes.md) v0.2 · [Business Rules Catalog](03-business-rules-catalog.md) v0.6 |
 
 [← Back to Analysis](README.md) · [How to read these models](README.md#3-how-to-read-the-process-models)
 
@@ -36,7 +36,7 @@ How the clinic will work **with the system**. 🟩 Green steps are done by the s
 | **Accountant** | Payments, outstanding balances, daily and monthly reports | R2 |
 | **Owner** | Reports | R2 |
 
-Each doctor sees only their own earnings ([#18](https://github.com/AmrUIWizard/clinic-system/issues/18)). Whether a nurse using the doctor's account may see them is still open (BR-ACC-10).
+Each doctor sees only their own earnings ([#18](https://github.com/AmrUIWizard/clinic-system/issues/18)). A nurse using the doctor's account cannot open them: the earnings page needs the doctor's earnings PIN (BR-ACC-10).
 
 ### Appointment status
 
@@ -96,10 +96,10 @@ flowchart LR
 
 | Step | Actor | Description | What changes vs. AS-IS | Rules |
 |---|---|---|---|---|
-| B | Receptionist | Finds a returning patient by phone number, or creates a new patient | Patient data entered once and reused | BR-BKG-01 |
+| B | Receptionist | Finds a returning patient by phone number and name (a phone may be shared), or creates a new patient | Patient data entered once and reused | BR-BKG-01, BR-BKG-08 |
 | C | Receptionist | Selects a field (any doctor) or a specific doctor, and the visit type | — | BR-BKG-02, BR-VIS-01 |
-| D | System | Shows only slots that fit the doctor's schedule, break, leave and existing bookings, sized by visit type | Replaces checking the paper sheet — no hidden bookings | BR-SCH-03, BR-SCH-04, BR-VIS-02 |
-| F–G | Receptionist, System | On save, the system checks the slot again | **Two receptionists can't book the same slot** — fixes PP-01 | BR-SCH-04 |
+| D | System | Shows only slots that fit the doctor's schedule, break, leave and existing bookings, sized by visit type; no limit on how far ahead | Replaces checking the paper sheet — no hidden bookings | BR-SCH-03, BR-SCH-04, BR-VIS-02, BR-SCH-08 |
+| F–G | Receptionist, System | On save, the system checks the slot again; no one can override a conflict | **Two receptionists can't book the same slot** — fixes PP-01 | BR-SCH-04, BR-OVR-01 |
 | H | System | Saves the booking and shows it to everyone | Nothing to forget to write down — fixes PP-05 | — |
 
 **Walk-ins** use the same flow; the system shows today's free slots first (BR-BKG-03).
@@ -151,7 +151,7 @@ flowchart LR
 |---|---|---|---|---|
 | B | Receptionist Admin | Agrees the schedule with the doctor; for a new doctor, creates the doctor's account with their email | Only the admin can change settings | BR-ACC-06, BR-ACC-07 |
 | C | Receptionist Admin | Enters the weekly schedule once, then only changes and leave | Changes no longer kept in memory — fixes PP-02, PP-05 | BR-SCH-01, BR-SCH-02, BR-SCH-06 |
-| V | System | Checks the doctor is scheduled at least 8 hours per week | Minimum enforced, not remembered | BR-SCH-07 |
+| V | System | Checks the doctor is scheduled at least 8 hours per week; an exception for one week needs a written reason | Minimum enforced, not remembered | BR-SCH-07, BR-OVR-03 |
 | S | System | Repeats the weekly schedule automatically | No weekly rewriting | BR-SCH-01 |
 | D–E | System | Checks whether the change affects existing bookings | Conflicts found immediately instead of on the day | BR-SCH-05 |
 
@@ -211,7 +211,7 @@ flowchart LR
 | F–H | System, Patient, Receptionist | Suggests free doctors in the same field; moves the patient after approval | No manual checking of other doctors' sheets | BR-BKG-05 |
 | J–K | System, Receptionist | Suggests the earliest free slots and reschedules | — | BR-BKG-04 |
 
-An apology discount for the rescheduled visit is applied at payment (P-06, R2) — BR-DSC-05.
+An apology discount for the rescheduled visit is applied at payment (P-06, R2) — BR-DSC-05. If the patient already paid the visit fee, it is refunded (BR-PAY-12).
 
 ---
 
@@ -251,7 +251,7 @@ flowchart LR
 | Step | Actor | Description | What changes vs. AS-IS | Rules |
 |---|---|---|---|---|
 | B | Receptionist | Searches by name or phone | No scanning the sheet | — |
-| F | System | Marks the appointment Cancelled and frees the slot; history kept; no fee | Freed slot visible to both receptionists at once | BR-BKG-06, BR-ACC-04 |
+| F | System | Marks the appointment Cancelled and frees the slot; history kept; no fee. Blocked if an outstanding balance is due at this appointment — reschedule instead, and the balance moves with it | Freed slot visible to both receptionists at once | BR-BKG-06, BR-PAY-10, BR-PAY-07, BR-ACC-04 |
 | G | System | Moves the appointment and frees the old slot | Same validation as P-01 | BR-SCH-03, BR-SCH-04 |
 
 ---
@@ -310,9 +310,9 @@ flowchart LR
 | L–LR | Receptionist | A very late patient (e.g. 1 hour) is rescheduled to the earliest free slot; lateness judged by reception | Free slots suggested by the system | BR-ATT-03 |
 | B–D | Receptionist, System | Checks the patient in; status becomes **Arrived** and the patient appears in the doctor's daily list | Attendance recorded automatically — fixes PP-03 | BR-ATT-01 |
 | G–E | Doctor, System | The doctor — or the nurse on the doctor's account — marks the previous visit completed; reception sees the doctor is free | Replaces walking to reception; no separate nurse role | BR-ACC-08 |
-| R–O | Receptionist, System | At end of day the system lists appointments not checked in; reception marks them No-show | No manual review of the whole sheet | BR-ATT-02 |
+| R–O | Receptionist, System | At end of day the system lists appointments not checked in; reception marks them No-show. Late arrivals are checked in before this, so a No-show is final and has no penalty | No manual review of the whole sheet | BR-ATT-02, BR-ATT-04, BR-ATT-05 |
 
-> ⚠️ **Note:** a nurse using the doctor's account means the audit trail records the doctor for the nurse's actions, and the nurse sees whatever the doctor can see (relevant to #18). Accepted by the owner for now; revisit if a nurse role is needed later.
+> ⚠️ **Note:** a nurse using the doctor's account means the audit trail records the doctor for the nurse's actions, and the nurse sees whatever the doctor can see, except earnings, which need the doctor's PIN (BR-ACC-10). Accepted by the owner for now; revisit if a nurse role is needed later.
 
 ---
 
@@ -370,13 +370,13 @@ flowchart LR
 
 | Step | Actor | Description | What changes vs. AS-IS | Rules |
 |---|---|---|---|---|
-| B | Receptionist | Enters insurance company if insured; applies a discount with a mandatory reason | Discounts and reasons recorded, not on loose paper | BR-INS-01, BR-DSC-02 … 05 |
-| C | System | Calculates the visit fee from the price list, minus discount and insurer's share | No manual price lookup | BR-PAY-01, BR-INS-02, BR-DSC-03 |
+| B | Receptionist | Enters insurance company if insured (30% insurance discount applied automatically); applies any other discount with a mandatory reason — discounts may be combined, each applied in turn, max 50% each | Discounts and reasons recorded, not on loose paper | BR-INS-01, BR-INS-04, BR-DSC-02 … 08, BR-OVR-02 |
+| C | System | Calculates the visit fee from the price on the booking date: insurance discount first, then insurer's share, then any extra discount on the patient's share | No manual price lookup | BR-PAY-01, BR-PAY-11, BR-INS-02, BR-INS-04, BR-INS-05 |
 | D | Receptionist | Records the visit fee — paid in full | Revenue known in real time — fixes PP-04 | BR-PAY-03, BR-PAY-05 |
 | E | System | Shows any balance still owed from earlier visits | Outstanding balances visible at every visit — fixes PP-06 | BR-PAY-07 |
 | G–H | Receptionist, System | Reception enters the services from the doctor's list; system calculates extras | — | BR-PAY-02, BR-PAY-04 |
 | N–J | Receptionist, System | A split is allowed only for extras, only with a booked next appointment, and only if ≥ 50% is paid | Rules enforced, not remembered | BR-PAY-06, BR-PAY-09 |
-| L | System | Stores the payment; the remaining amount is due at the booked next appointment | — | BR-PAY-07 |
+| L | System | Stores the payment; the remaining amount is due at the booked next appointment, within 1 year at most, after which it is recorded as bad debt. Only the Receptionist Admin can correct or cancel a saved payment | — | BR-PAY-07, BR-PAY-13, BR-OVR-04 |
 
 ---
 
@@ -415,7 +415,7 @@ flowchart LR
 |---|---|---|---|---|
 | B | System | Builds the daily report from recorded payments | Replaces the hand-written list — fixes PP-04 | BR-PAY-08 |
 | C–E | Receptionist, Accountant | Count cash against the system's cash total and hand over | Differences visible immediately | BR-PAY-08 |
-| G | System | Monthly report per doctor (for the ~20% share) and for the owner | Owner and accountant see figures any time — fixes PP-03 | BR-CMP-01, BR-ACC-01, BR-ACC-02 ❓ |
+| G | System | Monthly report per doctor (~20% share of the final amount received) and for the owner | Owner and accountant see figures any time — fixes PP-03 | BR-CMP-01, BR-CMP-04, BR-ACC-01, BR-ACC-02 |
 | H | Accountant | Follows up insurers manually, using the system's list of insured visits | Still manual by decision (#19) | BR-INS-03 |
 
 ---
@@ -449,3 +449,4 @@ flowchart LR
 |---|---|---|---|---|
 | 0.1 | 2026-12-04 | Initial TO-BE models P-01 … P-07, appointment statuses, pain-point mapping | #4 | — |
 | 0.2 | 2026-12-05 | User roles; Receptionist Admin and 8-hour minimum in P-02; P-04 confirmed; P-05 doctor-completed visits, late patients and end-of-day no-shows; split payment requires booked next appointment | Follow-up answers 2026-12-05 | — |
+| 0.3 | 2026-12-05 | Synced with Business Rules Catalog v0.5: nurse earnings PIN, overrides, booking horizon, shared phone numbers, refunds, booked price, balance blocks cancellation, insurance discount order, final no-shows | #5 | — |
