@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Phase** | 1 · Analysis |
-| **Version** | 0.3 (Draft) |
+| **Version** | 0.4 (Draft) |
 | **Author** | Business Analyst |
 | **Approver** | Clinic Owner (Sponsor) |
 | **Related issue** | #7 |
@@ -39,7 +39,7 @@ Out of scope: see [BRD §4.2](04-business-requirements.md#42-out-of-scope).
 | Non-functional requirement | `NFR-<area>-xx` — a quality with a measurable target | NFR-PRF-01 |
 | Business requirement | `BRQ-xx` — from the BRD | BRQ-04 |
 | Business rule | `BR-<area>-xx` — from the catalog | BR-SCH-04 |
-| 🟡 Assumption | Filled in by the BA; must be confirmed (see §9) | — |
+| 🟡 Assumption | Filled in by the BA; must be confirmed (see §9). None left in this version | — |
 
 **Priority** (MoSCoW): **Must** = the release fails without it · **Should** = important, release still works · **Could** = nice to have.
 
@@ -420,7 +420,7 @@ The Receptionist Admin can also do everything a Receptionist does.
 1. The admin sets a price for each **field × visit type**, and for each **procedure** (BR-PAY-01, 02).
 2. The admin sets the effective date; the system keeps old prices.
 
-**Business effect:** each appointment keeps the visit price valid **on its booking date** (BR-PAY-11). Extra charges use the price valid on the visit date 🟡.
+**Business effect:** each appointment keeps the visit price valid **on its booking date** (BR-PAY-11). Extra charges use the price valid on the visit date.
 
 #### UC-14 Take the visit fee at check-in
 
@@ -477,7 +477,7 @@ The Receptionist Admin can also do everything a Receptionist does.
 2. The receptionist records the payment; the balance is reduced or cleared; the system prints a receipt.
 
 **Alternate flows**
-- **A1 Partial payment of the balance:** the remainder stays due at the next booked appointment 🟡.
+- **A1 Partial payment of the balance:** the remainder stays due at the next booked appointment.
 - **A2 Unpaid after 1 year:** the system notifies the accountant, who must confirm it as **bad debt** (BR-PAY-13).
 
 #### UC-17 Refund or correct a payment
@@ -557,7 +557,7 @@ Reports: FR-RPT-01 … 06.
 
 ## 4. Calculation rules
 
-All amounts in EGP, rounded to 2 decimals at each step 🟡.
+All amounts are in EGP and **stored as whole piasters** (minor units: 1 EGP = 100 piasters, so 20.00 EGP is stored as `2000`), never as decimal numbers. When a percentage gives a fraction of a piaster, it is rounded to the nearest piaster (half up) at that step. *Example: 30% of 3.33 EGP = 99.9 piasters → 100 piasters.* Amounts are shown with 2 decimals.
 
 ### 4.1 Patient not insured
 
@@ -739,7 +739,7 @@ erDiagram
 | INSURANCE_COMPANY | An insurer | name, active | R2 |
 | COVERAGE_RATE | An insurer's coverage % | %, effective from (set by Owner) | R2 |
 | SHARE_RATE | A doctor's share % | %, effective from (set by Owner) | R2 |
-| PAYMENT | Money received or refunded | receipt number, amount, method, kind (payment / refund / correction), user, time, reason | R2 |
+| PAYMENT | Money received or refunded (all money fields in whole piasters, §4) | receipt number, amount, method, kind (payment / refund / correction), user, time, reason | R2 |
 | BALANCE | Amount still owed from a split | origin appointment, due appointment, amount, status (open / paid / bad debt) | R2 |
 
 ### 6.2 Appointment status
@@ -792,7 +792,8 @@ Each target is measurable; the **Test** column says how it is verified.
 | NFR-CMP-01 | Compatibility | Browsers | Current and previous version of Chrome and Edge; on phones, Chrome (Android) and Safari (iPhone) | Test | R1 |
 | NFR-PRN-01 | Printing | Receipts and consent forms | Print correctly in Arabic and English: receipts on the 80 mm receipt printer at reception; consent forms on A4 | Test | R2 |
 | NFR-SCL-01 | Scalability | Growth without redesign | 5 branches, 25 doctors, 60 users, 300 appointments / day / branch with NFR-PRF targets met | Load test | R1 |
-| NFR-LOC-01 | Localization | Formats | Dates dd/mm/yyyy, 24-hour or 12-hour by language, EGP with 2 decimals, Africa/Cairo time | Review | R1 |
+| NFR-LOC-01 | Localization | Formats | Dates dd/mm/yyyy, 24-hour or 12-hour by language, EGP shown with 2 decimals, Africa/Cairo time | Review | R1 |
+| NFR-ACC-01 | Accuracy | Money calculations | Stored as integer piasters; 0 rounding differences between receipts, daily report and monthly reports for the same visits | Automated tests with the §4 examples | R2 |
 
 ## 8. Glossary
 
@@ -856,13 +857,15 @@ Q4, Q9, Q10 and Q11 change approved documents; they are handled in a change requ
 | Q13 | Receipt printer | 80 mm receipt printer → NFR-PRN-01 |
 | Q14 | Undoing "Completed" | The doctor cannot undo; only the Receptionist Admin, at any time, with a reason → UC-09, FR-ATT-04 |
 
-### 9.3 Still to confirm
+### 9.3 Small assumptions — confirmed (2026-12-05)
 
-| # | Assumption | Example | Ask |
-|---|---|---|---|
-| Q15 | When a patient pays only part of an outstanding balance, the rest stays due at their next booked appointment. | Balance 300, pays 100 → 200 due at the next appointment | Accountant |
-| Q16 | Extra charges use the price list valid on the **visit day** (the visit fee uses the booking day, BR-PAY-11). | Booked 1 March, procedure price changes 10 March, visit 15 March → procedure charged at the new price | Accountant |
-| Q17 | Amounts are rounded to 2 decimals (piasters) after each calculation step. | 33.333 → 33.33 | Accountant |
+| # | Point | Answer |
+|---|---|---|
+| Q15 | Part-paid balance | The rest stays due at the next booked appointment → UC-16 |
+| Q16 | Price of extra charges | Price list valid on the visit day → UC-13 |
+| Q17 | Money and rounding | Stored as whole piasters (minor units), rounded to the nearest piaster when a percentage is applied → §4, NFR-ACC-01 |
+
+No open questions remain.
 
 ## 10. Traceability
 
@@ -910,3 +913,4 @@ Consulted before approval: receptionists, doctors, accountant, designer, develop
 | 0.1 | 2026-12-05 | Initial SRS: use cases, functional requirements, calculation rules, conceptual data model, NFRs, glossary | #7 | — |
 | 0.2 | 2026-12-05 | Answers Q1–Q11: doctors on room computer or phone, printed receipts, two-step consent, share % and insurer coverage set by the owner (UC-21), PIN reset by doctor, paper fallback instead of offline, bad debt confirmed by accountant, refund when patient leaves unseen | #7 | — |
 | 0.3 | 2026-12-05 | Q12–Q14: doctor sees own share only; 80 mm receipt printer; only the Receptionist Admin can undo "Completed" | #7 | — |
+| 0.4 | 2026-12-05 | Q15–Q17 confirmed: part-paid balance, visit-day price for extras, money stored as whole piasters (NFR-ACC-01) | #7 | — |

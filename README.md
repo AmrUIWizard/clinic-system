@@ -46,7 +46,7 @@ Documents are added phase by phase. ✅ = baselined · 📝 = draft / working do
 | 1 · Analysis | [AS-IS](docs/product/analysis/01-as-is-processes.md) / [TO-BE](docs/product/analysis/02-to-be-processes.md) Process Models | BA | ✅ v1.0 |
 | 1 · Analysis | [Business Rules Catalog](docs/product/analysis/03-business-rules-catalog.md) | BA | ✅ v1.2 |
 | 1 · Analysis | [Business Requirements Document (BRD)](docs/product/analysis/04-business-requirements.md) | BA | ✅ v1.1 |
-| 1 · Analysis | [Software Requirements Specification (SRS)](docs/product/analysis/05-software-requirements.md) | BA | 📝 v0.3 |
+| 1 · Analysis | [Software Requirements Specification (SRS)](docs/product/analysis/05-software-requirements.md) | BA | 📝 v0.4 |
 | 2 · UX | User Journeys & Wireframes | Designer | ⏳ |
 | 3 · Design | Technical Design Doc | Tech Lead | ⏳ |
 | 3 · Design | Architecture Decision Records | Engineers | ⏳ |
