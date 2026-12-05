@@ -101,4 +101,4 @@ Every *Change* decision from §5 becomes a change in the clickable wireframes an
 | 0.1 | 2026-12-05 | Template: setup, tasks T1 … T5, result and findings tables | #8 | — |
 | 0.2 | 2026-12-05 | Task screens updated for wireframes v0.3 (patient chosen inside Book; reschedule dialog) | #8 | — |
 | 0.3 | 2026-12-05 | Run 1 results: T1, T2, T4 easy; T3 and T5 needed help (F-01, F-02); all tasks ended correctly | #8 | — |
-| 1.0 | 2026-12-05 | Baselined: F-01 and F-02 fixed with instruction boxes, T3 and T5 re-tested without help, answers Q1 … Q4 recorded, exit criterion met | #8 | Clinic owner |
+| 1.0 | 2026-12-06 | Baselined: F-01 and F-02 fixed with instruction boxes, T3 and T5 re-tested without help, answers Q1 … Q4 recorded, exit criterion met | #8 | Clinic owner |

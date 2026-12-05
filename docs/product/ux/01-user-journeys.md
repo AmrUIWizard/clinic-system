@@ -386,4 +386,4 @@ For each task record: completed (yes / with help / no), time, errors, and what t
 | Version | Date | Change | Source | Approved by |
 |---|---|---|---|---|
 | 0.1 | 2026-12-05 | Initial personas, journeys J-01 … J-08, design principles, usability check plan | #8 | — |
-| 1.0 | 2026-12-05 | Baselined: journeys confirmed by the usability check (all tasks T1 … T5 done without help) | #8 | Clinic owner |
+| 1.0 | 2026-12-06 | Baselined: journeys confirmed by the usability check (all tasks T1 … T5 done without help) | #8 | Clinic owner |

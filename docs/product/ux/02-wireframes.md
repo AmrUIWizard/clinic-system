@@ -136,4 +136,4 @@ flowchart LR
 | 0.1 | 2026-12-05 | Initial wireframes W-01 … W-20, app frame, screen map | #8 | — |
 | 0.2 | 2026-12-05 | ASCII drawings replaced by the clickable HTML wireframes (green palette, Arabic / English, all 20 screens, tasks T1 … T5) | #8 | — |
 | 0.3 | 2026-12-05 | UX review of every form (labels above, one column, dependent fields underneath, one date field). Book in three steps with patient first. W-03 becomes the patient list; new W-21 patient profile. Reschedule in a dialog with apology discount and refund confirmation. Late / absent form redesigned. Doctor's day as a timeline with breaks and a *Ready* switch | #8 | — |
-| 1.0 | 2026-12-05 | Baselined after the usability check: instruction boxes on W-07 and W-08 (F-01, F-02), *Home* in the View as bar, open points 3 – 6 decided | #8 | Clinic owner |
+| 1.0 | 2026-12-06 | Baselined after the usability check: instruction boxes on W-07 and W-08 (F-01, F-02), *Home* in the View as bar, open points 3 – 6 decided | #8 | Clinic owner |
