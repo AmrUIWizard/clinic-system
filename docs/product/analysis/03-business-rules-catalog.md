@@ -3,9 +3,10 @@
 | | |
 |---|---|
 | **Phase** | 1 · Analysis |
-| **Version** | 0.4 (Draft) |
+| **Version** | 1.0 (Baselined) |
 | **Author** | Business Analyst |
 | **Approver** | Clinic Owner (Sponsor) |
+| **Status** | Approved — changes now require a Change request issue |
 | **Related issue** | #5 |
 
 [← Back to README](../../../README.md)
@@ -37,8 +38,9 @@ Business rules are the policies and constraints the clinic follows, independent 
 | BR-SCH-03 | Appointments can only be booked inside the doctor's schedule, excluding breaks, leave and recorded absences. | ✅ | R1 | Receptionists, Doctors |
 | BR-SCH-04 | A doctor cannot have two appointments with overlapping times. | ✅ | R1 | Receptionists |
 | BR-SCH-05 | Doctor lateness, leave or absence must be recorded as soon as it is reported, and all affected appointments identified. | ✅ | R1 | Receptionists, Doctors |
-| BR-SCH-06 | The exact time of the 30-minute break is set per doctor and shift. | 🟡 | R1 | BA — confirm with doctors |
-| BR-SCH-07 | Each doctor must be scheduled for at least 8 hours per week; within that, the schedule is agreed between the doctor and reception. | ✅ | R1 | Owner (2026-12-05) |
+| BR-SCH-06 | The exact time of the 30-minute break is set per doctor and shift. | ✅ | R1 | BA, Review (2026-12-05) |
+| BR-SCH-07 | Each doctor must be scheduled for at least 8 hours per week; within that, the schedule is agreed between the doctor and reception. Exception: BR-OVR-03. | ✅ | R1 | Owner (2026-12-05) |
+| BR-SCH-08 | Any free slot that fits the visit duration can be booked; there is no limit on how far ahead a patient can book. | ✅ | R1 | Review (2026-12-05) |
 
 ## 3. Visit types & durations
 
@@ -57,8 +59,9 @@ Business rules are the policies and constraints the clinic follows, independent 
 | BR-BKG-03 | Walk-ins are booked into a free slot of the requested field or doctor on the same day, or into a later date if none is free. | ✅ | R1 | Receptionists |
 | BR-BKG-04 | When a doctor becomes unavailable, every affected patient must be contacted and rescheduled. | ✅ | R1 | Receptionists |
 | BR-BKG-05 | A patient may be moved to another doctor only if that doctor is in the same field, is free, and the patient approves. | ✅ | R1 | Receptionists |
-| BR-BKG-06 | Patients may cancel or reschedule at any time, without a fee or limit. | ✅ | R1 | Receptionists (2026-12-05) |
+| BR-BKG-06 | Patients may cancel or reschedule at any time, without a fee or limit. Exception: BR-PAY-10. | ✅ | R1 | Receptionists (2026-12-05) |
 | BR-BKG-07 | The clinic does not handle emergencies. | ✅ | R1 | Receptionists |
+| BR-BKG-08 | A patient is identified by **name and phone number together**; several patients (e.g. family members) may share one phone number. | ✅ | R1 | Review (2026-12-05) |
 
 ## 5. Attendance
 
@@ -67,6 +70,8 @@ Business rules are the policies and constraints the clinic follows, independent 
 | BR-ATT-01 | Reception verifies the booking when the patient arrives (check-in). | ✅ | R1 | #20 |
 | BR-ATT-02 | Appointments not checked in by the end of the day are marked **No-show** during the end-of-day review. | ✅ | R1 | Receptionists (2026-12-05) |
 | BR-ATT-03 | A patient who arrives very late (e.g. about 1 hour) is rescheduled to the earliest free slot; reception judges what counts as very late. | ✅ | R1 | Receptionists (2026-12-05) |
+| BR-ATT-04 | No-show is decided only at the end-of-day review, so a patient who arrived is always checked in first, even late. A No-show is not reversed. | ✅ | R1 | Review (2026-12-05) |
+| BR-ATT-05 | A no-show has no consequence: no fee and no limit on future bookings. | ✅ | R1 | Review (2026-12-05) |
 
 ## 6. Pricing & payment
 
@@ -78,20 +83,26 @@ Business rules are the policies and constraints the clinic follows, independent 
 | BR-PAY-04 | Extra charges are determined after the visit from the price list; the **doctor has the final say**, and reception enters the services from the doctor's list. | ✅ | R2 | #20, Owner (2026-12-05) |
 | BR-PAY-05 | Accepted payment methods: cash, card, bank transfer. | ✅ | R2 | Accountant |
 | BR-PAY-06 | Only **extra charges** can be split, with **at least 50%** paid immediately. | ✅ | R2 | #20 |
-| BR-PAY-07 | The remaining amount of a split payment is due at the patient's **next booked appointment**. | ✅ | R2 | #20, Accountant (2026-12-05) |
+| BR-PAY-07 | The remaining amount of a split payment is due at the patient's **next booked appointment**; if that appointment is rescheduled, the amount due moves with it. | ✅ | R2 | #20, Accountant (2026-12-05) |
 | BR-PAY-08 | All payments and outstanding amounts of the day are reported to the accountant at end of day. | ✅ | R2 | Accountant, #20 |
 | BR-PAY-09 | A split payment is allowed only if the patient has booked a next appointment. | ✅ | R2 | Accountant (2026-12-05) |
+| BR-PAY-10 | A patient with an outstanding balance **cannot cancel** the appointment it is due at, only reschedule it, because the balance is for services already given or committed. | ✅ | R2 | Review (2026-12-05) |
+| BR-PAY-11 | The visit fee is the price in effect **on the booking date**, even if the price list changes before the visit. | ✅ | R2 | Review (2026-12-05) |
+| BR-PAY-12 | If the clinic cancels a visit after the visit fee was paid (e.g. the doctor must leave, P-03), the fee is **refunded**. | ✅ | R2 | Review (2026-12-05) |
+| BR-PAY-13 | A split balance must be paid within **1 year** of the date it was split; if it is still unpaid after that, it is recorded as **bad debt** (uncollectible). | ✅ | R2 | Review (2026-12-05) |
 
 ## 7. Discounts
 
 | ID | Rule | Status | Release | Source |
 |---|---|---|---|---|
 | BR-DSC-01 | Discounts may be given to new patients, as an apology for an appointment problem, or to insurance holders. | ✅ | R2 | Accountant |
-| BR-DSC-02 | Reception decides whether to give a discount. | ✅ | R2 | Receptionists |
-| BR-DSC-03 | Standard discount is 30%; up to 50% if the patient is very upset. | ✅ | R2 | Receptionists |
+| BR-DSC-02 | Reception decides whether to give a discount, except the insurance discount, which is automatic (BR-INS-04). | ✅ | R2 | Receptionists |
+| BR-DSC-03 | Standard discount is 30%; up to 50% if the patient is very upset. 50% is an absolute maximum (BR-OVR-02). | ✅ | R2 | Receptionists |
 | BR-DSC-04 | Every discount requires a written reason. | ✅ | R2 | Receptionists |
 | BR-DSC-05 | An apology discount applies once, to a single visit. | ✅ | R2 | Receptionists |
 | BR-DSC-06 | New-patient discounts follow the same range as apology discounts: 30% standard, up to 50%. | ✅ | R2 | Accountant (2026-12-05) |
+| BR-DSC-07 | Discounts may be combined (e.g. a new patient who is also insured) when each has its own reason. | ✅ | R2 | Review (2026-12-05) |
+| BR-DSC-08 | When discounts are combined, each is applied to the amount left after the previous one, and the 50% maximum applies to **each discount separately**. *Example: 1,000 → 30% new-patient → 700 → 50% apology → 350.* | ✅ | R2 | Review (2026-12-05) |
 
 ## 8. Insurance
 
@@ -100,7 +111,8 @@ Business rules are the policies and constraints the clinic follows, independent 
 | BR-INS-01 | For an insured patient, record the insurance company name and the amount paid by the patient. | ✅ | R2 | #19 |
 | BR-INS-02 | An insured patient pays only their share; coverage differs per company (e.g. 80% or 100%). | ✅ | R2 | #19 |
 | BR-INS-03 | The insurer's share is followed up manually by the accountant, outside the system. | ✅ | R2 | #19 |
-| BR-INS-04 | The insurance discount (BR-DSC-01) is separate from coverage and applied **first**: insured patients get 30% off the list price, then the insurer's coverage % is applied to the discounted price. *Example: 1,000 EGP visit, 80% coverage → discounted price 700; patient pays 140 (20%), insurer owes 560 (80%).* | ✅ | R2 | Accountant (2026-12-05) |
+| BR-INS-04 | The insurance discount (BR-DSC-01) is a **fixed, automatic 30%**, separate from coverage and applied **first**: insured patients get 30% off the list price, then the insurer's coverage % is applied to the discounted price. *Example: 1,000 EGP visit, 80% coverage → discounted price 700; patient pays 140 (20%), insurer owes 560 (80%).* | ✅ | R2 | Accountant (2026-12-05) |
+| BR-INS-05 | Any extra discount for an insured patient (e.g. apology) applies to the **patient's share only**; the insurer's amount is unchanged. *Example: 700 after insurance discount → patient share 140 → 50% apology discount → patient pays 70; insurer still owes 560.* | ✅ | R2 | Review (2026-12-05) |
 
 ## 9. Doctor compensation
 
@@ -108,7 +120,8 @@ Business rules are the policies and constraints the clinic follows, independent 
 |---|---|---|---|---|
 | BR-CMP-01 | A doctor earns a base salary plus about 20% per visit. The system provides per-doctor revenue; payroll stays outside. | ✅ | R2 | Accountant |
 | BR-CMP-02 | The doctor's ~20% share is calculated on the amount **after any discount**. | ✅ | R2 | #21 |
-| BR-CMP-03 | For insured patients, the doctor's share is calculated on the **price after the insurance discount** (BR-INS-04), regardless of how it is split between patient and insurer. *Example: 1,000 EGP visit → 700 after discount → doctor's share 20% × 700 = 140.* | ✅ | R2 | Accountant (2026-12-05), #21 |
+| BR-CMP-03 | For insured patients, the doctor's share is calculated on the **price after the insurance discount** (BR-INS-04) and any extra discount (BR-CMP-04), regardless of how it is split between patient and insurer. *Example: 1,000 EGP visit → 700 after discount → doctor's share 20% × 700 = 140.* | ✅ | R2 | Accountant (2026-12-05), #21 |
+| BR-CMP-04 | When an insured patient also gets an extra discount (BR-INS-05), the doctor's share is calculated on the **final amount the clinic receives**. *Example: insurer 560 + patient 70 = 630 → doctor's share 20% × 630 = 126.* | ✅ | R2 | Review (2026-12-05) |
 
 ## 10. Access & privacy
 
@@ -117,22 +130,34 @@ Business rules are the policies and constraints the clinic follows, independent 
 | BR-ACC-01 | Clinic-wide revenue and other doctors' figures are visible only to the owner and the accountant. | ✅ | R2 | Doctors, #18 |
 | BR-ACC-02 | Each doctor can see their own visits and earnings at any time (daily, weekly, monthly). | ✅ | R2 | #18 |
 | BR-ACC-03 | No medical or clinical notes are stored. | ✅ | R1 | Owner |
-| BR-ACC-04 | Every change to an appointment or payment records who made it and when. | 🟡 | R1 | Problem Statement §7 (audit trail) |
+| BR-ACC-04 | Every change to an appointment or payment records who made it and when. | ✅ | R1 | Problem Statement §7, Review (2026-12-05) |
 | BR-ACC-05 | Patient data must comply with Egypt's Personal Data Protection Law No. 151 of 2020 (PDPL); specific obligations are defined as NFRs in the SRS. | ✅ | R1 | #22 |
 | BR-ACC-06 | Only a **Receptionist Admin** can manage settings: doctor accounts, schedules, breaks and leave. Other receptionists handle day-to-day operations only. | ✅ | R1 | Owner (2026-12-05) |
 | BR-ACC-07 | Doctor accounts are created by the Receptionist Admin using the doctor's email. | ✅ | R1 | Owner (2026-12-05) |
 | BR-ACC-08 | Visits are marked completed by the doctor, or by the nurse using the doctor's account; there is no separate nurse role. | ✅ | R1 | Owner (2026-12-05) |
-| BR-ACC-09 | The price list is maintained by the Receptionist Admin. | 🟡 | R2 | BA — owner said "settings etc."; confirm |
+| BR-ACC-09 | The price list is maintained by the Receptionist Admin. | ✅ | R2 | Owner, Review (2026-12-05) |
 | BR-ACC-10 | Nurses must not see the doctor's earnings. Because nurses may use the doctor's account (BR-ACC-08), the earnings page is protected by a separate **earnings PIN** known only to the doctor and different from the account password. | ✅ | R2 | Owner (2026-12-05), #18 |
+| BR-ACC-11 | Patient and payment records are kept for **10 years** after the patient's last visit, then deleted or anonymized. Legal confirmation of the period is part of the PDPL NFRs (BR-ACC-05, #22). | ✅ | R1 | Owner (2026-12-05), #22 |
 
 ## 11. Organization
 
 | ID | Rule | Status | Release | Source |
 |---|---|---|---|---|
-| BR-ORG-01 | The clinic can have multiple branches; doctors, receptionists and schedules belong to a branch. | 🟡 | R1 | Problem Statement C-04 |
+| BR-ORG-01 | The clinic can have multiple branches; doctors, receptionists and schedules belong to a branch. | ✅ | R1 | Problem Statement C-04, Review (2026-12-05) |
 | BR-ORG-02 | Each doctor belongs to exactly one field. Current fields: Internal Medicine, Orthopedics, Dentistry. | ✅ | R1 | #23 |
 
-## 12. Traceability to interview notes
+## 12. Overrides
+
+Exceptions to the rules above, and who may make them.
+
+| ID | Rule | Status | Release | Source |
+|---|---|---|---|---|
+| BR-OVR-01 | **No overbooking:** nobody, including the owner, can book into an occupied slot or a doctor's break. | ✅ | R1 | Review (2026-12-05) |
+| BR-OVR-02 | **No discount above 50%**, for anyone. | ✅ | R2 | Review (2026-12-05) |
+| BR-OVR-03 | In exceptional cases a doctor may be scheduled for **fewer than 8 hours** in a specific week (BR-SCH-07), agreed between the doctor and the Receptionist Admin, with a written reason. It is temporary, not a standing schedule. | ✅ | R1 | Review (2026-12-05) |
+| BR-OVR-04 | Only the **Receptionist Admin** can correct or cancel a saved payment; the change is recorded (BR-ACC-04). | ✅ | R2 | Review (2026-12-05) |
+
+## 13. Traceability to interview notes
 
 | Candidate rule ([notes](../discovery/notes/README.md#4-candidate-business-rules)) | Business rule |
 |---|---|
@@ -162,3 +187,7 @@ Rules added from process modelling (#4) trace to the [TO-BE process models](02-t
 | 0.2 | 2026-12-05 | Added BR-SCH-07, BR-ATT-03, BR-PAY-09, BR-ACC-06 … 09; confirmed BR-BKG-06; updated BR-ATT-02, BR-PAY-04, BR-PAY-07 from process-modelling answers | #4 | — |
 | 0.3 | 2026-12-05 | Answers to #18, #21, #22, #23: BR-ACC-01, 02, 05, BR-CMP-02, BR-ORG-02 updated; BR-CMP-03 and BR-ACC-10 added as open | #18, #21, #22, #23 | — |
 | 0.4 | 2026-12-05 | Resolved BR-INS-04, BR-DSC-06, BR-CMP-03, BR-ACC-10 | #18, #21 | — |
+| 0.5 | 2026-12-05 | Gap review for #5: added §12 Overrides (BR-OVR-01 … 04), BR-SCH-08, BR-BKG-08, BR-ATT-04, 05, BR-PAY-10 … 12, BR-DSC-07, BR-INS-05; updated BR-SCH-07, BR-BKG-06, BR-PAY-07, BR-DSC-02, 03, BR-INS-04; confirmed all assumed rules; BR-DSC-08, BR-CMP-04, BR-ACC-11 added as open | #5 | — |
+| 0.6 | 2026-12-05 | Resolved BR-DSC-08, BR-CMP-04; added BR-PAY-13 (1-year limit, then bad debt); BR-CMP-03 points to BR-CMP-04 | #5 | — |
+| 0.7 | 2026-12-05 | Resolved BR-ACC-11: records kept 10 years after the last visit | #5, #22 | — |
+| 1.0 | 2026-12-05 | Baselined: all rules confirmed and approved by the sponsor | #5 | Clinic owner |
