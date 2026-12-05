@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Milestone** | M1 · Analysis |
-| **Input** | [Discovery documents](../discovery/) — Problem Statement v1.1, interview notes |
+| **Input** | [Discovery documents](../discovery/) — Problem Statement v1.2, interview notes |
 | **Output** | Approved requirements (BRD + SRS) ready for UX and technical design |
 
 [← Back to README](../../../README.md)

@@ -38,7 +38,7 @@ Documents are added phase by phase. ✅ = baselined · 📝 = draft / working do
 
 | Phase | Document | Owner | Status |
 |---|---|---|---|
-| 0 · Discovery | [Problem Statement & Vision](docs/product/discovery/01-problem-statement.md) | BA | ✅ v1.1 |
+| 0 · Discovery | [Problem Statement & Vision](docs/product/discovery/01-problem-statement.md) | BA | ✅ v1.2 |
 | 0 · Discovery | [Stakeholder Register](docs/product/discovery/02-stakeholder-register.md) | BA | ✅ v1.1 |
 | 0 · Discovery | [Elicitation Plan & Interview Guides](docs/product/discovery/03-elicitation-plan.md) | BA | 📝 Completed |
 | 0 · Discovery | [Interview Notes](docs/product/discovery/notes/README.md) | BA | 📝 Completed |
