@@ -8,7 +8,7 @@
 | **Related issue** | #8 |
 | **Based on** | [SRS](../analysis/05-software-requirements.md) v1.0 · [TO-BE Process Models](../analysis/02-to-be-processes.md) v1.0 · [Interview notes](../discovery/notes/README.md) |
 
-[← Back to UX](README.md) · [Wireframes](02-wireframes.md) · [▶ Clickable wireframes](https://claude.ai/artifact/Ji516T8cuEGLYUgALrZUVQ)
+[← Back to UX](README.md) · [Wireframes](02-wireframes.md) · [▶ Clickable wireframes](https://amruiwizard.github.io/clinic-system/docs/product/ux/prototype/)
 
 ---
 
@@ -369,7 +369,7 @@ journey
 
 ## 5. Usability check plan
 
-Run with both receptionists on the clickable prototype (next step after the wireframes). Exit criterion of M2: receptionists complete the key tasks **without help**.
+Run with both receptionists on the [clickable wireframes](02-wireframes.md). Results go in [Usability Check](03-usability-check.md). Exit criterion of M2: receptionists complete the key tasks **without help**.
 
 | Task | Journey | Success when |
 |---|---|---|

@@ -12,15 +12,15 @@
 
 ---
 
-## ▶ [Open the clickable wireframes](https://claude.ai/artifact/Ji516T8cuEGLYUgALrZUVQ)
+## ▶ [Open the clickable wireframes](https://amruiwizard.github.io/clinic-system/docs/product/ux/prototype/)
 
 The wireframes are a **clickable HTML page**: open the link above (Ctrl / ⌘ + click to open it in a new tab). You can click through every screen the way the staff will use it, switch the role (receptionist, Receptionist Admin, doctor, accountant, owner), switch Arabic / English, and try the usability tasks T1 … T5. Sample data only — nothing is saved.
 
 | | |
 |---|---|
-| **Link** | <https://claude.ai/artifact/Ji516T8cuEGLYUgALrZUVQ> |
-| **Source file** | [prototype/index.html](prototype/index.html) — one self-contained file; also opens directly in a browser from a local copy of the repo |
-| **Who can open the link** | The page is shared from claude.ai. Readers without access ask the document owner, or open the source file locally. |
+| **Link** | <https://amruiwizard.github.io/clinic-system/docs/product/ux/prototype/> — the page served by GitHub Pages from [prototype/index.html](prototype/index.html) in this repo |
+| **Source file** | [prototype/index.html](prototype/index.html) — one self-contained file. On GitHub this link shows the **code**; the link above shows the **page**. |
+| **Until the repo is public** | The link works once the repo is public and GitHub Pages is on (Settings → Pages → *Deploy from a branch* → `main` / `/ (root)`). Until then, download the file and open it in a browser. |
 
 ## 1. Purpose and conventions
 

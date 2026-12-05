@@ -9,7 +9,7 @@
 
 [← Back to README](../../../README.md)
 
-> ▶ **[Open the clickable wireframes](https://claude.ai/artifact/Ji516T8cuEGLYUgALrZUVQ)** — all screens, Arabic / English, sample data (Ctrl / ⌘ + click for a new tab)
+> ▶ **[Open the clickable wireframes](https://amruiwizard.github.io/clinic-system/docs/product/ux/prototype/)** — all screens, Arabic / English, sample data (Ctrl / ⌘ + click for a new tab)
 
 ---
 
@@ -18,9 +18,8 @@
 | # | Document | What it answers | Issue | Status |
 |---|---|---|---|---|
 | 01 | [User Journeys](01-user-journeys.md) | What is a real situation **like** for each user, today and with the system? | #8 | 📝 Draft v0.1 |
-| 02 | [Wireframes](02-wireframes.md) · [▶ open](https://claude.ai/artifact/Ji516T8cuEGLYUgALrZUVQ) | What is on **each screen**, and how do screens connect? | #8 | 📝 Draft v0.2 |
-| 03 | [Clickable prototype](https://claude.ai/artifact/Ji516T8cuEGLYUgALrZUVQ) (source: [prototype/index.html](prototype/index.html)) | Can receptionists **use** it without help? | #8 | 📝 Draft v0.1 — same page as the wireframes |
-| 04 | Usability check results | What did we learn, and what changes? | #8 | ⏳ — plan in [Journeys §5](01-user-journeys.md#5-usability-check-plan) |
+| 02 | [Wireframes](02-wireframes.md) · [▶ clickable page](https://amruiwizard.github.io/clinic-system/docs/product/ux/prototype/) (source: [prototype/index.html](prototype/index.html)) | What is on **each screen**, how do screens connect, and can staff click through them? | #8 | 📝 Draft v0.2 |
+| 03 | [Usability Check](03-usability-check.md) | Can receptionists do the key tasks **without help**? What changes? | #8 | 📝 Template — not run yet |
 
 ## 2. How the documents fit together
 
@@ -28,10 +27,9 @@
 flowchart LR
   SRS["SRS<br/>use cases"] --> J["User journeys<br/>J-xx"]
   J --> P["Design principles<br/>P1 … P9"]
-  P --> W["Wireframes<br/>W-xx"]
+  P --> W["Clickable wireframes<br/>W-xx"]
   SRS --> W
-  W --> PR["Clickable<br/>prototype"]
-  PR --> U["Usability check<br/>T1 … T5"]
+  W --> U["Usability check<br/>T1 … T5"]
   U -.->|findings| W
 ```
 
