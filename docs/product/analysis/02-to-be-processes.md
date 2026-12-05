@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Phase** | 1 · Analysis |
-| **Version** | 0.3 (Draft) |
+| **Version** | 0.4 (Draft) |
 | **Author** | Business Analyst |
 | **Related issue** | #4 |
-| **Based on** | [AS-IS Process Models](01-as-is-processes.md) v0.2 · [Business Rules Catalog](03-business-rules-catalog.md) v0.6 |
+| **Based on** | [AS-IS Process Models](01-as-is-processes.md) v0.2 · [Business Rules Catalog](03-business-rules-catalog.md) v1.1 |
 
 [← Back to Analysis](README.md) · [How to read these models](README.md#3-how-to-read-the-process-models)
 
@@ -277,11 +277,14 @@ flowchart LR
     C["Collects visit fee<br/>(P-06, R2)"]
     F["Sends patient<br/>to doctor"]
     R(["End of day"])
+    V["Reviews visits with each<br/>doctor; completes<br/>forgotten ones"]
     O["Marks listed<br/>appointments No-show"]
+    RA["Receptionist Admin<br/>checks the day again"]
   end
   subgraph System
     D["Status: Arrived;<br/>shows in doctor's<br/>daily list"]
     E["Shows doctor<br/>as available"]
+    M["Lists visits not<br/>marked completed"]
     N["Lists today's appointments<br/>not checked in"]
   end
   subgraph Doctor
@@ -297,11 +300,14 @@ flowchart LR
   E --> F
   F --> I
   I --> Z(["Continue in P-06<br/>extra charges"])
-  R --> N
+  R --> M
+  M --> V
+  V --> N
   N --> O
-  O --> NS(["No-show"])
+  O --> RA
+  RA --> DC(["Day reviewed"])
 
-  class D,E,N sys
+  class D,E,M,N sys
   classDef sys fill:#d6f5e0,stroke:#2a8a4a,color:#000
 ```
 
@@ -310,7 +316,9 @@ flowchart LR
 | L–LR | Receptionist | A very late patient (e.g. 1 hour) is rescheduled to the earliest free slot; lateness judged by reception | Free slots suggested by the system | BR-ATT-03 |
 | B–D | Receptionist, System | Checks the patient in; status becomes **Arrived** and the patient appears in the doctor's daily list | Attendance recorded automatically — fixes PP-03 | BR-ATT-01 |
 | G–E | Doctor, System | The doctor — or the nurse on the doctor's account — marks the previous visit completed; reception sees the doctor is free | Replaces walking to reception; no separate nurse role | BR-ACC-08 |
-| R–O | Receptionist, System | At end of day the system lists appointments not checked in; reception marks them No-show. Late arrivals are checked in before this, so a No-show is final and has no penalty | No manual review of the whole sheet | BR-ATT-02, BR-ATT-04, BR-ATT-05 |
+| R–V | Receptionist, Doctor, System | At end of day the system lists visits not yet marked completed; reception reviews them with each doctor and completes forgotten ones with the doctor's confirmation | Visit records complete even when the doctor forgets | BR-ATT-06, BR-ACC-08 |
+| N–O | Receptionist, System | The system lists appointments not checked in; reception marks them No-show. Late arrivals are checked in before this, so a No-show is final and has no penalty | No manual review of the whole sheet | BR-ATT-02, BR-ATT-04, BR-ATT-05 |
+| RA | Receptionist Admin | Checks the day a second time | Second check before the day is closed | BR-ATT-06 |
 
 > ⚠️ **Note:** a nurse using the doctor's account means the audit trail records the doctor for the nurse's actions, and the nurse sees whatever the doctor can see, except earnings, which need the doctor's PIN (BR-ACC-10). Accepted by the owner for now; revisit if a nurse role is needed later.
 
@@ -450,3 +458,4 @@ flowchart LR
 | 0.1 | 2026-12-04 | Initial TO-BE models P-01 … P-07, appointment statuses, pain-point mapping | #4 | — |
 | 0.2 | 2026-12-05 | User roles; Receptionist Admin and 8-hour minimum in P-02; P-04 confirmed; P-05 doctor-completed visits, late patients and end-of-day no-shows; split payment requires booked next appointment | Follow-up answers 2026-12-05 | — |
 | 0.3 | 2026-12-05 | Synced with Business Rules Catalog v0.5: nurse earnings PIN, overrides, booking horizon, shared phone numbers, refunds, booked price, balance blocks cancellation, insurance discount order, final no-shows | #5 | — |
+| 0.4 | 2026-12-05 | P-05: end-of-day visit review with doctors and second check by the Receptionist Admin | #34 | — |
