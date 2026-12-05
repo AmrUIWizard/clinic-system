@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Phase** | 1 · Analysis |
-| **Version** | 1.1 (Baselined) |
+| **Version** | 1.2 (Baselined) |
 | **Author** | Business Analyst |
 | **Approver** | Clinic Owner (Sponsor) |
 | **Status** | Approved — changes now require a Change request issue |
@@ -91,6 +91,7 @@ Business rules are the policies and constraints the clinic follows, independent 
 | BR-PAY-11 | The visit fee is the price in effect **on the booking date**, even if the price list changes before the visit. | ✅ | R2 | Review (2026-12-05) |
 | BR-PAY-12 | If the clinic cancels a visit after the visit fee was paid (e.g. the doctor must leave, P-03), the fee is **refunded**. | ✅ | R2 | Review (2026-12-05) |
 | BR-PAY-13 | A split balance must be paid within **1 year** of the date it was split; if it is still unpaid after that, it is recorded as **bad debt** (uncollectible). | ✅ | R2 | Review (2026-12-05) |
+| BR-PAY-14 | If a checked-in patient leaves without being seen, the appointment is cancelled with a reason and the visit fee is **refunded**. | ✅ | R2 | Owner (2026-12-05), #38 |
 
 ## 7. Discounts
 
@@ -114,6 +115,7 @@ Business rules are the policies and constraints the clinic follows, independent 
 | BR-INS-03 | The insurer's share is followed up manually by the accountant, outside the system. | ✅ | R2 | #19 |
 | BR-INS-04 | The insurance discount (BR-DSC-01) is a **fixed, automatic 30%**, separate from coverage and applied **first**: insured patients get 30% off the list price, then the insurer's coverage % is applied to the discounted price. *Example: 1,000 EGP visit, 80% coverage → discounted price 700; patient pays 140 (20%), insurer owes 560 (80%).* | ✅ | R2 | Accountant (2026-12-05) |
 | BR-INS-05 | Any extra discount for an insured patient (e.g. apology) applies to the **patient's share only**; the insurer's amount is unchanged. *Example: 700 after insurance discount → patient share 140 → 50% apology discount → patient pays 70; insurer still owes 560.* | ✅ | R2 | Review (2026-12-05) |
+| BR-INS-06 | Each insurance company's **coverage %** is stored in the system, set by the owner, and applied automatically when the company is selected for a visit; a change applies from its effective date. | ✅ | R2 | Owner (2026-12-05), #38 |
 
 ## 9. Doctor compensation
 
@@ -123,6 +125,7 @@ Business rules are the policies and constraints the clinic follows, independent 
 | BR-CMP-02 | The doctor's ~20% share is calculated on the amount **after any discount**. | ✅ | R2 | #21 |
 | BR-CMP-03 | For insured patients, the doctor's share is calculated on the **price after the insurance discount** (BR-INS-04) and any extra discount (BR-CMP-04), regardless of how it is split between patient and insurer. *Example: 1,000 EGP visit → 700 after discount → doctor's share 20% × 700 = 140.* | ✅ | R2 | Accountant (2026-12-05), #21 |
 | BR-CMP-04 | When an insured patient also gets an extra discount (BR-INS-05), the doctor's share is calculated on the **final amount the clinic receives**. *Example: insurer 560 + patient 70 = 630 → doctor's share 20% × 630 = 126.* | ✅ | R2 | Review (2026-12-05) |
+| BR-CMP-05 | The doctor's share % is set **per doctor** by the owner (now 20% for every doctor); a change applies to visits from its effective date. | ✅ | R2 | Owner (2026-12-05), #38 |
 
 ## 10. Access & privacy
 
@@ -133,12 +136,13 @@ Business rules are the policies and constraints the clinic follows, independent 
 | BR-ACC-03 | No medical or clinical notes are stored. | ✅ | R1 | Owner |
 | BR-ACC-04 | Every change to an appointment or payment records who made it and when. | ✅ | R1 | Problem Statement §7, Review (2026-12-05) |
 | BR-ACC-05 | Patient data must comply with Egypt's Personal Data Protection Law No. 151 of 2020 (PDPL); specific obligations are defined as NFRs in the SRS. | ✅ | R1 | #22 |
-| BR-ACC-06 | Only a **Receptionist Admin** can manage settings: doctor accounts, schedules, breaks and leave. Other receptionists handle day-to-day operations only. | ✅ | R1 | Owner (2026-12-05) |
+| BR-ACC-06 | Only a **Receptionist Admin** can manage day-to-day settings: receptionist and doctor accounts, schedules, breaks and leave. Other receptionists handle day-to-day operations only. Owner-only settings: BR-ACC-12. | ✅ | R1 | Owner (2026-12-05) |
 | BR-ACC-07 | Doctor accounts are created by the Receptionist Admin using the doctor's email. | ✅ | R1 | Owner (2026-12-05) |
 | BR-ACC-08 | Visits are marked completed by the doctor, or by the nurse using the doctor's account; there is no separate nurse role. At the end-of-day review a receptionist may also mark it, with the doctor's confirmation (BR-ATT-06). | ✅ | R1 | Owner (2026-12-05) |
 | BR-ACC-09 | The price list is maintained by the Receptionist Admin. | ✅ | R2 | Owner, Review (2026-12-05) |
 | BR-ACC-10 | Nurses must not see the doctor's earnings. Because nurses may use the doctor's account (BR-ACC-08), the earnings page is protected by a separate **earnings PIN** known only to the doctor and different from the account password. | ✅ | R2 | Owner (2026-12-05), #18 |
 | BR-ACC-11 | Patient and payment records are kept for **10 years** after the patient's last visit, then deleted or anonymized. Legal confirmation of the period is part of the PDPL NFRs (BR-ACC-05, #22). | ✅ | R1 | Owner (2026-12-05), #22 |
+| BR-ACC-12 | Only the **Owner** creates the Receptionist Admin and Accountant accounts, sets each doctor's share % (BR-CMP-05) and manages insurance companies and their coverage % (BR-INS-06). | ✅ | R1 | Owner (2026-12-05), #38 |
 
 ## 11. Organization
 
@@ -193,3 +197,4 @@ Rules added from process modelling (#4) trace to the [TO-BE process models](02-t
 | 0.7 | 2026-12-05 | Resolved BR-ACC-11: records kept 10 years after the last visit | #5, #22 | — |
 | 1.0 | 2026-12-05 | Baselined: all rules confirmed and approved by the sponsor | #5 | Clinic owner |
 | 1.1 | 2026-12-05 | Added BR-ATT-06 (end-of-day visit review); BR-ACC-08 allows a receptionist to complete a forgotten visit at the review | #34 | Clinic owner |
+| 1.2 | 2026-12-05 | Added BR-PAY-14, BR-INS-06, BR-CMP-05, BR-ACC-12; BR-ACC-06 limited to day-to-day settings | #38 | Clinic owner |

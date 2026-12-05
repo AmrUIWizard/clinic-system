@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Phase** | 1 · Analysis |
-| **Version** | 1.0 (Baselined) |
+| **Version** | 1.1 (Baselined) |
 | **Author** | Business Analyst |
 | **Approver** | Clinic Owner (Sponsor) |
 | **Status** | Approved — changes now require a Change request issue |
@@ -75,7 +75,7 @@ Delivered in two releases within the 6-month project. A **release** is a version
 | Item | Status | Decided in |
 |---|---|---|
 | Patient feedback tracking | Future release | #17 |
-| Insurance company settings and automated claims | Future — insurer share followed up manually | #19 |
+| Automated insurance claims | Future — insurer share followed up manually (insurer coverage settings are in scope, BRQ-15) | #19, #38 |
 | HR functions | Future | Owner |
 | Medical records / clinical notes | Excluded (BR-ACC-03) | Owner |
 | Online self-booking by patients | Not requested | — |
@@ -132,18 +132,18 @@ Each requirement says **what** the business needs. **Priority** uses MoSCoW: **M
 | ID | Requirement | Objective · Pain point | Rules | Release | Priority |
 |---|---|---|---|---|---|
 | BRQ-11 | The clinic must hold one price list per field × visit type, plus procedures, maintained by the Receptionist Admin. A visit is charged at the price on the day it was booked. | BO-04 · PP-04, PP-05 | BR-PAY-01, 02, 11, BR-ACC-09 | R2 | Must |
-| BRQ-12 | Every payment — the visit fee at check-in and extra charges after the visit — must be recorded against its visit, with the payment method (cash, card, bank transfer). | BO-04 · PP-04 | BR-PAY-03 … 05 | R2 | Must |
+| BRQ-12 | Every payment — the visit fee at check-in and extra charges after the visit — must be recorded against its visit, with the payment method (cash, card, bank transfer), and the patient given a printed receipt. | BO-04 · PP-04 | BR-PAY-03 … 05 | R2 | Must |
 | BRQ-13 | The clinic must track split payments and outstanding balances: who owes what and when it is due, shown at every visit, with unpaid balances written off as bad debt after 1 year. | BO-05 · PP-06 | BR-PAY-06, 07, 09, 10, 13 | R2 | Must |
 | BRQ-14 | Discounts must follow the clinic's rules (reasons, limits, combining) and every discount must be recorded with its reason. | BO-04 · PP-05 | BR-DSC-01 … 08, BR-OVR-02 | R2 | Must |
-| BRQ-15 | For insured patients the clinic must record the insurance company, apply the insurance discount and coverage, record what the patient paid, and list the amounts owed by each insurer for manual follow-up. | BO-04 · PP-04 | BR-INS-01 … 05 | R2 | Must |
-| BRQ-16 | Refunds (when the clinic cancels a paid visit) and corrections to saved payments must be recorded; only the Receptionist Admin can correct or cancel a payment. | BO-04 · PP-04 | BR-PAY-12, BR-OVR-04 | R2 | Must |
+| BRQ-15 | For insured patients the clinic must record the insurance company, apply the insurance discount and the company's coverage % (set by the owner), record what the patient paid, and list the amounts owed by each insurer for manual follow-up. | BO-04 · PP-04 | BR-INS-01 … 06, BR-ACC-12 | R2 | Must |
+| BRQ-16 | Refunds (when the clinic cancels a paid visit, or the patient leaves without being seen) and corrections to saved payments must be recorded; only the Receptionist Admin can correct or cancel a payment. | BO-04 · PP-04 | BR-PAY-12, 14, BR-OVR-04 | R2 | Must |
 
 ### 6.5 Reporting
 
 | ID | Requirement | Objective · Pain point | Rules | Release | Priority |
 |---|---|---|---|---|---|
 | BRQ-17 | At the end of each day, reception and the accountant must have a report of the day's payments by method and doctor, discounts, insurance amounts, outstanding balances and the expected cash total. | BO-04, BO-05 · PP-04 | BR-PAY-08 | R2 | Must |
-| BRQ-18 | The owner and the accountant must be able to see visits and revenue per clinic and per doctor for any day or month, including each doctor's share base (~20% of the final amount received). | BO-03, BO-04 · PP-03, PP-04 | BR-CMP-01 … 04, BR-ACC-01 | R2 | Must |
+| BRQ-18 | The owner and the accountant must be able to see visits and revenue per clinic and per doctor for any day or month, including each doctor's share (the doctor's share %, set per doctor by the owner, of the final amount received). | BO-03, BO-04 · PP-03, PP-04 | BR-CMP-01 … 05, BR-ACC-01, 12 | R2 | Must |
 | BRQ-19 | Each doctor should be able to see their own visits and earnings (daily, weekly, monthly), protected by an earnings PIN. | BO-03 · PP-03 | BR-ACC-02, 10 | R2 | Should |
 
 ### 6.6 Access, audit and data protection
@@ -258,3 +258,4 @@ Consulted before approval (RACI): receptionists, doctors, accountant, delivery t
 | 0.1 | 2026-12-05 | Initial BRD from the Problem Statement, Stakeholder Register, TO-BE models and Business Rules Catalog | #6 | — |
 | 0.2 | 2026-12-05 | Owner answers: Arabic and English (BRQ-26); hosting outside Egypt with PDPC approvals; end-of-day visit review (BRQ-10, A-06, R-04); A-05, D-01, D-03 confirmed; BRQ-19 stays Should | #6 | — |
 | 1.0 | 2026-12-05 | Baselined: approved by the sponsor | #6 | Clinic owner |
+| 1.1 | 2026-12-05 | Printed receipts (BRQ-12); insurer coverage set by the owner now in scope (BRQ-15, §4.2); refund when patient leaves unseen (BRQ-16); share % per doctor set by the owner (BRQ-18) | #38 | Clinic owner |
