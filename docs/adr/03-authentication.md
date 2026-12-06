@@ -50,7 +50,12 @@ sequenceDiagram
 2. Check both expiry times:
    - **Idle:** 30 min (NFR-SEC-04), extended while the user is active.
    - **Absolute:** 12 h, never extended — one working day.
-3. Attach the user and role to the request; the role check runs on the server (NFR-SEC-06).
+3. Attach the user, the **active branch** and the user's **role in that branch** to the request; the role check runs on the server (NFR-SEC-06).
+
+**Active branch**
+- After sign-in the user sees the **list of their active branches** and picks one to open; it is stored on the session.
+- Switching branch updates the session after checking the user is an active member there; the role comes from that membership.
+- A membership can be **deactivated per branch** by the Owner or that branch's Receptionist Admin. The user keeps their account and other branches, loses access to that branch at once (sessions using it end), and it disappears from their list.
 
 **Other rules**
 - **Rotate** the token (delete old session, create new) on sign-in, password change and role change.

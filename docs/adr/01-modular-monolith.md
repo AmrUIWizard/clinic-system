@@ -26,8 +26,12 @@ Accounts · Organization & Schedules · Booking · Attendance · Data Protection
 
 **Branches** (BRQ-23) are separated **in code**, not by database row-level security:
 
-- Branch data tables have a `branch_id`.
-- Every query goes through one helper that adds the signed-in user's branch; the Owner (and Accountant in R2) may see all branches.
+- A person can work in **several branches, with a role per branch** (`branch_member`: user, branch, role, active).
+- After sign-in the user picks their **active branch** from a list (or switches later); the session holds it (ADR 03).
+- A membership can be deactivated per branch (Owner or that branch's Receptionist Admin); the user loses access to that branch only.
+- Branch data tables (schedules, appointments, day close, R2 prices) have a `branch_id`. Every query goes through one helper that adds the active branch. The Owner may see all branches.
+- **Shared clinic-wide:** patients, fields, visit types.
+- Only the Owner creates, edits and deactivates branches; branches are never deleted.
 - Permission tests per role check that no user sees another branch's data.
 
 ## Consequences
