@@ -53,7 +53,7 @@ sequenceDiagram
 3. Attach the user, the **active branch** and the user's **role in that branch** to the request; the role check runs on the server (NFR-SEC-06).
 
 **Active branch**
-- After sign-in the user sees the **list of their active branches** and picks one to open; it is stored on the session.
+- After sign-in the user sees the **list of the branches they are an active member of** — only those, even if it is just one — and picks one to open; it is stored on the session.
 - Switching branch updates the session after checking the user is an active member there; the role comes from that membership.
 - A membership can be **deactivated per branch** by the Owner or that branch's Receptionist Admin. The user keeps their account and other branches, loses access to that branch at once (sessions using it end), and it disappears from their list.
 
