@@ -285,6 +285,9 @@ button.stat:hover{box-shadow:var(--shadow-md);border-color:#C9D2CF}
 .demo button:hover{border-color:var(--primary);background:var(--secondary)}
 .demo .avatar{width:28px;height:28px;font-size:12px}
 .demo small{display:block;color:var(--muted-foreground)}
+.demo.one{grid-template-columns:1fr}
+.demo button.on{border-color:var(--primary);background:var(--secondary)}
+.demo .avatar svg{margin:0}
 /* dialog, toast */
 .overlay{position:fixed;inset:0;background:rgba(12,17,16,.45);display:grid;place-items:center;padding:24px 16px;z-index:50;animation:fade .15s ease-out}
 .dialog{background:var(--popover);border-radius:16px;border:1px solid var(--border);box-shadow:var(--shadow-xl);width:100%;max-width:480px;padding:24px;animation:pop .18s ease-out}
@@ -429,7 +432,7 @@ td .t2{font-size:12px;color:var(--muted-foreground);display:block}
 .tl-now i{height:2px;background:var(--danger);border-radius:2px;position:relative}
 .tl-now i::before{content:"";position:absolute;inset-inline-start:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--danger)}
 @media (max-width:1100px){.g-main{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){.form-2,.kv{grid-template-columns:minmax(0,1fr)}.seg{display:flex}.seg button{flex:1}}
+@media (max-width:640px){.sw-label{display:none}.form-2,.kv{grid-template-columns:minmax(0,1fr)}.seg{display:flex}.seg button{flex:1}}
 .r2tag{display:inline-block;font-size:11px;line-height:16px;font-weight:600;padding:0 6px;border-radius:4px;background:var(--muted);color:var(--muted-foreground);vertical-align:middle}
 .card.scroll .tbl th:first-child,.card.scroll .tbl td:first-child{padding-inline-start:24px}
 .chip.more{border-style:dashed;color:var(--primary)}
@@ -470,7 +473,7 @@ const ap = (id, pid, doc, day, t, type, status, extra) => Object.assign({id, pid
 
 /* ---------- sample data ---------- */
 const SEED = () => ({
-  role: 'rec', closed: false, conflictDone: false, counted: null, cashConfirmed: false, lastReceipt: null, refundLines: [],
+  role: 'rec', branch: 'main', closed: false, conflictDone: false, counted: null, cashConfirmed: false, lastReceipt: null, refundLines: [],
   doctors: [
     {id:'hassan', name:'Dr. Hassan', field:'im',    week: wk([6],   '16:00','21:00','18:30'), late:0,       absent:false, early:0, inRoom:'a2', share:20},
     {id:'mona',   name:'Dr. Mona',   field:'ortho', week: wk([6],   '16:00','21:00','19:00'), late:17*60,   absent:false, early:0, inRoom:null, share:20},
@@ -517,15 +520,22 @@ const SEED = () => ({
     {id:'c1', appt:'a6', state:'open'}, {id:'c2', appt:'a7', state:'open'},
     {id:'c3', appt:'a8', state:'open'}, {id:'c4', appt:'a9', state:'open'},
   ],
+  branches: [
+    {id:'main',  name:'Main branch',  ar:'', addr:'Nasr City, Cairo', phone:'02 1234 5678', active:true},
+    {id:'maadi', name:'Maadi branch', ar:'', addr:'Maadi, Cairo',     phone:'02 8765 4321', active:true},
+  ],
+  // one account per person; m = membership per branch, with the role there (BR-ORG-04)
   users: [
-    {name:'Salma', email:'salma@clinic.example', role:'ra', field:'', active:true},
-    {name:'Nour', email:'nour@clinic.example', role:'rec', field:'', active:true},
-    {name:'Ahmed', email:'ahmed@clinic.example', role:'rec', field:'', active:true},
-    {name:'Dr. Hassan', email:'hassan@clinic.example', role:'doc', field:'im', active:true},
-    {name:'Dr. Mona', email:'mona@clinic.example', role:'doc', field:'ortho', active:true},
-    {name:'Dr. Tamer', email:'tamer@clinic.example', role:'doc', field:'ortho', active:true},
-    {name:'Dr. Karim', email:'karim@clinic.example', role:'doc', field:'dent', active:true},
-    {name:'Mr. Tarek', email:'tarek@clinic.example', role:'acc', field:'', active:true},
+    {id:'u1',  name:'Salma',      email:'salma@clinic.example',  field:'',      m:{main:{role:'ra', active:true}}},
+    {id:'u2',  name:'Nour',       email:'nour@clinic.example',   field:'',      m:{main:{role:'rec', active:true}, maadi:{role:'rec', active:true}}},
+    {id:'u3',  name:'Ahmed',      email:'ahmed@clinic.example',  field:'',      m:{main:{role:'rec', active:true}, maadi:{role:'ra', active:true}}},
+    {id:'u4',  name:'Dr. Hassan', email:'hassan@clinic.example', field:'im',    m:{main:{role:'doc', active:true}, maadi:{role:'doc', active:true}}},
+    {id:'u5',  name:'Dr. Mona',   email:'mona@clinic.example',   field:'ortho', m:{main:{role:'doc', active:true}}},
+    {id:'u6',  name:'Dr. Tamer',  email:'tamer@clinic.example',  field:'ortho', m:{main:{role:'doc', active:true}}},
+    {id:'u7',  name:'Dr. Karim',  email:'karim@clinic.example',  field:'dent',  m:{main:{role:'doc', active:true}}},
+    {id:'u8',  name:'Mr. Tarek',  email:'tarek@clinic.example',  field:'',      m:{main:{role:'acc', active:true}, maadi:{role:'acc', active:true}}},
+    {id:'u9',  name:'Yasmin',     email:'yasmin@clinic.example', field:'',      m:{maadi:{role:'rec', active:true}, main:{role:'rec', active:false}}},
+    {id:'u10', name:'Dr. Sherif', email:'sherif@clinic.example', field:'dent',  m:{maadi:{role:'doc', active:true}}},
   ],
   insurers: [
     {id:'misr', name:'Misr Insurance', disc:30, cov:80, since:'01 Jan 2027', active:true},
@@ -548,6 +558,12 @@ const D = id => S.doctors.find(d => d.id === id);
 const A = id => S.appts.find(a => a.id === id);
 const INS = id => S.insurers.find(i => i.id === id);
 const ME = () => ROLES[S.role].name;
+const BR = id => S.branches.find(b => b.id === id);
+const bname = id => { const b = BR(id); return b ? (LANG === 'ar' && b.ar ? esc(b.ar) : esc(T(b.name))) : ''; };
+const UID = id => S.users.find(u => u.id === id);
+const meUser = () => S.users.find(u => u.name === ME());
+// branches the signed-in person is active in (BR-ORG-06); the Owner sees every active branch
+const myBranches = () => S.branches.filter(b => b.active && (S.role === 'own' || (meUser() && meUser().m[b.id] && meUser().m[b.id].active)));
 
 /* ---------- roles and screens ---------- */
 const ROLES = {
@@ -555,14 +571,15 @@ const ROLES = {
   ra:  {name:'Salma',      label:'Receptionist Admin', nav:['today','book','patients','late','eod','|','schedule','accounts','prices','refund','prints']},
   doc: {name:'Dr. Hassan', label:'Doctor',             nav:['myday','earnings']},
   acc: {name:'Mr. Tarek',  label:'Accountant',         nav:['cash','reports']},
-  own: {name:'Dr. Amal',   label:'Owner',              nav:['reports','owner','accounts']},
+  own: {name:'Dr. Amal',   label:'Owner',              nav:['branches','accounts','reports','owner']},
 };
 const NAVLABEL = {today:'Today', book:'Book', patients:'Patients', late:'Doctor late / absent', eod:'End of day',
   schedule:'Doctors & schedules', accounts:'Accounts', prices:'Price list', refund:'Refunds', prints:'Printouts',
-  myday:'My day', earnings:'My earnings', fee:'Visit fee', extras:'Extras / split', cash:'Daily cash', reports:'Reports', owner:'Share % & insurers'};
+  branches:'Branches', myday:'My day', earnings:'My earnings', fee:'Visit fee', extras:'Extras / split', cash:'Daily cash', reports:'Reports', owner:'Share % & insurers'};
 const SCREENS = {
   screens:     {bare:true, render:()=>scIndex()},
   signin:      {w:'W-01', title:'Sign in', rel:'R1', role:'rec', users:'All', refs:'UC-01 · NFR-SEC-03 · FR-USR-04', bare:true, render:()=>scSignin()},
+  branch:      {w:'W-22', title:'Choose a branch', rel:'R1', role:'rec', users:'All', refs:'UC-01 · FR-USR-06 · BR-ORG-06', bare:true, render:()=>scBranch()},
   today:       {w:'W-02', title:'Today', rel:'R1', role:'rec', users:'Receptionists', refs:'UC-05, UC-08 · FR-ATT-04, FR-BKG-05 · J-01, J-03', render:()=>scToday(),
                 actions:()=>`<button class="btn" data-act="startBook" data-arg="walkin" ${S.closed ? 'disabled' : ''}>${ic('user-plus')}${T('Walk-in')}</button><button class="btn primary" data-act="startBook" ${S.closed ? 'disabled' : ''}>${ic('plus')}${T('Book')}</button>`},
   patients:    {w:'W-03', title:'Patients', rel:'R1', role:'rec', users:'Receptionists', refs:'UC-05 · FR-BKG-02 · BR-BKG-08 · FR-DPR-01 · J-01', render:()=>scPatients(),
@@ -574,8 +591,10 @@ const SCREENS = {
   late:        {w:'W-07', title:'Doctor late or absent', rel:'R1', role:'rec', users:'Receptionists', refs:'UC-04 · FR-BKG-09 · FR-SCH-05 · J-02, J-08', render:()=>scLate()},
   eod:         {w:'W-08', title:'End-of-day review', rel:'R1', role:'ra', users:'Receptionists, Receptionist Admin', refs:'UC-10 · FR-ATT-06 · BR-ATT-06 · J-04', render:()=>scEod()},
   schedule:    {w:'W-09', title:'Doctor schedule', rel:'R1', role:'ra', users:'Receptionist Admin', refs:'UC-03 · FR-SCH-03, 05 · BR-OVR-03 · J-08', render:()=>scSchedule()},
-  accounts:    {w:'W-10', title:'Accounts', rel:'R1', role:'ra', users:'Receptionist Admin, Owner', refs:'UC-02 · FR-USR-03 · BR-ACC-07', render:()=>scAccounts(),
-                actions:()=>`<button class="btn primary" data-act="newUser" ${canCreate().length ? '' : 'disabled'}>${ic('user-plus')}${T('New account')}</button>`},
+  accounts:    {w:'W-10', title:'Accounts', rel:'R1', role:'ra', users:'Receptionist Admin, Owner', refs:'UC-02 · FR-USR-03, 07 · BR-ORG-04, 05 · BR-ACC-07', render:()=>scAccounts(),
+                actions:()=>`<button class="btn primary" data-act="newUser" ${canCreate().length ? '' : 'disabled'}>${ic('user-plus')}${T('Add person')}</button>`},
+  branches:    {w:'W-23', title:'Branches', rel:'R1', role:'own', users:'Owner', refs:'UC-22 · FR-SCH-08 · BR-ORG-03', render:()=>scBranches(),
+                actions:()=>`<button class="btn primary" data-act="newBranch">${ic('plus')}${T('New branch')}</button>`},
   myday:       {w:'W-11', title:'My day', rel:'R1', role:'doc', users:'Doctor', refs:'UC-09 · FR-ATT-04 · BR-ACC-10 · J-05', render:()=>scMyday()},
   earnings:    {w:'W-12', title:'My earnings', rel:'R2', role:'doc', users:'Doctor', refs:'UC-20 · NFR-SEC-05 · FR-RPT-06 · J-05', render:()=>scEarnings()},
   fee:         {w:'W-13', title:'Visit fee at check-in', rel:'R2', role:'rec', users:'Receptionists', refs:'UC-14 · FR-PAY-03, 05 · J-03', render:()=>scFee()},
@@ -591,7 +610,7 @@ const SCREENS = {
 /* ---------- ui state helpers ---------- */
 function getUI(path){ return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), S.ui); }
 function setUI(path, v){
-  if (path === '$role'){ S.role = v; S.ui.pinOk = false; S.ui.pin = ''; const nav = ROLES[v].nav; if (!nav.includes(route())) go(nav[0]); return; }
+  if (path === '$role'){ S.role = v; S.ui.pinOk = false; S.ui.pin = ''; const mb = myBranches(); if (mb.length && !mb.some(b => b.id === S.branch)) S.branch = mb[0].id; const nav = ROLES[v].nav; if (!nav.includes(route())) go(nav[0]); return; }
   if (path === 'sdoc') S.ui.draft = null;
   const ks = path.split('.'); let o = S.ui;
   ks.slice(0, -1).forEach(k => { if (o[k] == null || typeof o[k] !== 'object') o[k] = {}; o = o[k]; });
@@ -698,16 +717,17 @@ const ICONS = {
   home: _p('M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8','M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'),
   lock: _r(3,11,18,11,2)+_p('M7 11V7a5 5 0 0 1 10 0v4'),
   mail: _r(2,4,20,16,2)+_p('m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'),
+  building: _r(4,2,16,20,2)+_p('M9 22v-4h6v4','M8 6h.01','M16 6h.01','M12 6h.01','M12 10h.01','M12 14h.01','M16 10h.01','M16 14h.01','M8 10h.01','M8 14h.01'),
 };
 const ic = (n, s = 16) => `<svg class="i" viewBox="0 0 24 24" style="width:${s}px;height:${s}px" aria-hidden="true">${ICONS[n] || ''}</svg>`;
-const NAVICON = {today:'calendar', book:'calendar-plus', patients:'users', late:'clock', eod:'clipboard-check', schedule:'calendar', accounts:'user-plus',
-  prices:'tag', refund:'undo', prints:'printer', myday:'stethoscope', earnings:'money', fee:'credit-card', extras:'layers', cash:'money', reports:'chart', owner:'settings'};
+const NAVICON = {branch:'building', today:'calendar', book:'calendar-plus', patients:'users', late:'clock', eod:'clipboard-check', schedule:'calendar', accounts:'user-plus',
+  branches:'building', prices:'tag', refund:'undo', prints:'printer', myday:'stethoscope', earnings:'money', fee:'credit-card', extras:'layers', cash:'money', reports:'chart', owner:'settings'};
 const NAVGROUPS = {
   rec: [['Front desk', ['today','book','patients','late','eod']], ['Payments', ['fee','extras','cash']], ['Documents', ['prints']]],
   ra:  [['Front desk', ['today','book','patients','late','eod']], ['Administration', ['schedule','accounts','prices','refund']], ['Documents', ['prints']]],
   doc: [['Doctor', ['myday','earnings']]],
   acc: [['Finance', ['cash','reports']]],
-  own: [['Owner', ['reports','owner','accounts']]],
+  own: [['Owner', ['branches','accounts','reports','owner']]],
 };
 const initials = n => n.replace(/^(Dr\.|Mr\.)\s*/, '').split(' ').map(x => x[0]).join('').slice(0, 2).toUpperCase();
 
@@ -729,7 +749,7 @@ const NAVPARENT = {patient:'patients', appointment:'today', checkin:'today'};
 function sidebar(cur){
   cur = NAVPARENT[cur] || cur;
   const me = ROLES[S.role];
-  return `<aside class="sidebar"><div class="sb-head"><a class="logo" href="#screens"><span class="logo-mark">${ic('heart-pulse', 20)}</span><span><b>${T('Clinic Name')}</b><small>${T('Main branch')}</small></span></a></div>
+  return `<aside class="sidebar"><div class="sb-head"><a class="logo" href="#screens"><span class="logo-mark">${ic('heart-pulse', 20)}</span><span><b>${T('Clinic Name')}</b><small>${bname(S.branch)}</small></span></a></div>
     <nav class="sb-nav" aria-label="${T('Menu')}">${NAVGROUPS[S.role].map(([g, items]) => `<div><div class="sb-group-label">${T(g)}</div>${items.map(r =>
       `<a href="#${r}" class="nav-item ${r === cur ? 'active' : ''}" ${r === cur ? 'aria-current="page"' : ''}>${ic(NAVICON[r])}<span>${T(NAVLABEL[r])}</span>${badge(r)}</a>`).join('')}</div>`).join('')}</nav>
     <div class="sb-user"><span class="avatar">${initials(me.name)}</span><span class="grow"><b>${T(me.name)}</b><small>${T(me.label)}</small></span>
@@ -738,7 +758,8 @@ function sidebar(cur){
 function topbar(sc){
   const open = S.calls.filter(c => c.state !== 'resolved').length, desk = S.role === 'rec' || S.role === 'ra';
   return `<header class="topbar"><button class="btn ghost icon menu-btn" data-act="navToggle" aria-label="${T('Menu')}">${ic('menu', 18)}</button>
-    <div class="crumbs"><span>${T('Clinic Name')}</span>${ic('chevron-right', 14)}<b>${T(sc.title)}</b></div>
+    <div class="crumbs"><span>${T('Clinic Name')}</span>${ic('chevron-right', 14)}<span>${bname(S.branch)}</span>${ic('chevron-right', 14)}<b>${T(sc.title)}</b></div>
+    <button class="btn ghost" data-act="go" data-arg="branch" title="${T('Switch branch')}" aria-label="${T('Switch branch')}">${ic('building')}<span class="sw-label">${T('Switch branch')}</span></button>
     ${desk ? `<form class="search-trigger" data-form="search" role="search">${ic('search')}<label class="sr" for="tsearch">${T('Search patient by phone or name')}</label><input id="tsearch" name="q" type="search" placeholder="${T('Search patient by phone or name')}"></form>` : '<span class="spacer"></span>'}
     ${desk ? `<button class="btn ghost icon bell" data-act="go" data-arg="late" aria-label="${T('Call list')}" title="${T('Call list')}">${ic('bell', 18)}${open ? '<span class="dot"></span>' : ''}</button>` : ''}</header>`;
 }
@@ -787,7 +808,7 @@ function renderNow(){
   const body = sc.render();
   let html = `<div class="frame">${protobar()}`;
   if (r === 'screens') html += `<div class="landing">${body}</div>`;
-  else if (r === 'signin') html += body;
+  else if (r === 'signin' || r === 'branch') html += body;
   else html += `<div class="app ${S.ui.navOpen ? 'nav-open' : ''}" data-act-bg="1">${sidebar(r)}<div class="main">${topbar(sc)}<div class="content" id="main"><div class="page">${head(sc, sc.actions ? sc.actions() : '')}${body}</div></div></div></div>`;
   html += `</div>${modalHtml()}${S.toast ? `<div class="toasts"><div class="toast" role="status">${ic('circle-check', 18)}<div>${S.toast}</div></div></div>` : ''}`;
   const tpl = document.createElement('div'); tpl.innerHTML = html;
@@ -813,10 +834,10 @@ function scIndex(){
     return `<button class="scard" data-act="open" data-arg="${r}"><span class="row"><span class="iconbox">${ic(r === 'signin' ? 'lock' : NAVICON[r] || 'grid', 18)}</span><span class="grow"></span><span class="wid">${s.w}</span><span class="rel ${s.rel === 'R2' ? 'r2' : ''}">${s.rel}</span></span>
       <span class="t">${T(s.title)}</span><small class="muted">${T('For')}: ${T(s.users)}</small><small class="refs">${s.refs}</small><span class="go">${T('Open')} ${ic('arrow-right', 14)}</span></button>`; };
   return `<div class="landing-inner">
-  <section class="hero"><span class="hero-tag">${T('UX · Phase 2 · v1.0')}</span><h1>${T('Clinic system — clickable wireframes')}</h1>
+  <section class="hero"><span class="hero-tag">${T('UX · Phase 2 · v1.1')}</span><h1>${T('Clinic system — clickable wireframes')}</h1>
     <p>${T('Click through the screens the way the staff will use them. Every screen has its ID (W-xx) and the requirements it comes from, so you can trace it back to the SRS. The data is sample data and nothing is saved.')}</p>
     <div class="row mt"><button class="btn hw" data-act="open" data-arg="today">${ic('calendar')}${T('Open as receptionist')}</button><button class="btn hg" data-act="open" data-arg="signin">${ic('lock')}${T('Start from sign in')}</button></div>
-    <div class="hero-stats"><div><b>21</b><small>${T('screens')}</small></div><div><b>5</b><small>${T('user roles')}</small></div><div><b>5</b><small>${T('usability tasks')}</small></div><div><b>AR · EN</b><small>${T('right-to-left ready')}</small></div></div></section>
+    <div class="hero-stats"><div><b>23</b><small>${T('screens')}</small></div><div><b>5</b><small>${T('user roles')}</small></div><div><b>5</b><small>${T('usability tasks')}</small></div><div><b>AR · EN</b><small>${T('right-to-left ready')}</small></div></div></section>
   <div class="how">${['Use "View as" in the dark bar to see what each user sees.', 'Press عربي to see the Arabic, right-to-left layout.', 'R2 screens (payments, reports) come in Release 2.', 'Reset sample data brings everything back to the start.'].map((x, i) => `<div><span class="no">${i + 1}</span><span>${T(x)}</span></div>`).join('')}</div>
   <div class="sec-title"><div><span class="eyebrow">${T('Usability check')}</span><h2>${T('Usability tasks')}</h2></div><p>${T('These are the tasks receptionists try without help in the usability check (User Journeys §5).')}</p></div>
   <div class="grid">${TASKS.map(t => `<button class="scard" data-act="task" data-arg="${t.id}"><span class="row"><span class="iconbox">${ic(t.icon, 18)}</span><span class="grow"></span><span class="wid">${t.id}</span></span><span class="t">${T(t.title)}</span><span class="muted">${T(t.text)}</span><small class="refs">${T(t.goal)}</small><span class="go">${T(t.start)} ${ic('arrow-right', 14)}</span></button>`).join('')}</div>
@@ -826,12 +847,13 @@ function scIndex(){
 }
 
 /* ---------- W-01 sign in ---------- */
+const loginSide = () => `<div class="login-side"><a class="logo" href="#screens"><span class="logo-mark">${ic('heart-pulse', 20)}</span><span><b>${T('Clinic Name')}</b><small>${T('Clinic system')}</small></span></a>
+      <div><h2>${T('Every doctor, every appointment, one screen.')}</h2><p>${T('Book in seconds, see who is late, and close the day without paper.')}</p></div>
+      <div class="login-stats"><div><b>${S.branches.filter(b => b.active).length}</b><small>${T('branches')}</small></div><div><b>3</b><small>${T('fields')}</small></div><div><b>AR · EN</b><small>${T('languages')}</small></div></div></div>`;
 function scSignin(){
   const tries = S.ui.tries || 0, locked = tries >= 5;
   const demo = [['nour','Nour','Receptionist'],['salma','Salma','Receptionist Admin'],['hassan','Dr. Hassan','Doctor'],['tarek','Mr. Tarek','Accountant'],['amal','Dr. Amal','Owner']];
-  return `<div class="login"><div class="login-side"><a class="logo" href="#screens"><span class="logo-mark">${ic('heart-pulse', 20)}</span><span><b>${T('Clinic Name')}</b><small>${T('Main branch')}</small></span></a>
-      <div><h2>${T('Every doctor, every appointment, one screen.')}</h2><p>${T('Book in seconds, see who is late, and close the day without paper.')}</p></div>
-      <div class="login-stats"><div><b>4</b><small>${T('doctors today')}</small></div><div><b>3</b><small>${T('fields')}</small></div><div><b>AR · EN</b><small>${T('languages')}</small></div></div></div>
+  return `<div class="login">${loginSide()}
     <div class="login-form"><div class="box">
       <span class="wid" style="align-self:flex-start">W-01 · UC-01 · NFR-SEC-03</span>
       <h1>${T('Sign in')}</h1><p class="muted">${T('Use the email the clinic gave you.')}</p>
@@ -843,6 +865,19 @@ function scSignin(){
       <div class="or">${T('Prototype: sample accounts')}</div>
       <div class="demo">${demo.map(([e, n, r]) => `<button data-act="demoUser" data-arg="${e}"><span class="avatar">${initials(n)}</span><span><b>${T(n)}</b><small>${T(r)}</small></span></button>`).join('')}</div>
       <small class="muted mt">${T('Any password works; leave it empty to see the error.')}</small></div></div></div>`;
+}
+
+/* ---------- W-22 choose a branch ---------- */
+function scBranch(){
+  const u = meUser(), list = myBranches();
+  const roleIn = b => S.role === 'own' ? 'Owner' : ROLELBL[u.m[b.id].role];
+  return `<div class="login">${loginSide()}<div class="login-form"><div class="box">
+      <span class="wid" style="align-self:flex-start">W-22 · UC-01 · FR-USR-06 · BR-ORG-06</span>
+      <h1>${T('Choose a branch')}</h1><p class="muted">${T('Signed in as')} ${T(ME())}. ${T('You see only the branches you work in, with your role in each.')}</p>
+      ${list.length ? `<div class="demo one mt">${list.map(b => `<button data-act="openBranch" data-arg="${b.id}" class="${b.id === S.branch ? 'on' : ''}"><span class="avatar">${ic('building', 16)}</span><span><b>${bname(b.id)}</b><small>${T(roleIn(b))} · ${esc(T(b.addr))}</small></span></button>`).join('')}</div>`
+        : `<div class="alert danger mt">${ic('alert')}${T('You are not active in any branch. Contact the Receptionist Admin.')}</div>`}
+      <button class="btn ghost mt" data-act="go" data-arg="signin">${ic('log-out')}${T('Sign out')}</button>
+      <small class="muted mt">${T('Prototype: every branch shows the same sample appointments.')}</small></div></div></div>`;
 }
 
 /* ---------- W-02 today ---------- */
@@ -897,7 +932,7 @@ function scPatients(){
   def('plist', 'today'); const q = def('pq', '').trim();
   const todays = S.appts.filter(a => a.day === 0).sort((x, y) => x.t - y.t), nToday = new Set(todays.map(a => a.pid)).size;
   let h = `<div class="toolbar">${seg('plist', [['today', `${T('Today')} · ${nToday}`], ['all', `${T('All patients')} · ${S.patients.length}`]])}
-    ${searchBox('pq', T('Search by name or phone'))}</div>`;
+    ${searchBox('pq', T('Search by name or phone'))}</div><small class="muted">${ic('info', 14)} ${T('Patients are shared by all branches.')}</small>`;
   if (S.ui.plist === 'today'){
     const rows = todays.filter(a => pMatch(P(a.pid), q));
     h += `<div class="table-wrap"><table class="tbl"><thead><tr><th>${T('Time')}</th><th>${T('Patient')}</th><th>${T('Doctor')}</th><th>${T('Visit')}</th><th>${T('Status')}</th><th></th></tr></thead><tbody>
@@ -1217,21 +1252,61 @@ function scSchedule(){
 /* ---------- W-10 accounts ---------- */
 const ROLELBL = {ra:'Receptionist Admin', rec:'Receptionist', doc:'Doctor', acc:'Accountant', own:'Owner'};
 const canCreate = () => S.role === 'own' ? ['ra', 'acc'] : S.role === 'ra' ? ['rec', 'doc'] : [];
+// the branch whose staff is shown: the open branch; the Owner can pick any branch
+const accB = () => S.role === 'own' && BR(S.ui.accBranch) ? S.ui.accBranch : S.branch;
+const emailUser = em => S.users.find(u => u.email.toLowerCase() === String(em).trim().toLowerCase());
 function newUserHtml(){
-  const can = canCreate(), em = S.ui.mu.email || '';
-  return `${fld(T('Full name'), inp('mu.name', 'autocomplete="off"'), {req:true, for: fid('mu.name')})}
-    ${fld(T('Email'), inp('mu.email', 'type="email" autocomplete="off" placeholder="name@clinic.example"'), {req:true, for: fid('mu.email'), help: T('The new user gets an email with a link to set the password.'), err: em && !em.includes('@') ? T('Enter a full email address.') : ''})}
-    ${fld(T('Role'), seg('mu.role', can.map(r => [r, T(ROLELBL[r])]), 'full'))}
-    ${S.ui.mu.role === 'doc' ? reveal(fld(T('Field'), sel('mu.field', Object.entries(FIELDS).map(([k, v]) => [k, T(v)])), {for: fid('mu.field')})) : ''}`;
+  const can = canCreate(), mu = S.ui.mu, b = accB(), em = mu.email || '', used = em.includes('@') && emailUser(em);
+  let h = `<p class="sub">${T('Branch')}: <b>${bname(b)}</b></p>${fld(T('Who'), seg('mu.mode', [['existing', T('Existing staff member')], ['new', T('New person')]], 'full'))}`;
+  if (mu.mode === 'existing'){
+    const q = String(mu.q || '').trim().toLowerCase();
+    const list = S.users.filter(u => !(u.m[b] && u.m[b].active) && (!q || u.name.toLowerCase().includes(q) || T(u.name).includes(mu.q) || u.email.includes(q)));
+    h += reveal(`${searchBox('mu.q', T('Search staff by name or email'))}
+      ${list.length ? `<div class="demo one mt">${list.map(u => { const others = Object.keys(u.m).filter(k => k !== b && u.m[k].active).map(bname).join(', ');
+        return `<button data-act="muPick" data-arg="${u.id}" class="${mu.pick === u.id ? 'on' : ''}"><span class="avatar">${initials(u.name)}</span><span><b>${esc(T(u.name))}</b><small>${esc(u.email)}${others ? ' · ' + others : ''}${u.m[b] ? ' · ' + T('Deactivated here — will be reactivated') : ''}</small></span></button>`; }).join('')}</div>`
+        : `<p class="muted mt">${T('No matching staff member.')}</p>`}`);
+  } else {
+    h += reveal(`${fld(T('Full name'), inp('mu.name', 'autocomplete="off"'), {req:true, for: fid('mu.name')})}
+      ${fld(T('Email'), inp('mu.email', 'type="email" autocomplete="off" placeholder="name@clinic.example"'), {req:true, for: fid('mu.email'), help: T('The new user gets an email with a link to set the password.'),
+        err: em && !em.includes('@') ? T('Enter a full email address.') : used ? `${T('This email is already used by')} ${esc(T(used.name))}. <a href="#" data-act="muUseExisting" data-arg="${used.id}">${T('Add this person instead')}</a>` : ''})}`);
+  }
+  h += `${fld(T('Role in this branch'), seg('mu.role', can.map(r => [r, T(ROLELBL[r])]), 'full'))}
+    ${mu.mode === 'new' && mu.role === 'doc' ? reveal(fld(T('Field'), sel('mu.field', Object.entries(FIELDS).map(([k, v]) => [k, T(v)])), {for: fid('mu.field')})) : ''}`;
+  return h;
 }
 function scAccounts(){
-  const can = canCreate();
+  const can = canCreate(), b = accB();
+  const rows = S.users.filter(u => u.m[b]);
   return `${!can.length ? `<div class="alert info">${ic('info')}${T('Only the Owner and the Receptionist Admin create accounts.')}</div>` : ''}
-    <div class="table-wrap"><table class="tbl"><thead><tr><th>${T('Name')}</th><th>${T('Role')}</th><th>${T('Field')}</th><th>${T('Status')}</th><th></th></tr></thead><tbody>
-    ${S.users.map((u, i) => `<tr><td><span class="t1">${esc(T(u.name))}</span><span class="t2">${esc(u.email)}</span></td><td>${T(ROLELBL[u.role])}</td><td>${u.field ? T(FIELDS[u.field]) : '<span class="muted">—</span>'}</td>
-      <td>${u.active ? `<span class="st completed">${T('Active')}</span>` : `<span class="st cancelled">${T('Deactivated')}</span>`}</td>
-      <td style="text-align:end"><button class="btn ${u.active ? 'ghost' : ''}" data-act="toggleUser" data-arg="${i}" ${can.length ? '' : 'disabled'}>${u.active ? T('Deactivate') : T('Activate')}</button></td></tr>`).join('')}</tbody></table></div>
-    <small class="muted">${T('Accounts are never deleted, only deactivated. Owner creates the Receptionist Admin and Accountant; the Receptionist Admin creates receptionists and doctors.')}</small>`;
+    ${S.role === 'own' ? `<div class="toolbar">${fld(T('Branch'), sel('accBranch', S.branches.map(x => [x.id, (LANG === 'ar' && x.ar) ? x.ar : T(x.name)])), {for: fid('accBranch')})}</div>` : `<p class="muted" style="margin:0">${T('Staff of')} <b>${bname(b)}</b></p>`}
+    <div class="table-wrap"><table class="tbl"><thead><tr><th>${T('Name')}</th><th>${T('Role in this branch')}</th><th>${T('Other branches')}</th><th>${T('Field')}</th><th>${T('Status in this branch')}</th><th></th></tr></thead><tbody>
+    ${rows.map(u => { const m = u.m[b], others = Object.keys(u.m).filter(k => k !== b && u.m[k].active && BR(k));
+      return `<tr><td><span class="t1">${esc(T(u.name))}</span><span class="t2">${esc(u.email)}</span></td><td>${T(ROLELBL[m.role])}</td>
+      <td>${others.length ? others.map(k => `${bname(k)} <span class="muted">(${T(ROLELBL[u.m[k].role])})</span>`).join('<br>') : '<span class="muted">—</span>'}</td>
+      <td>${u.field ? T(FIELDS[u.field]) : '<span class="muted">—</span>'}</td>
+      <td>${m.active ? `<span class="st completed">${T('Active')}</span>` : `<span class="st cancelled">${T('Deactivated')}</span>`}</td>
+      <td style="text-align:end"><button class="btn ${m.active ? 'ghost' : ''}" data-act="toggleUser" data-arg="${u.id}" ${can.length ? '' : 'disabled'}>${m.active ? T('Deactivate in this branch') : T('Reactivate')}</button></td></tr>`; }).join('')}</tbody></table></div>
+    <small class="muted">${T('People are never deleted. Deactivating a person here removes access to this branch only; they keep their other branches. Owner adds the Receptionist Admin and Accountant; the Receptionist Admin adds receptionists and doctors.')}</small>`;
+}
+
+/* ---------- W-23 branches (owner) ---------- */
+const branchFuture = id => id === 'main' ? S.appts.filter(a => a.status === 'booked').length : 0; // prototype: sample appointments belong to the main branch
+const branchStaff = id => S.users.filter(u => u.m[id] && u.m[id].active).length;
+function branchHtml(id){
+  const mb = S.ui.mb, dup = mb.name.trim() && S.branches.some(b => b.id !== id && b.name.toLowerCase() === mb.name.trim().toLowerCase());
+  return `${fld(T('Name (English)'), inp('mb.name', 'autocomplete="off"'), {req:true, for: fid('mb.name'), err: dup ? T('A branch with this name already exists.') : ''})}
+    ${fld(T('Name (Arabic)'), inp('mb.ar', 'autocomplete="off" dir="rtl"'), {opt:true, for: fid('mb.ar')})}
+    ${fld(T('Address'), inp('mb.addr', 'autocomplete="off"'), {req:true, for: fid('mb.addr')})}
+    ${fld(T('Phone'), inp('mb.phone', 'type="tel" autocomplete="off"'), {opt:true, for: fid('mb.phone')})}`;
+}
+const branchOk = id => { const mb = S.ui.mb; return mb.name.trim() && mb.addr.trim() && !S.branches.some(b => b.id !== id && b.name.toLowerCase() === mb.name.trim().toLowerCase()); };
+function scBranches(){
+  return `<div class="table-wrap"><table class="tbl"><thead><tr><th>${T('Branch')}</th><th>${T('Phone')}</th><th>${T('Staff')}</th><th>${T('Status')}</th><th></th></tr></thead><tbody>
+    ${S.branches.map(b => `<tr><td><span class="t1">${bname(b.id)}</span><span class="t2">${esc(T(b.addr))}</span></td><td class="num">${esc(b.phone || '—')}</td><td>${branchStaff(b.id)}</td>
+      <td>${b.active ? `<span class="st completed">${T('Active')}</span>` : `<span class="st cancelled">${T('Deactivated')}</span>`}</td>
+      <td style="text-align:end"><div class="row end"><button class="btn ghost" data-act="branchStaff" data-arg="${b.id}">${ic('users')}${T('Staff')}</button><button class="btn ghost" data-act="editBranch" data-arg="${b.id}">${T('Edit')}</button>
+        <button class="btn ${b.active ? 'ghost' : ''}" data-act="${b.active ? 'askDeactBranch' : 'reactBranch'}" data-arg="${b.id}">${b.active ? T('Deactivate') : T('Reactivate')}</button></div></td></tr>`).join('')}</tbody></table></div>
+    <small class="muted">${T('Branches are never deleted, only deactivated. Only the Owner manages branches. Patients, fields and visit types are shared by all branches.')}</small>`;
 }
 
 /* ---------- W-11 my day (doctor) ---------- */
@@ -1389,7 +1464,7 @@ function scCash(){
   const canCount = S.role === 'rec' || S.role === 'ra', canSave = canCount && counted != null && (!diff || S.ui.creason.trim());
   const tile = (l, v) => `<div class="tile"><small>${T(l)}</small><b>${v}</b></div>`;
   const savedDiff = S.counted != null ? S.counted - expected : diff;
-  return `<p class="muted" style="margin:0">${T(DAYS[0])} · ${T('Main branch')}</p>
+  return `<p class="muted" style="margin:0">${T(DAYS[0])} · ${bname(S.branch)}</p>
   <div class="tiles">${tile('Cash', money(c.cash))}${tile('Card', money(c.card))}${tile('Bank transfer', money(c.bank))}${tile('Refunds', '− ' + money(refunds))}
     ${tile('Discounts', money(c.disc) + ` <small>(${c.discN})</small>`)}${tile('Insurers owe', money(c.insurers))}${tile('New balances', money(c.balances))}</div>
   <div class="g-main"><div class="card"><h2>${T('Cash count')}</h2>
@@ -1421,7 +1496,7 @@ function scReports(){
     <p class="muted mt"><small>${T('After 1 year unpaid the accountant is notified; it becomes bad debt only when the accountant confirms.')}</small></p>`;
   else body = `<table class="tbl"><thead><tr><th>${T('Insurer')}</th><th class="num">${T('Insured visits')}</th><th class="num">${T('Insurer owes')}</th></tr></thead><tbody>
     ${S.insurers.map((x, i) => `<tr><td>${T(x.name)}</td><td class="num">${[64, 31, 12][i] || 0}</td><td class="num">${money([2240000, 1120000, 300000][i] || 0)}</td></tr>`).join('')}</tbody></table>`;
-  return `<div class="row">${field(T('Period'), sel('rper', [['day', T('Today')], ['week', T('This week')], ['month', T('This month')]]))}${field(T('Branch'), sel('rbranch', [['all', T('All')], ['main', T('Main branch')]]))}
+  return `<div class="row">${field(T('Period'), sel('rper', [['day', T('Today')], ['week', T('This week')], ['month', T('This month')]]))}${field(T('Branch'), sel('rbranch', [['all', T('All')]].concat(S.branches.map(b => [b.id, bname(b.id)]))))}
     ${field(T('Doctor'), sel('rdoc', [['all', T('All')]].concat(S.doctors.map(d => [d.id, T(d.name)]))))}</div>
   <div class="tiles"><div class="tile big"><small>${T('Visits')}</small><b>412</b></div><div class="tile big"><small>${T('Revenue')}</small><b>186,400.00</b></div><div class="tile big"><small>${T('Outstanding')}</small><b>${money(S.balances.filter(b => b.state === 'open').reduce((s, b) => s + b.amt, 0))}</b></div></div>
   <div class="tabs">${tab('visits', 'Visits')}${tab('revenue', 'Revenue per doctor')}${tab('balances', 'Balances')}${tab('insurers', 'Insurers')}</div>
@@ -1475,7 +1550,7 @@ function scPrints(){
   if (S.ui.ptab === 'receipt'){
     const r = S.lastReceipt || {no:'R-2026-01842', when:'12 Dec 2026 16:05', by:'Nour', pid:'p1', doc:'mona', type:'N', lines:[['Price', 100000], ['Insurance disc. 30%', -30000], ['Insurer 80%', -56000], ['Apology disc. 50%', -7000]], paid:7000, method:'cash', bal:'Balance due 14 Dec', balAmt:30000};
     const p = P(r.pid), d = D(r.doc);
-    body = `<div class="receipt" dir="${LANG === 'ar' ? 'rtl' : 'ltr'}"><div class="c"><b>${T('Clinic Name')}</b><br>${T('Main branch')} · 02 1234 5678</div><hr>
+    body = `<div class="receipt" dir="${LANG === 'ar' ? 'rtl' : 'ltr'}"><div class="c"><b>${T('Clinic Name')}</b><br>${bname(S.branch)} · ${esc(BR(S.branch).phone)}</div><hr>
       <div>${T('Receipt')} ${r.no}${r.copy ? ' · ' + T('COPY') : ''}</div><div>${r.when} · ${T(r.by)}</div><hr><div>${pname(p)} ${p.phone}</div><div>${T(d.name)} · ${T(FIELDS[d.field])} · ${T(TYPES[r.type].label)}</div><hr>
       ${r.lines.map(l => `<div class="l"><span>${esc(T(l[0]))}</span><span>${l[1] < 0 ? '- ' + money(-l[1]) : money(l[1])}</span></div>`).join('')}<hr>
       <div class="l"><b>${T('PAID')} (${T(r.method)})</b><b>${money(r.paid)}</b></div>${r.balAmt ? `<div class="l"><span>${T(r.bal)}</span><span>${money(r.balAmt)}</span></div>` : ''}<hr>
@@ -1533,7 +1608,24 @@ const ACT = {
     if (!String(S.ui.pwd || '').trim() || !String(S.ui.email || '').includes('@')){ S.ui.loginErr = true; S.ui.tries = (S.ui.tries || 0) + 1; return; }
     const map = {nour:'rec', salma:'ra', hassan:'doc', tarek:'acc', amal:'own'};
     S.role = map[S.ui.email.split('@')[0].toLowerCase()] || 'rec'; S.ui.loginErr = false; S.ui.tries = 0;
-    go(ROLES[S.role].nav[0]); toast(T('Signed in as') + ' ' + T(ME())); },
+    go('branch'); },
+  openBranch: id => { S.branch = id; S.ui.accBranch = id; go(ROLES[S.role].nav[0]); toast(T('Opened') + ': ' + bname(id)); },
+  /* branches (owner) */
+  newBranch: () => { S.ui.mb = {name:'', ar:'', addr:'', phone:''};
+    openModal({title: T('New branch'), html: () => branchHtml(null), can: () => branchOk(null), ok: T('Create branch'), act:'createBranch'}); },
+  createBranch: () => { const mb = S.ui.mb, id = nid('b');
+    S.branches.push({id, name: mb.name.trim(), ar: mb.ar.trim(), addr: mb.addr.trim(), phone: mb.phone.trim(), active:true});
+    S.modal = null; S.ui.accBranch = id; go('accounts'); toast(T('Branch created. Add its Receptionist Admin first.')); },
+  editBranch: id => { const b = BR(id); S.ui.mb = {name: b.name, ar: b.ar || '', addr: b.addr, phone: b.phone || ''};
+    openModal({title: T('Edit branch'), html: () => branchHtml(id), can: () => branchOk(id), ok: T('Save'), act:'saveBranch', arg:id}); },
+  saveBranch: id => { const b = BR(id), mb = S.ui.mb; Object.assign(b, {name: mb.name.trim(), ar: mb.ar.trim(), addr: mb.addr.trim(), phone: mb.phone.trim()}); S.modal = null; toast(T('Branch saved.')); },
+  askDeactBranch: id => { const n = branchFuture(id);
+    openModal({title: T('Deactivate branch?') + ' ' + bname(id),
+      html: n ? `<div class="alert danger">${ic('alert')}${n} ${T('future appointments must be rescheduled first.')}</div>` : `<p class="sub">${T('The branch takes no new bookings and disappears from staff branch lists. Its history and reports are kept.')}</p>`,
+      can: () => !n, ok: T('Deactivate branch'), act:'deactBranch', arg:id, danger:true}); },
+  deactBranch: id => { BR(id).active = false; if (S.branch === id){ const mb = myBranches(); if (mb.length) S.branch = mb[0].id; } S.modal = null; toast(T('Branch deactivated.')); },
+  reactBranch: id => { BR(id).active = true; toast(T('Branch active again.')); },
+  branchStaff: id => { S.ui.accBranch = id; go('accounts'); },
   /* patients */
   findPatient: q => { S.ui.pq = q; S.ui.plist = 'all'; go('patients'); },
   openPatient: id => { S.ui.prof = id; go('patient'); },
@@ -1636,10 +1728,19 @@ const ACT = {
   leave: () => { S.ui.ldoc = S.ui.sdoc; S.ui.ltype = 'leave'; go('late'); },
   saveReduced: () => { S.ui.rreason = ''; toast(T('Reduced week saved for one week.')); },
   /* accounts */
-  newUser: () => { const can = canCreate(); S.ui.mu = {name:'', email:'', role: can[0], field:'im'};
-    openModal({title: T('New account'), html: newUserHtml, can: () => S.ui.mu.name.trim() && S.ui.mu.email.includes('@'), ok: T('Create account'), act:'createUser'}); },
-  createUser: () => { const m = S.ui.mu; S.users.push({name: m.name.trim(), email: m.email.trim(), role: m.role, field: m.role === 'doc' ? m.field : '', active:true}); S.modal = null; toast(T('Account created. Email with a link to set the password sent (simulated).')); },
-  toggleUser: i => { const u = S.users[+i]; u.active = !u.active; toast(esc(T(u.name)) + ': ' + (u.active ? T('active') : T('deactivated'))); },
+  newUser: () => { const can = canCreate(); S.ui.mu = {mode:'existing', q:'', pick:null, name:'', email:'', role: can[0], field:'im'};
+    openModal({title: T('Add person'), html: newUserHtml, ok: T('Add to branch'), act:'createUser',
+      can: () => { const m = S.ui.mu; return m.mode === 'existing' ? !!UID(m.pick) : m.name.trim() && m.email.includes('@') && !emailUser(m.email); }}); },
+  muPick: id => { S.ui.mu.pick = id; },
+  muUseExisting: id => { Object.assign(S.ui.mu, {mode:'existing', q:'', pick:id}); },
+  createUser: () => { const m = S.ui.mu, b = accB();
+    if (m.mode === 'existing'){ const u = UID(m.pick); u.m[b] = {role: m.role, active:true}; S.modal = null;
+      toast(esc(T(u.name)) + ' ' + T('added to') + ' ' + bname(b) + ' ' + T('as') + ' ' + T(ROLELBL[m.role]) + '.'); return; }
+    S.users.push({id: nid('u'), name: m.name.trim(), email: m.email.trim(), field: m.role === 'doc' ? m.field : '', m:{[b]:{role: m.role, active:true}}});
+    S.modal = null; toast(T('Account created. Email with a link to set the password sent (simulated).')); },
+  toggleUser: id => { const u = UID(id), b = accB(), m = u.m[b]; m.active = !m.active;
+    toast(esc(T(u.name)) + ': ' + (m.active ? T('active again in') : T('deactivated in')) + ' ' + bname(b) + (m.active ? '' : '. ' + T('Other branches are not affected.')));
+    if (!m.active && u === meUser() && b === S.branch) go('branch'); },
   /* doctor */
   askDone: id => { const p = P(A(id).pid); openModal({title: T('Mark') + ' ' + pname(p) + ' ' + T('as completed?'), html: `<p class="sub">${T('Then choose on the Ready switch whether reception can send the next patient.')}</p><p class="muted">${T('You cannot undo this. Only the Receptionist Admin can.')}</p>`, ok: T('Visit completed'), act:'doDone', arg:id}); },
   doDone: id => { const a = A(id), d = D(a.doc); a.status = 'completed'; hist(a, 'Completed by ' + ME()); d.inRoom = null; S.modal = null;
@@ -1706,6 +1807,26 @@ window.addEventListener('hashchange', render);
 
 /* ---------- Arabic ---------- */
 const AR = {
+  'Choose a branch':'اختر الفرع','Branches':'الفروع','Switch branch':'تغيير الفرع','Clinic system':'نظام العيادة','branches':'فروع',
+  'You see only the branches you work in, with your role in each.':'تظهر لك الفروع التي تعمل بها فقط، مع دورك في كل منها.',
+  'You are not active in any branch. Contact the Receptionist Admin.':'لست مفعّلاً في أي فرع. تواصل مع مشرف الاستقبال.',
+  'Prototype: every branch shows the same sample appointments.':'النموذج: كل الفروع تعرض نفس المواعيد التجريبية.',
+  'Opened':'تم فتح','Maadi branch':'فرع المعادي','Nasr City, Cairo':'مدينة نصر، القاهرة','Maadi, Cairo':'المعادي، القاهرة',
+  'New branch':'فرع جديد','Create branch':'إنشاء الفرع','Edit branch':'تعديل الفرع','Address':'العنوان','Staff':'الموظفون','Edit':'تعديل','Reactivate':'إعادة التفعيل',
+  'Name (English)':'الاسم (بالإنجليزية)','Name (Arabic)':'الاسم (بالعربية)','A branch with this name already exists.':'يوجد فرع بهذا الاسم بالفعل.',
+  'Branch created. Add its Receptionist Admin first.':'تم إنشاء الفرع. أضف مشرف الاستقبال أولاً.','Branch saved.':'تم حفظ الفرع.',
+  'Deactivate branch?':'إيقاف الفرع؟','Deactivate branch':'إيقاف الفرع','Branch deactivated.':'تم إيقاف الفرع.','Branch active again.':'عاد الفرع للعمل.',
+  'future appointments must be rescheduled first.':'موعداً قادماً يجب إعادة جدولتها أولاً.',
+  'The branch takes no new bookings and disappears from staff branch lists. Its history and reports are kept.':'لن يقبل الفرع حجوزات جديدة ولن يظهر في قوائم فروع الموظفين. يبقى سجله وتقاريره.',
+  'Branches are never deleted, only deactivated. Only the Owner manages branches. Patients, fields and visit types are shared by all branches.':'لا تُحذف الفروع أبداً، بل تُوقف. المالك وحده يدير الفروع. المرضى والتخصصات وأنواع الزيارات مشتركة بين كل الفروع.',
+  'Add person':'إضافة شخص','Add to branch':'إضافة إلى الفرع','Who':'من','Existing staff member':'موظف حالي','New person':'شخص جديد',
+  'Search staff by name or email':'ابحث عن موظف بالاسم أو البريد','No matching staff member.':'لا يوجد موظف مطابق.',
+  'Deactivated here — will be reactivated':'موقوف هنا — سيُعاد تفعيله','This email is already used by':'هذا البريد مستخدم بالفعل لـ','Add this person instead':'أضف هذا الشخص بدلاً من ذلك',
+  'Role in this branch':'الدور في هذا الفرع','Other branches':'فروع أخرى','Status in this branch':'الحالة في هذا الفرع','Staff of':'موظفو',
+  'Deactivate in this branch':'إيقاف في هذا الفرع','added to':'أُضيف إلى','as':'بدور','deactivated in':'تم إيقافه في','active again in':'عاد للعمل في',
+  'Other branches are not affected.':'لا تتأثر الفروع الأخرى.','Deactivated':'موقوف','Status':'الحالة',
+  'People are never deleted. Deactivating a person here removes access to this branch only; they keep their other branches. Owner adds the Receptionist Admin and Accountant; the Receptionist Admin adds receptionists and doctors.':'لا يُحذف أي شخص أبداً. الإيقاف هنا يمنع الوصول لهذا الفرع فقط ويبقى الشخص في فروعه الأخرى. المالك يضيف مشرف الاستقبال والمحاسب؛ ومشرف الاستقبال يضيف موظفي الاستقبال والأطباء.',
+  'Patients are shared by all branches.':'المرضى مشتركون بين كل الفروع.',
   "How does this work?":"كيف يعمل هذا؟",
   "Hide":"إخفاء",
   "How to work through the call list":"طريقة العمل على قائمة الاتصال",
@@ -2066,7 +2187,7 @@ const AR = {
   'Saved. The original payment is kept.':'تم الحفظ. الدفعة الأصلية محفوظة.','Count saved.':'تم حفظ الجرد.','Cash confirmed by the accountant.':'أكد المحاسب استلام النقدية.','Recorded as bad debt.':'سُجل كدين معدوم.',
   'New share saved. Past visits keep the old share.':'تم حفظ النسبة الجديدة. الزيارات السابقة تحتفظ بالنسبة القديمة.','Insurance company added.':'تمت إضافة شركة التأمين.','New prices saved. Old prices are kept.':'تم حفظ الأسعار الجديدة. القديمة محفوظة.',
   'Traffic':'زحام','View as':'عرض كـ','Sign out':'تسجيل الخروج','Front desk':'الاستقبال','Payments':'المدفوعات','Documents':'المستندات','Administration':'الإدارة','Finance':'المالية',
-  'Open':'فتح','UX · Phase 2 · v1.0':'تجربة المستخدم · المرحلة 2 · الإصدار 1.0','screens':'شاشة','user roles':'أدوار مستخدمين','usability tasks':'مهام اختبار','right-to-left ready':'يدعم الاتجاه من اليمين',
+  'Open':'فتح','UX · Phase 2 · v1.1':'تجربة المستخدم · المرحلة 2 · الإصدار 1.1','screens':'شاشة','user roles':'أدوار مستخدمين','usability tasks':'مهام اختبار','right-to-left ready':'يدعم الاتجاه من اليمين',
   'Use "View as" in the dark bar to see what each user sees.':'استخدم «عرض كـ» في الشريط الداكن لترى ما يراه كل مستخدم.','R2 screens (payments, reports) come in Release 2.':'شاشات R2 (المدفوعات والتقارير) في الإصدار الثاني.',
   'Reset sample data brings everything back to the start.':'«إعادة البيانات التجريبية» ترجع كل شيء للبداية.','Usability check':'اختبار سهولة الاستخدام','Release 1':'الإصدار الأول','Release 2':'الإصدار الثاني',
   'Every doctor, every appointment, one screen.':'كل الأطباء وكل المواعيد في شاشة واحدة.','Book in seconds, see who is late, and close the day without paper.':'احجز في ثوانٍ، واعرف من تأخر، وأغلق اليوم بدون ورق.',

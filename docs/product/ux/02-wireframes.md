@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Phase** | 2 · UX |
-| **Version** | 1.0 (Baselined) |
+| **Version** | 1.1 (Baselined) |
 | **Author** | Business Analyst / Designer |
 | **Related issue** | #8 |
-| **Based on** | [User Journeys](01-user-journeys.md) v0.1 · [SRS](../analysis/05-software-requirements.md) v1.0 |
+| **Based on** | [User Journeys](01-user-journeys.md) v0.1 · [SRS](../analysis/05-software-requirements.md) v1.1 |
 
 [← Back to UX](README.md) · [User journeys](01-user-journeys.md)
 
@@ -34,7 +34,7 @@ The wireframes are a **clickable HTML page**: open the link above (Ctrl / ⌘ + 
 
 ## 2. App frame and menus
 
-Every screen after sign-in sits in the same frame: top bar (clinic, patient search, role, language), menu on the side (on top on a phone), content in the middle. The menu depends on the role (SRS §2.2).
+Every screen after sign-in sits in the same frame: top bar (clinic, **open branch with a *Switch branch* link**, patient search, role, language), menu on the side (on top on a phone), content in the middle. The menu depends on the role (SRS §2.2).
 
 | Role | Menu |
 |---|---|
@@ -42,7 +42,7 @@ Every screen after sign-in sits in the same frame: top bar (clinic, patient sear
 | Receptionist Admin | Same as receptionist + Doctors & schedules · Accounts · Price list (R2) · Refunds (R2) |
 | Doctor | My day · My earnings (R2) |
 | Accountant | Daily cash · Reports |
-| Owner | Reports · Doctors' share % and insurers · Accounts |
+| Owner | Branches · Reports · Doctors' share % and insurers · Accounts |
 
 ## 3. Screen list
 
@@ -57,7 +57,7 @@ Every screen after sign-in sits in the same frame: top bar (clinic, patient sear
 | W-07 | Doctor late or absent + call list | Receptionists | R1 | UC-04 | J-02, 08 |
 | W-08 | End-of-day review | Receptionists, Receptionist Admin | R1 | UC-10 | J-04 |
 | W-09 | Doctor schedule | Receptionist Admin | R1 | UC-03 | J-08 |
-| W-10 | Accounts | Receptionist Admin, Owner | R1 | UC-02 | — |
+| W-10 | Accounts of the open branch | Receptionist Admin, Owner | R1 | UC-02 | — |
 | W-11 | Doctor: My day — timeline with breaks and a *Ready* switch (computer and phone) | Doctor | R1 | UC-09 | J-05 |
 | W-12 | Doctor: My earnings | Doctor | R2 | UC-20 | J-05 |
 | W-13 | Visit fee at check-in | Receptionists | R2 | UC-14 | J-03 |
@@ -69,6 +69,8 @@ Every screen after sign-in sits in the same frame: top bar (clinic, patient sear
 | W-19 | Price list | Receptionist Admin | R2 | UC-13 | — |
 | W-20 | Printouts: receipt, consent form, paper fallback list | — | R1 / R2 | — | J-03 |
 | W-21 | Patient profile: details, upcoming appointments with actions, visit history | Receptionists | R1 | UC-05, 06, 07 | J-01 |
+| W-22 | Choose a branch (after sign-in, and from *Switch branch*) | All | R1 | UC-01 | — |
+| W-23 | Branches: list, create, edit, deactivate | Owner | R1 | UC-22 | — |
 
 ### Key rules shown in the screens
 
@@ -89,13 +91,17 @@ Every screen after sign-in sits in the same frame: top bar (clinic, patient sear
 | W-13 | Calculation shown line by line (1,000 → 700 → insurer 560 → patient 140 → apology 50 % → 70); visit fee paid in full | FR-PAY-03, 05 |
 | W-14 | Split only for extras, at least 50 % now, next appointment booked | FR-PAY-06 |
 | W-21 | From the profile: book, check in (today), reschedule, cancel (reason required), edit details. Visit history without medical notes | FR-BKG-08, FR-DPR-01 |
+| W-10 | *Add person* dialog: choose **existing staff member** (search by name or email) or **new person**, then the role in this branch. Each row has *Deactivate in this branch*; a person deactivated here keeps their other branches | FR-USR-03, 07, BR-ORG-04, 05 |
+| W-22 | Lists only the branches the user is active in, also when there is one; each shows the user's role there. No branches → sign-in refused with a message | FR-USR-06, BR-ORG-06 |
+| W-23 | Owner only. Create branch (name AR / EN, address, phone), then *Add staff* opens W-10 for that branch. Deactivate asks for confirmation and lists future appointments first; no delete | FR-SCH-08, BR-ORG-03 |
 | W-15 – W-19 | Original payments, prices and percentages are never overwritten; changes are new lines with a date | UC-13, 17, 21 |
 
 ## 4. Screen map
 
 ```mermaid
 flowchart LR
-  W01["W-01 Sign in"] --> W02["W-02 Today"]
+  W01["W-01 Sign in"] --> W22["W-22 Choose branch"]
+  W22 --> W02["W-02 Today"]
   W02 --> W04["W-04 Book"]
   W02 --> W03["W-03 Patients"]
   W03 --> W21["W-21 Patient profile"]
@@ -111,10 +117,12 @@ flowchart LR
   W07 --> RS
   W02 --> W08["W-08 End of day"]
   W09["W-09 Doctor schedule"] --> W07
-  W01 --> W11["W-11 Doctor: My day"]
+  W22 --> W11["W-11 Doctor: My day"]
   W11 --> W12["W-12 My earnings (R2)"]
-  W01 --> W16["W-16 Daily cash (R2)"]
-  W01 --> W17["W-17 Reports (R2)"]
+  W22 --> W16["W-16 Daily cash (R2)"]
+  W22 --> W17["W-17 Reports (R2)"]
+  W22 --> W23["W-23 Branches (Owner)"]
+  W23 --> W10["W-10 Accounts"]
   W17 --> W18["W-18 Owner settings (R2)"]
 ```
 
@@ -137,3 +145,4 @@ flowchart LR
 | 0.2 | 2026-12-05 | ASCII drawings replaced by the clickable HTML wireframes (green palette, Arabic / English, all 20 screens, tasks T1 … T5) | #8 | — |
 | 0.3 | 2026-12-05 | UX review of every form (labels above, one column, dependent fields underneath, one date field). Book in three steps with patient first. W-03 becomes the patient list; new W-21 patient profile. Reschedule in a dialog with apology discount and refund confirmation. Late / absent form redesigned. Doctor's day as a timeline with breaks and a *Ready* switch | #8 | — |
 | 1.0 | 2026-12-06 | Baselined after the usability check: instruction boxes on W-07 and W-08 (F-01, F-02), *Home* in the View as bar, open points 3 – 6 decided | #8 | Clinic owner |
+| 1.1 | 2026-12-07 | Branch management: new W-22 choose branch, W-23 branches (Owner); W-10 add existing staff and deactivate per branch; open branch and *Switch branch* in the top bar | #42 | Clinic owner |
