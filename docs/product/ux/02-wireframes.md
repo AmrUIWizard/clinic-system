@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Phase** | 2 · UX |
-| **Version** | 1.1 (Baselined) |
+| **Version** | 1.2 (Baselined) |
 | **Author** | Business Analyst / Designer |
 | **Related issue** | #8 |
-| **Based on** | [User Journeys](01-user-journeys.md) v0.1 · [SRS](../analysis/05-software-requirements.md) v1.1 |
+| **Based on** | [User Journeys](01-user-journeys.md) v0.1 · [SRS](../analysis/05-software-requirements.md) v1.2 |
 
 [← Back to UX](README.md) · [User journeys](01-user-journeys.md)
 
@@ -34,15 +34,15 @@ The wireframes are a **clickable HTML page**: open the link above (Ctrl / ⌘ + 
 
 ## 2. App frame and menus
 
-Every screen after sign-in sits in the same frame: top bar (clinic, **open branch with a *Switch branch* link**, patient search, role, language), menu on the side (on top on a phone), content in the middle. The menu depends on the role (SRS §2.2).
+Every screen after sign-in sits in the same frame: top bar (clinic, **open branch with a *Switch branch* link**, patient search, role, language), menu on the side (on top on a phone), content in the middle. The menu depends on the role (SRS §2.2). The user's name at the bottom of the menu opens **My profile** (W-24) for every role.
 
 | Role | Menu |
 |---|---|
 | Receptionist | Today · Book · Patients · Doctor late / absent (count) · End of day · Visit fee (R2) · Extras / split (R2) · Daily cash (R2) · Printouts |
-| Receptionist Admin | Same as receptionist + Doctors & schedules · Accounts · Price list (R2) · Refunds (R2) |
+| Receptionist Admin | Same as receptionist + Doctors & schedules · Accounts · Audit trail · Price list (R2) · Refunds (R2) |
 | Doctor | My day · My earnings (R2) |
 | Accountant | Daily cash · Reports |
-| Owner | Branches · Reports · Doctors' share % and insurers · Accounts |
+| Owner | Dashboard · Branches · Accounts (all branches) · Audit trail · the Receptionist Admin menu for the open branch · Reports · Doctors' share % and insurers |
 
 ## 3. Screen list
 
@@ -57,7 +57,7 @@ Every screen after sign-in sits in the same frame: top bar (clinic, **open branc
 | W-07 | Doctor late or absent + call list | Receptionists | R1 | UC-04 | J-02, 08 |
 | W-08 | End-of-day review | Receptionists, Receptionist Admin | R1 | UC-10 | J-04 |
 | W-09 | Doctor schedule | Receptionist Admin | R1 | UC-03 | J-08 |
-| W-10 | Accounts of the open branch | Receptionist Admin, Owner | R1 | UC-02 | — |
+| W-10 | Accounts: the open branch (Receptionist Admin) or all branches with filters (Owner) | Receptionist Admin, Owner | R1 | UC-02 | — |
 | W-11 | Doctor: My day — timeline with breaks and a *Ready* switch (computer and phone) | Doctor | R1 | UC-09 | J-05 |
 | W-12 | Doctor: My earnings | Doctor | R2 | UC-20 | J-05 |
 | W-13 | Visit fee at check-in | Receptionists | R2 | UC-14 | J-03 |
@@ -71,6 +71,9 @@ Every screen after sign-in sits in the same frame: top bar (clinic, **open branc
 | W-21 | Patient profile: details, upcoming appointments with actions, visit history | Receptionists | R1 | UC-05, 06, 07 | J-01 |
 | W-22 | Choose a branch (after sign-in, and from *Switch branch*) | All | R1 | UC-01 | — |
 | W-23 | Branches: list, create, edit, deactivate | Owner | R1 | UC-22 | — |
+| W-24 | Profile: own profile for every user; staff profile with *Activity* tab for the Owner | All | R1 | UC-24 | — |
+| W-25 | Owner dashboard: all branches, one branch or side by side | Owner | R1 / R2 | UC-23 | J-07 |
+| W-26 | Audit trail of all users, with filters | Receptionist Admin (own branch), Owner (all) | R1 | UC-25 | — |
 
 ### Key rules shown in the screens
 
@@ -91,9 +94,14 @@ Every screen after sign-in sits in the same frame: top bar (clinic, **open branc
 | W-13 | Calculation shown line by line (1,000 → 700 → insurer 560 → patient 140 → apology 50 % → 70); visit fee paid in full | FR-PAY-03, 05 |
 | W-14 | Split only for extras, at least 50 % now, next appointment booked | FR-PAY-06 |
 | W-21 | From the profile: book, check in (today), reschedule, cancel (reason required), edit details. Visit history without medical notes | FR-BKG-08, FR-DPR-01 |
+| W-10 (Owner) | All members of all branches with a *Branches* column (branch and role), filters by branch and role, search by name, email or phone; a row opens the profile (W-24) | FR-USR-11 |
+| W-10 | Deactivating or changing the role of the **last** Receptionist Admin opens a dialog to choose the new Receptionist Admin first. A Receptionist Admin sees no actions on another Receptionist Admin's row | FR-USR-09, 10, BR-ORG-08, 09 |
 | W-10 | *Add person* dialog: choose **existing staff member** (search by name or email) or **new person**, then the role in this branch. Each row has *Deactivate in this branch*; a person deactivated here keeps their other branches | FR-USR-03, 07, BR-ORG-04, 05 |
 | W-22 | Lists only the branches the user is active in, also when there is one; each shows the user's role there. No branches → sign-in refused with a message | FR-USR-06, BR-ORG-06 |
-| W-23 | Owner only. Create branch (name AR / EN, address, phone), then *Add staff* opens W-10 for that branch. Deactivate asks for confirmation and lists future appointments first; no delete | FR-SCH-08, BR-ORG-03 |
+| W-23 | Owner only. Create branch (name AR / EN, address, phone) **with its first Receptionist Admin** (existing staff member or new person), then W-10 opens for that branch. Deactivate asks for confirmation and lists future appointments first; no delete | FR-SCH-08, BR-ORG-03 |
+| W-24 | Own profile: edit name, phone, photo, language; change password with the current password. Email is shown locked, with "Ask your Receptionist Admin to change it". The Owner and the branch's Receptionist Admin can change the email of staff. Owner only: *Activity* tab with the person's audit entries, filtered by period, branch and type | FR-USR-08, FR-AUD-02, BR-ACC-14, 15 |
+| W-25 | Period (today, week, month) and view (all branches, one branch, side by side). R1 cards: appointments, completed, no-shows, cancellations, utilisation, new patients, with change from the previous period; per-branch and per-doctor tables. R2 cards (revenue, discounts, balances) shown greyed until Release 2 | FR-RPT-07, 08 |
+| W-26 | Filters: from / to date, user, role, branch (Owner only), type, action, *Only with a reason*, free text; *Clear filters*; count of matching entries. Columns: when, who (role), branch, what, old → new, reason; a row opens all details. *Export PDF / Excel* is recorded. No edit or delete anywhere | FR-AUD-02, FR-DPR-05, BR-ACC-14 |
 | W-15 – W-19 | Original payments, prices and percentages are never overwritten; changes are new lines with a date | UC-13, 17, 21 |
 
 ## 4. Screen map
@@ -121,8 +129,11 @@ flowchart LR
   W11 --> W12["W-12 My earnings (R2)"]
   W22 --> W16["W-16 Daily cash (R2)"]
   W22 --> W17["W-17 Reports (R2)"]
+  W22 --> W25["W-25 Owner dashboard"]
   W22 --> W23["W-23 Branches (Owner)"]
   W23 --> W10["W-10 Accounts"]
+  W10 --> W24["W-24 Profile"]
+  W22 --> W26["W-26 Audit trail"]
   W17 --> W18["W-18 Owner settings (R2)"]
 ```
 
@@ -146,3 +157,4 @@ flowchart LR
 | 0.3 | 2026-12-05 | UX review of every form (labels above, one column, dependent fields underneath, one date field). Book in three steps with patient first. W-03 becomes the patient list; new W-21 patient profile. Reschedule in a dialog with apology discount and refund confirmation. Late / absent form redesigned. Doctor's day as a timeline with breaks and a *Ready* switch | #8 | — |
 | 1.0 | 2026-12-06 | Baselined after the usability check: instruction boxes on W-07 and W-08 (F-01, F-02), *Home* in the View as bar, open points 3 – 6 decided | #8 | Clinic owner |
 | 1.1 | 2026-12-07 | Branch management: new W-22 choose branch, W-23 branches (Owner); W-10 add existing staff and deactivate per branch; open branch and *Switch branch* in the top bar | #42 | Clinic owner |
+| 1.2 | 2026-12-07 | Owner powers and profiles: W-10 owner view of all branches with filters, last Receptionist Admin dialog, no actions on another Receptionist Admin; W-23 first Receptionist Admin on create; new W-24 profile, W-25 owner dashboard, W-26 audit trail with filters; owner menu includes the Receptionist Admin menu | #44 | Clinic owner |
