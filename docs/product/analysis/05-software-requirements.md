@@ -3,12 +3,12 @@
 | | |
 |---|---|
 | **Phase** | 1 · Analysis |
-| **Version** | 1.0 (Baselined) |
+| **Version** | 1.1 (Baselined) |
 | **Author** | Business Analyst |
 | **Approver** | Clinic Owner (Sponsor) |
 | **Status** | Approved — changes now require a Change request issue |
 | **Related issue** | #7 |
-| **Based on** | [BRD](04-business-requirements.md) v1.1 · [Business Rules Catalog](03-business-rules-catalog.md) v1.2 · [TO-BE Process Models](02-to-be-processes.md) v1.0 |
+| **Based on** | [BRD](04-business-requirements.md) v1.1 · [Business Rules Catalog](03-business-rules-catalog.md) v1.3 · [TO-BE Process Models](02-to-be-processes.md) v1.0 |
 
 [← Back to Analysis](README.md)
 
@@ -46,7 +46,7 @@ Out of scope: see [BRD §4.2](04-business-requirements.md#42-out-of-scope).
 
 ### 1.4 References
 
-[Problem Statement](../discovery/01-problem-statement.md) v1.3 · [Stakeholder Register](../discovery/02-stakeholder-register.md) v1.1 · [AS-IS](01-as-is-processes.md) v1.0 · [TO-BE](02-to-be-processes.md) v1.0 · [Business Rules Catalog](03-business-rules-catalog.md) v1.2 · [BRD](04-business-requirements.md) v1.1 · Egypt Personal Data Protection Law No. 151 of 2020 (PDPL) and its Executive Regulations (2025).
+[Problem Statement](../discovery/01-problem-statement.md) v1.3 · [Stakeholder Register](../discovery/02-stakeholder-register.md) v1.1 · [AS-IS](01-as-is-processes.md) v1.0 · [TO-BE](02-to-be-processes.md) v1.0 · [Business Rules Catalog](03-business-rules-catalog.md) v1.3 · [BRD](04-business-requirements.md) v1.1 · Egypt Personal Data Protection Law No. 151 of 2020 (PDPL) and its Executive Regulations (2025).
 
 ## 2. Overall description
 
@@ -56,11 +56,13 @@ A new, stand-alone system that replaces the paper appointment sheet and payment 
 
 When the internet is down the system is not available; staff use paper until it is back (NFR-AVL-02). Offline working is not in this project.
 
-The system is designed for **several branches** from the start (BRQ-23), but launches with one.
+The system is designed for **several branches** from the start (BRQ-23), but launches with one. The Owner adds branches (UC-22); staff can work in several branches and choose one after signing in (UC-01). Patients are shared by all branches (BR-ORG-07).
 
 ### 2.2 User roles and permissions
 
 Each person has their own account. Nurses have no account; they use the doctor's account (BR-ACC-08).
+
+Roles are **per branch** (BR-ORG-04): a person works with the permissions of their role in the branch they opened, and sees only that branch's data. The Owner can open every branch.
 
 | Capability | Receptionist Admin | Receptionist | Doctor (and nurse) | Accountant | Owner | Release |
 |---|---|---|---|---|---|---|
@@ -74,6 +76,8 @@ Each person has their own account. Nurses have no account; they use the doctor's
 | Manage receptionist and doctor accounts | ✅ | — | — | — | — | R1 |
 | Own daily list, mark visit completed | — | — | ✅ | — | — | R1 |
 | View audit trail | ✅ | — | — | — | ✅ | R1 |
+| Create, edit, deactivate branches | — | — | — | — | ✅ | R1 |
+| Add an existing staff member to the branch; deactivate a person in the branch | ✅ own branch | — | — | — | ✅ | R1 |
 | Record payments, discounts, insurance | ✅ | ✅ | — | — | — | R2 |
 | Correct or cancel a saved payment | ✅ | — | — | — | — | R2 |
 | Manage price list | ✅ | — | — | — | — | R2 |
@@ -83,7 +87,7 @@ Each person has their own account. Nurses have no account; they use the doctor's
 | Set each doctor's share % | — | — | — | — | ✅ | R2 |
 | Manage insurance companies and coverage % | — | — | — | — | ✅ | R2 |
 
-Sources: BR-ACC-01, 02, 06 … 10, 12, BR-OVR-04, BR-ATT-06, BR-CMP-05, BR-INS-06.
+Sources: BR-ACC-01, 02, 06 … 10, 12, BR-OVR-04, BR-ATT-06, BR-CMP-05, BR-INS-06, BR-ORG-03 … 05.
 
 ### 2.3 Operating environment
 
@@ -127,6 +131,7 @@ flowchart LR
     UC10["UC-10 End-of-day review"]
     UC11["UC-11 Patient data request"]
     UC12["UC-12 Apply retention"]
+    UC22["UC-22 Manage branches"]
   end
   subgraph R2["Release 2"]
     UC13["UC-13 Manage price list"]
@@ -144,7 +149,7 @@ flowchart LR
   RA --- UC02 & UC03 & UC11 & UC13 & UC17
   D --- UC09 & UC20
   AC --- UC18 & UC19
-  O --- UC19 & UC21 & UC02
+  O --- UC19 & UC21 & UC02 & UC22
   S --- UC12
 ```
 
@@ -164,6 +169,7 @@ The Receptionist Admin can also do everything a Receptionist does.
 | UC-10 | End-of-day review | Receptionist, Receptionist Admin | R1 | BRQ-10 |
 | UC-11 | Handle a patient's data request | Receptionist Admin | R1 | BRQ-22 |
 | UC-12 | Apply the retention period | System | R1 | BRQ-22 |
+| UC-22 | Manage branches | Owner | R1 | BRQ-23 |
 | UC-13 | Manage the price list | Receptionist Admin | R2 | BRQ-11 |
 | UC-14 | Take the visit fee at check-in | Receptionist | R2 | BRQ-12, 14, 15 |
 | UC-15 | Charge extras after the visit, with optional split | Receptionist | R2 | BRQ-12, 13 |
@@ -182,37 +188,47 @@ The Receptionist Admin can also do everything a Receptionist does.
 |---|---|
 | **Actor** | Any user |
 | **Precondition** | The user has an active account |
-| **Postcondition** | The user sees the home screen for their role, in their chosen language |
+| **Postcondition** | The user works in the branch they chose, with their role there, in their chosen language |
 
 **Main flow**
 1. The user enters email and password.
-2. The system checks them and opens the home screen for the user's role and branch.
+2. The system checks them and shows the list of branches the user is **active in** — only those, also when there is just one (BR-ORG-06).
+3. The user chooses a branch; the system opens the home screen for the user's role in that branch.
 
 **Alternate flows**
 - **A1 Change language:** the user switches between Arabic and English at any time; the choice is saved for next time.
 - **A2 Forgotten password:** the user asks for a reset; the system emails a single-use link valid for 30 minutes.
+- **A3 Switch branch:** the user goes back to the branch list at any time and opens another branch they are active in.
 
 **Exception flows**
 - **E1 Wrong credentials:** the system shows a general error without saying which field was wrong. After 5 failures in a row the account is locked for 15 minutes (NFR-SEC-03).
 - **E2 Deactivated account:** sign-in is refused.
+- **E3 No active branch:** the user is not active in any branch; sign-in is refused with a message to contact the Receptionist Admin.
+- **E4 Deactivated in the open branch:** the user loses access to that branch at once and returns to the branch list (BR-ORG-05).
 
 #### UC-02 Manage user and doctor accounts
 
 | | |
 |---|---|
-| **Actor** | Receptionist Admin (receptionists, doctors); Owner (Receptionist Admin, Accountant) — BR-ACC-06, 12 |
+| **Actor** | Receptionist Admin of the branch (receptionists, doctors); Owner (Receptionist Admin, Accountant; any branch) — BR-ACC-06, 12, BR-ORG-04 |
 | **Postcondition** | Account created, changed or deactivated; change audited |
 
 **Main flow**
-1. The admin (or the owner, for the Receptionist Admin and Accountant) creates an account: name, email, role, branch; for a doctor also the field (BR-ORG-02).
-2. The system emails the user a link to set their password (BR-ACC-07).
+1. The admin (or the owner, for the Receptionist Admin and Accountant) adds a person to the branch, choosing one of:
+   - **existing staff member:** search by name or email and pick the person;
+   - **new person:** name, email; for a doctor also the field (BR-ORG-02).
+2. The admin sets the person's **role in this branch** (BR-ORG-04).
+3. For a new person, the system emails a link to set their password (BR-ACC-07). An existing person sees the branch in their branch list at next sign-in or switch.
 
 **Alternate flows**
-- **A1 Deactivate:** a person leaves; the account is deactivated, never deleted, so history stays linked (BR-ACC-04).
-- **A2 Doctor leaves with future appointments:** the system lists them for rescheduling (continues in UC-04).
+- **A1 Deactivate in a branch:** the admin of that branch or the owner deactivates the person in this branch only; they keep their account and other branches and lose access to this branch at once (BR-ORG-05).
+- **A2 Deactivate the account:** a person leaves the clinic; the account is deactivated in all branches, never deleted, so history stays linked (BR-ACC-04).
+- **A3 Reactivate:** a person deactivated in a branch is made active there again, with the same or a new role.
+- **A4 Doctor leaves with future appointments:** the system lists them for rescheduling (continues in UC-04).
 
 **Exception flows**
-- **E1 Email already used:** the system refuses and shows which account uses it.
+- **E1 Email already used:** the system refuses to create a new person and offers to add the existing staff member instead.
+- **E2 Already in the branch:** the person is already active in this branch; the system shows their current role.
 
 #### UC-03 Manage a doctor's weekly schedule
 
@@ -408,6 +424,27 @@ The Receptionist Admin can also do everything a Receptionist does.
 1. The system finds patients with no visit in the last 10 years.
 2. It anonymizes them as in UC-11 step 4 and logs how many were processed.
 
+#### UC-22 Manage branches
+
+| | |
+|---|---|
+| **Actor** | Owner — BR-ORG-03 |
+| **Postcondition** | Branch created, changed or deactivated; change audited |
+
+**Main flow**
+1. The owner opens the list of branches.
+2. The owner creates a branch: name (Arabic / English), address, phone.
+3. The owner adds its staff (UC-02): the Receptionist Admin first, then other staff, either existing or new.
+4. The Receptionist Admin of the new branch sets up doctors' schedules (UC-03) and, in R2, the branch price list (UC-13).
+
+**Alternate flows**
+- **A1 Edit:** the owner changes the name, address or phone.
+- **A2 Deactivate:** the branch takes no new bookings and disappears from staff branch lists; its history, audit trail and reports stay. Future booked appointments are listed for rescheduling first.
+- **A3 Reactivate:** the owner makes a deactivated branch active again.
+
+**Exception flows**
+- **E1 Name already used:** the system refuses.
+
 ### 3.3 Release 2 — payments and reporting
 
 #### UC-13 Manage the price list
@@ -597,20 +634,24 @@ Only extra charges can be split. At least 50% now, the rest due at the next book
 |---|---|---|---|---|---|
 | FR-USR-01 | Allow sign-in with email and password; one account per person. | UC-01 | BRQ-20 | R1 | Must |
 | FR-USR-02 | Enforce the role permissions of §2.2 on every action. | all | BRQ-20 · BR-ACC-01, 06 … 10 | R1 | Must |
-| FR-USR-03 | Let the Owner create the Receptionist Admin and Accountant accounts, and the Receptionist Admin create receptionist and doctor accounts; accounts are deactivated, never deleted. | UC-02 | BRQ-20 · BR-ACC-06, 07, 12 | R1 | Must |
+| FR-USR-03 | Let the Owner create the Receptionist Admin and Accountant accounts, and the Receptionist Admin create receptionist and doctor accounts; when adding a person to a branch, allow choosing an existing staff member or creating a new one, with a role per branch; accounts are deactivated, never deleted. | UC-02 | BRQ-20, 23 · BR-ACC-06, 07, 12, BR-ORG-04 | R1 | Must |
 | FR-USR-04 | Let each user choose Arabic or English and remember the choice. | UC-01 | BRQ-26 | R1 | Must |
+| FR-USR-06 | After sign-in, show only the branches the user is active in (also when there is one), let the user open one and switch later; apply the user's role in the open branch and show only that branch's data. | UC-01 | BRQ-20, 23 · BR-ORG-04, 06 | R1 | Must |
+| FR-USR-07 | Let the Owner or the branch's Receptionist Admin deactivate and reactivate a person in that branch only; the person loses access to that branch at once. | UC-02 | BRQ-20, 23 · BR-ORG-05 | R1 | Must |
 | FR-USR-05 | Protect the doctor's earnings page with a separate earnings PIN, with set, reset and lockout. | UC-20 | BRQ-19 · BR-ACC-10 | R2 | Should |
 
 ### 5.2 Organization and schedules — `FR-SCH`
 
 | ID | Requirement | UC | BRQ · Rules | Rel. | Priority |
 |---|---|---|---|---|---|
-| FR-SCH-01 | Store branches, fields and doctors; each doctor belongs to one field and one branch. | UC-02 | BRQ-23 · BR-ORG-01, 02 | R1 | Must |
+| FR-SCH-01 | Store branches, fields and doctors; each doctor belongs to one field and works in one or more branches; patients, fields and visit types are shared by all branches. | UC-02 | BRQ-23 · BR-ORG-01, 02, 07 | R1 | Must |
 | FR-SCH-02 | Store each doctor's weekly shifts and the 30-minute break per shift, and repeat them weekly. | UC-03 | BRQ-01 · BR-SCH-01, 02, 06 | R1 | Must |
 | FR-SCH-03 | Refuse a standing weekly schedule under 8 hours; allow a single week under 8 hours only with a reason. | UC-03 | BRQ-01 · BR-SCH-07, BR-OVR-03 | R1 | Must |
 | FR-SCH-04 | Record lateness, absence, leaving early and leave; block that time for booking. | UC-04 | BRQ-02 · BR-SCH-05 | R1 | Must |
 | FR-SCH-05 | List all appointments affected by a schedule change or unavailability, with patient name and phone, until each is resolved. | UC-03, UC-04 | BRQ-02 · BR-BKG-04 | R1 | Must |
 | FR-SCH-06 | Suggest free doctors in the same field and the earliest free slots for an affected appointment. | UC-04 | BRQ-08 · BR-BKG-05 | R1 | Must |
+| FR-SCH-08 | Let only the Owner create, edit, deactivate and reactivate branches; never delete a branch; a deactivated branch takes no new bookings. | UC-22 | BRQ-23 · BR-ORG-03 | R1 | Must |
+| FR-SCH-09 | Refuse shifts of one doctor that overlap across branches. | UC-03 | BRQ-01, 23 · BR-ORG-07 | R1 | Must |
 | FR-SCH-07 | Store visit types with default durations (New 30, Follow-up 15, Procedure 30 minutes), editable by the Receptionist Admin. | UC-05 | BRQ-03 · BR-VIS-01, 02 | R1 | Must |
 
 ### 5.3 Patients and booking — `FR-BKG`
@@ -644,7 +685,7 @@ Only extra charges can be split. At least 50% now, the rest due at the next book
 
 | ID | Requirement | UC | BRQ · Rules | Rel. | Priority |
 |---|---|---|---|---|---|
-| FR-PAY-01 | Store prices per field × visit type and per procedure, with effective dates; keep history. | UC-13 | BRQ-11 · BR-PAY-01, 02, BR-ACC-09 | R2 | Must |
+| FR-PAY-01 | Store prices per branch × field × visit type and per procedure, with effective dates; keep history. | UC-13 | BRQ-11 · BR-PAY-01, 02, BR-ACC-09 | R2 | Must |
 | FR-PAY-02 | Store the visit price valid on the booking date with each appointment. | UC-05 | BRQ-11 · BR-PAY-11 | R2 | Must |
 | FR-PAY-03 | Calculate amounts as in §4: insurance discount, coverage, discounts in order, each ≤ 50%, each with a reason. | UC-14, UC-15 | BRQ-14, 15 · BR-DSC-01 … 08, BR-INS-02, 04, 05, BR-OVR-02 | R2 | Must |
 | FR-PAY-04 | Record each payment with amount, method (cash, card, bank transfer), user and time, linked to its visit. | UC-14 … 16 | BRQ-12 · BR-PAY-03, 05 | R2 | Must |
@@ -697,8 +738,11 @@ All reports can be filtered by branch and period and exported to PDF and Excel.
 
 ```mermaid
 erDiagram
-  BRANCH ||--o{ USER : employs
-  BRANCH ||--o{ DOCTOR : has
+  BRANCH ||--o{ BRANCH_MEMBER : has
+  USER ||--o{ BRANCH_MEMBER : "works in"
+  BRANCH ||--o{ WEEKLY_SHIFT : "hosts"
+  BRANCH ||--o{ APPOINTMENT : "takes"
+  BRANCH ||--o{ PRICE_ITEM : "prices"
   FIELD ||--o{ DOCTOR : "specialty of"
   USER |o--o| DOCTOR : "account of"
   DOCTOR ||--o{ WEEKLY_SHIFT : works
@@ -722,19 +766,20 @@ erDiagram
 
 | Entity | Meaning | Key attributes | Release |
 |---|---|---|---|
-| BRANCH | A clinic location | name, address | R1 |
-| FIELD | Medical specialty | name (AR / EN) | R1 |
-| USER | A person who signs in | name, email, role, branch, language, active | R1 |
-| DOCTOR | A doctor | name, field, branch, linked user | R1 |
-| WEEKLY_SHIFT | Repeating working time | weekday, start, end, break start, valid from / to | R1 |
+| BRANCH | A clinic location | name (AR / EN), address, phone, active | R1 |
+| FIELD | Medical specialty (shared by all branches) | name (AR / EN) | R1 |
+| USER | A person who signs in | name, email, language, active | R1 |
+| BRANCH_MEMBER | A person working in a branch | user, branch, role, active | R1 |
+| DOCTOR | A doctor | name, field, linked user | R1 |
+| WEEKLY_SHIFT | Repeating working time | branch, weekday, start, end, break start, valid from / to | R1 |
 | UNAVAILABILITY | Lateness, absence, leaving early, leave, reduced week | type, from, to, reason | R1 |
 | VISIT_TYPE | New, Follow-up, Procedure | default duration | R1 |
-| PATIENT | A patient | name, phone, insured flag, anonymized flag | R1 |
+| PATIENT | A patient (shared by all branches) | name, phone, insured flag, anonymized flag | R1 |
 | CONSENT | Data-protection consent | verbal: date, channel, user · form: signed date, user | R1 |
-| APPOINTMENT | A booking and its visit | patient, doctor, visit type, start, duration, status, booked price, reason (cancel / move) | R1 |
+| APPOINTMENT | A booking and its visit | branch, patient, doctor, visit type, start, duration, status, booked price, reason (cancel / move) | R1 |
 | DAY_CLOSE | End-of-day review result | branch, date, closed by, time | R1 |
 | AUDIT_ENTRY | One recorded change | user, time, entity, old / new value, reason | R1 |
-| PRICE_ITEM | A price | field × visit type or procedure, amount, effective from | R2 |
+| PRICE_ITEM | A price | branch, field × visit type or procedure, amount, effective from | R2 |
 | CHARGE | Visit fee or extra service on an appointment | price item, amount, type | R2 |
 | DISCOUNT | A discount on a charge | type, %, reason, order | R2 |
 | INSURANCE_COMPANY | An insurer | name, active | R2 |
@@ -804,6 +849,8 @@ Each target is measurable; the **Test** column says how it is verified.
 | **Apology discount** | A discount given because the clinic caused a problem, e.g. the doctor was absent (BR-DSC-05). |
 | **Appointment** | A booking of one patient with one doctor at a date, time and duration. After check-in it is also called a **visit**. |
 | **Audit trail** | The permanent record of who changed what and when. |
+| **Branch** | A clinic location. Staff can work in several branches with a role in each; patients are shared by all branches. |
+| **Branch member** | A person's membership of a branch, with their role there; can be deactivated for that branch only. |
 | **Bad debt** | An outstanding balance unpaid after 1 year, recorded as not expected to be collected (BR-PAY-13). |
 | **Baselined** | A document approved by the sponsor; changed only through a change request. |
 | **Break** | The fixed 30-minute pause in the middle of each shift; no bookings allowed. |
@@ -891,10 +938,10 @@ No open questions remain.
 | BRQ-17 | UC-18 | FR-RPT-01 |
 | BRQ-18 | UC-19, 21 | FR-PAY-13, FR-RPT-02, 03 |
 | BRQ-19 | UC-20 | FR-USR-05, FR-RPT-06, NFR-SEC-05 |
-| BRQ-20 | UC-01, 02 | FR-USR-01 … 03, NFR-SEC-01 … 06 |
+| BRQ-20 | UC-01, 02 | FR-USR-01 … 03, 06, 07, NFR-SEC-01 … 06 |
 | BRQ-21 | all | FR-AUD-01, 02, NFR-AUD-01 |
 | BRQ-22 | UC-11, 12 | FR-DPR-01 … 05, NFR-PRV-01 … 04 |
-| BRQ-23 | UC-02 | FR-SCH-01, NFR-SCL-01 |
+| BRQ-23 | UC-01, 02, 22 | FR-SCH-01, 08, 09, FR-USR-03, 06, 07, NFR-SCL-01 |
 | BRQ-24 | — | NFR-USE-01, 02, 04 |
 | BRQ-25 | — | FR-MIG-01 |
 | BRQ-26 | UC-01 | FR-USR-04, NFR-USE-03, NFR-LOC-01 |
@@ -916,3 +963,4 @@ Consulted before approval: receptionists, doctors, accountant, designer, develop
 | 0.3 | 2026-12-05 | Q12–Q14: doctor sees own share only; 80 mm receipt printer; only the Receptionist Admin can undo "Completed" | #7 | — |
 | 0.4 | 2026-12-05 | Q15–Q17 confirmed: part-paid balance, visit-day price for extras, money stored as whole piasters (NFR-ACC-01) | #7 | — |
 | 1.0 | 2026-12-05 | Baselined: approved by the sponsor | #7 | Clinic owner |
+| 1.1 | 2026-12-07 | Branch management: new UC-22 (owner manages branches), FR-SCH-08, 09, FR-USR-06, 07; UC-01 branch list after sign-in; UC-02 add existing staff, role and deactivation per branch; FR-SCH-01, FR-USR-03, FR-PAY-01 updated; §2.2 roles per branch; §6.1 BRANCH_MEMBER, branch on shifts, appointments and prices | #42 | Clinic owner |
