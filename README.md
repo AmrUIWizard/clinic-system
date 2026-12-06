@@ -49,7 +49,7 @@ Documents are added phase by phase. ✅ = baselined · 📝 = draft / working do
 | 1 · Analysis | [Software Requirements Specification (SRS)](docs/product/analysis/05-software-requirements.md) | BA | ✅ v1.2 |
 | 2 · UX | [User Journeys](docs/product/ux/01-user-journeys.md) & [Wireframes](docs/product/ux/02-wireframes.md) · [▶ clickable](https://amruiwizard.github.io/clinic-system/docs/product/ux/prototype/) · [Usability Check](docs/product/ux/03-usability-check.md) | Designer | ✅ v1.0 (Wireframes v1.2) |
 | 3 · Design | Technical Design Doc | Tech Lead | ⏳ |
-| 3 · Design | Architecture Decision Records | Engineers | ⏳ |
+| 3 · Design | [Architecture Decision Records](docs/adr/README.md) | Engineers | ✅ 01 – 09 |
 | 4 · Backlog | Epics, User Stories, MVP Slice | BA / PO | ⏳ |
 
 ---

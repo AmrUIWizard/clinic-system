@@ -1,0 +1,60 @@
+# Architecture Decision Records
+
+| | |
+|---|---|
+| **Milestone** | M3 · Design |
+| **Related issue** | #10 |
+| **Used by** | [Technical Design Document](../architecture/) (#9) |
+
+[← Back to README](../../README.md)
+
+---
+
+One file per architectural choice: the problem, the options, what we chose and what it costs. An accepted ADR is not edited; a new ADR supersedes it.
+
+## Index
+
+| # | Decision | Status |
+|---|---|---|
+| 01 | [Modular monolith](01-modular-monolith.md) | ✅ Accepted |
+| 02 | [Prevent double booking with a database constraint](02-preventing-double-booking.md) | ✅ Accepted |
+| 03 | [Session-token authentication, built in-house](03-authentication.md) | ✅ Accepted |
+| 04 | [Audit trail written by the app, append-only table](04-audit-trail.md) | ✅ Accepted |
+| 05 | [Compute free slots on demand](05-slot-generation.md) | ✅ Accepted |
+| 06 | [Hosting on Vercel, PostgreSQL on Neon, Docker for local setup](06-hosting-and-database.md) | ✅ Accepted |
+| 07 | [Real-time updates over WebSocket](07-real-time-updates.md) | ✅ Accepted |
+| 08 | [Application stack](08-application-stack.md) | ✅ Accepted |
+| 09 | [Redis for real-time events and rate limits](09-redis.md) | ✅ Accepted |
+
+**Status:** 🟡 Proposed (open for review) · ✅ Accepted (binding) · ⛔ Superseded (replaced, kept for history)
+
+**Naming:** `NN-short-title.md`; numbers are never reused.
+
+## Template
+
+```markdown
+# NN. Decision as a title
+
+**Status:** Proposed · **Date:** yyyy-mm-dd · **Drivers:** requirement IDs
+
+[← Back to ADRs](README.md)
+
+## Context
+- The problem and its constraints, with IDs.
+
+## Options
+| Option | ➕ | ➖ |
+|---|---|---|
+
+## Decision
+What we chose and why, in a few lines.
+
+## Consequences
+- What follows from it, good and bad.
+```
+
+## Revision history
+
+| Version | Date | Change | Source |
+|---|---|---|---|
+| 1.0 | 2026-12-07 | Index, template; ADRs 01 … 09 accepted | #10 |
