@@ -453,7 +453,7 @@ NFR-AVL-02 · FR-DPR-01, 03, 05 · FR-AUD-02 · FR-PAY-12 (R2) · [ADR 11](../ad
 |---|---|---|
 | Paper fallback list | Each doctor's appointments for the day with patient name and phone | Each morning (NFR-AVL-02); recorded as a view (FR-DPR-05) |
 | Consent form | Patient name, date, form text, signature lines; in the patient's chosen language | First visit (FR-DPR-01) |
-| Receipt (R2) | As FR-PAY-12; layout sketched now, see open question Q1 | R2 |
+| Receipt (R2) | As FR-PAY-12, on A4 (change request pending, Q1) | R2 |
 
 **Exports** (server-side): PDF from HTML in headless Chromium, Excel with ExcelJS — audit trail (UC-25 A1), patient data (UC-11), R2 reports. Each export writes an audit entry before the file is returned.
 
@@ -583,7 +583,7 @@ NFR-USE-03 · NFR-LOC-01 · FR-USR-04
 - **Languages:** Lingui catalogs for Arabic and English in `apps/web`; the API returns error **codes**, translated by the web. Emails and exports are rendered in the user's language by the API.
 - **Right-to-left:** `<html lang dir>` set from the user's language; CSS logical properties (`margin-inline-start`, …) and Tailwind's RTL variants; icons that point a direction are mirrored.
 - **Fonts:** Geist (Latin) and IBM Plex Sans Arabic, as in the prototype.
-- **Formats** in one `format.ts`: dates `dd/mm/yyyy`; times per language (open question Q3); EGP with 2 decimals; digits (Q3).
+- **Formats** in one `format.ts`: dates `dd/mm/yyyy`; **24-hour times and Latin digits (0–9) in both languages**, as in the prototype; EGP with 2 decimals.
 - **Time zone:** all times stored in UTC; everything shown and every "day" computed in **Africa/Cairo** with `@date-fns/tz`. Egypt has daylight saving time again since 2023 (clocks move on the last Friday of April and the last Thursday of October), so shifts are stored as local minutes and converted per day; tests cover both switch days.
 - **Clinic day:** "today", day close and the fallback list use the Cairo date, not the server's.
 
@@ -669,9 +669,9 @@ FR-MIG-01 · BRD A-03
 
 | # | Question | Owner | Affects |
 |---|---|---|---|
-| Q1 | Receipts: SRS §2.3 and NFR-PRN-01 say an **80 mm receipt printer**; the decision for this design was **A4**. Should receipts (R2) also print on A4? That would be a change request to the SRS. | Clinic owner | §5.8, R2 |
+| Q1 | ✅ Everything prints on **A4**, receipts included. SRS §2.3 and NFR-PRN-01 (80 mm) need a change request. | Clinic owner | §5.8, R2 |
 | Q2 | Doctor utilisation: do **no-shows** count as booked hours? | Clinic owner | §5.9 |
-| Q3 | Arabic screens: **12-hour or 24-hour** times, and **Arabic-Indic (٠١٢) or Latin (012) digits**? The prototype uses 24-hour and Latin digits. | Clinic owner | §7.4 |
+| Q3 | ✅ As in the prototype: 24-hour times, Latin digits, in both languages. | Clinic owner | §7.4 |
 | Q4 | FR-MIG-01 "report any that conflict with a schedule": is refusing at entry with the reason enough, or is a stored list of conflicting paper appointments needed? | Clinic owner | §8 |
 
 ---
