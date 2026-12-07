@@ -3,9 +3,10 @@
 | | |
 |---|---|
 | **Phase** | 3 · Design |
-| **Version** | 0.2 (Draft — for review) |
+| **Version** | 1.0 (Baselined) |
 | **Author** | Tech Lead |
 | **Approver** | Clinic Owner (Sponsor) |
+| **Status** | Approved — changes now require a Change request issue |
 | **Related issue** | #9 |
 | **Based on** | [SRS](../product/analysis/05-software-requirements.md) v1.4 · [Business Rules Catalog](../product/analysis/03-business-rules-catalog.md) v1.6 · [BRD](../product/analysis/04-business-requirements.md) v1.1 · [Wireframes](../product/ux/02-wireframes.md) v1.4 · [ADRs](../adr/README.md) 01 – 13 |
 
@@ -730,3 +731,4 @@ Every R1 requirement → where this document covers it. R2 items are listed in �
 |---|---|---|---|
 | 0.1 | 2026-12-07 | First draft for review: drivers, architecture, stack, data model, key mechanisms, API, cross-cutting concerns, go-live, risks, traceability; ADRs 11 – 13 | #9 |
 | 0.2 | 2026-12-07 | Owner's answers Q1 – Q4; provisional No-show and move earlier (state machine, day close, endpoints, events); based on SRS 1.4 | #9, #47 |
+| 1.0 | 2026-12-07 | Baselined: approved by the sponsor | #9 |
