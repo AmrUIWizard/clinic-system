@@ -1,6 +1,6 @@
 # 09. Redis for real-time events and rate limits
 
-**Status:** ✅ Accepted · **Date:** 2026-12-06 · **Drivers:** FR-BKG-05 · NFR-CON-02 · NFR-SEC-03 · NFR-PRF-01
+**Status:** ✅ Accepted · **Date:** 2026-12-06 · **Drivers:** FR-BKG-05 · NFR-CON-02 · NFR-SEC-03 · NFR-PRF-01, 04
 
 [← Back to ADRs](README.md)
 
@@ -24,7 +24,7 @@ Redis is used for:
 
 | Use | How |
 |---|---|
-| Real-time events | Pub/sub channel per branch (ADR 07) |
+| Real-time events | Pub/sub channel per branch and per user (ADR 07) |
 | Sign-in lockout | Counter per email, 15-min TTL (ADR 03) |
 | Rate limiting | `@fastify/rate-limit` with Redis store |
 
@@ -33,4 +33,4 @@ Redis is used for:
 ## Consequences
 
 - Runs in Docker locally and on Upstash (free) in test production (ADR 06).
-- Caching data (e.g. free slots) is **not** done now; only if load tests miss NFR-PRF-01 (ADR 05).
+- Caching data (free slots, owner dashboard figures) is **not** done now; only if load tests miss NFR-PRF-01 or 04 (ADR 05).

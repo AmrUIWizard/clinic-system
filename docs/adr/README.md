@@ -4,6 +4,7 @@
 |---|---|
 | **Milestone** | M3 · Design |
 | **Related issue** | #10 |
+| **Based on** | [SRS](../product/analysis/05-software-requirements.md) v1.3 · [Business Rules Catalog](../product/analysis/03-business-rules-catalog.md) v1.5 |
 | **Used by** | [Technical Design Document](../architecture/) (#9) |
 
 [← Back to README](../../README.md)
@@ -17,7 +18,7 @@ One file per architectural choice: the problem, the options, what we chose and w
 | # | Decision | Status |
 |---|---|---|
 | 01 | [Modular monolith](01-modular-monolith.md) | ✅ Accepted |
-| 02 | [Prevent double booking with a database constraint](02-preventing-double-booking.md) | ✅ Accepted |
+| 02 | [Prevent double booking and overlapping shifts with database constraints](02-preventing-double-booking.md) | ✅ Accepted |
 | 03 | [Session-token authentication, built in-house](03-authentication.md) | ✅ Accepted |
 | 04 | [Audit trail written by the app, append-only table](04-audit-trail.md) | ✅ Accepted |
 | 05 | [Compute free slots on demand](05-slot-generation.md) | ✅ Accepted |
@@ -57,4 +58,4 @@ What we chose and why, in a few lines.
 
 | Version | Date | Change | Source |
 |---|---|---|---|
-| 1.0 | 2026-12-07 | Index, template; ADRs 01 … 09 accepted | #10 |
+| 1.0 | 2026-12-07 | Index, template; ADRs 01 … 09 accepted, checked against SRS v1.3 (branches, owner powers, audit trail filters, dashboard) | #10 |
