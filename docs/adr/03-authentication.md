@@ -63,6 +63,7 @@ sequenceDiagram
 
 **Other rules**
 - **Rotate** the token (delete old session, create new) on sign-in and password change. A role change needs no rotation: the role is read on every request.
+- **Password reset or change** (amended 2026-12-08, #51): besides the rotation, **all the user's other sessions are deleted**, so anyone using the old password is signed out at once.
 - **Emailed links** (set password, reset password) use the same pattern as sessions: 256 random bits, only `sha256` stored, single use, with an expiry. Requesting a reset never says whether the email exists.
 - **Email change** (Owner or the branch's Receptionist Admin only, FR-USR-08): the user's sessions stay valid; a notice goes to the old and the new address.
 - **CSRF:** the session stores `sha256(csrfToken)`; server functions that change data send the token in an `X-CSRF-Token` header, checked by the web server. The API does not need it, because browsers never call it.

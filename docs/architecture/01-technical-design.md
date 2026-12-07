@@ -3,12 +3,12 @@
 | | |
 |---|---|
 | **Phase** | 3 · Design |
-| **Version** | 1.0 (Baselined) |
+| **Version** | 1.1 (Baselined) |
 | **Author** | Tech Lead |
 | **Approver** | Clinic Owner (Sponsor) |
 | **Status** | Approved — changes now require a Change request issue |
 | **Related issue** | #9 |
-| **Based on** | [SRS](../product/analysis/05-software-requirements.md) v1.4 · [Business Rules Catalog](../product/analysis/03-business-rules-catalog.md) v1.6 · [BRD](../product/analysis/04-business-requirements.md) v1.1 · [Wireframes](../product/ux/02-wireframes.md) v1.4 · [ADRs](../adr/README.md) 01 – 13 |
+| **Based on** | [SRS](../product/analysis/05-software-requirements.md) v1.6 · [Business Rules Catalog](../product/analysis/03-business-rules-catalog.md) v1.7 · [BRD](../product/analysis/04-business-requirements.md) v1.2 · [Wireframes](../product/ux/02-wireframes.md) v1.5 · [ADRs](../adr/README.md) 01 – 14 |
 
 [← Back to Architecture](README.md)
 
@@ -137,6 +137,7 @@ flowchart LR
 
 ```
 apps/
+  docs/                VitePress: reads ../../docs in place; static docs site (ADR 14)
   web/                 TanStack Start: routes, components, server functions, Lingui catalogs
   api/                 Fastify
     src/modules/<module>/   routes.ts · service.ts · schema.ts (Drizzle tables) · *.test.ts
@@ -174,6 +175,7 @@ packages/
 | Errors and uptime | Sentry (free plan) | Browser and API errors, alerts | 12 |
 | Tests | Vitest, Playwright, k6 (load) | Unit / integration with real PostgreSQL, end-to-end, load | 13 |
 | Lint and format | Biome | One fast tool instead of ESLint + Prettier | 08 |
+| Docs site | VitePress | Reads `docs/` in place; search, sidebar, Mermaid; static | 14 |
 | CI and hooks | GitHub Actions, Lefthook | Required checks before merge; fast checks before push | 13 |
 | Hosting | Vercel, Neon, Upstash (free plans); Docker Compose locally | No servers for test production | 06 |
 
@@ -254,7 +256,7 @@ erDiagram
 | Table | Columns (type) | Keys, constraints, indexes |
 |---|---|---|
 | `patient` | `id`, `name text`, `phone text` (11 digits), `insured boolean`, `anonymized_at`, `version`, timestamps | Shared by all branches; several patients per phone (BR-BKG-08); `pg_trgm` on `name`; `pg_trgm` on `phone` for partial match; on anonymization `name = ''`, `phone = NULL` |
-| `consent` | `patient_id`, `verbal_on`, `verbal_channel ('phone','in_person')`, `verbal_by`, `form_signed_on`, `form_by` | PK `patient_id` (FR-DPR-01) |
+| `consent` | `patient_id`, `verbal_on`, `verbal_channel ('whatsapp','social_media','phone','in_person')`, `verbal_by`, `form_signed_on`, `form_by` | PK `patient_id` (FR-DPR-01) |
 | `appointment` | `id`, `branch_id`, `patient_id`, `doctor_id`, `visit_type_id`, `starts_at`, `ends_at`, `status ('booked','arrived','completed','cancelled','no_show')`, `no_show_confirmed_at` (null = provisional, FR-ATT-08), `checked_in_at`, `completed_by`, `completed_on_confirmation boolean`, `move_approved boolean`, `apology_eligible boolean` (R2), `booked_price_piasters bigint` (R2, null in R1), `reason text`, `created_by`, `version`, timestamps | `CHECK (starts_at < ends_at)`; **`EXCLUDE` no overlap per doctor** for booked / arrived / completed ([ADR 02](../adr/02-preventing-double-booking.md)); indexes `(doctor_id, starts_at)`, `(branch_id, starts_at)`, `(patient_id, starts_at DESC)` |
 | `day_close` | `branch_id`, `day date`, `closed_by`, `closed_at` | PK `(branch_id, day)` (FR-ATT-06) |
 | `audit_entry` | As in [ADR 04](../adr/04-audit-trail.md): `id`, `at`, `user_id` (null = system job), `role`, `branch_id`, `type`, `entity_id`, `action`, `old jsonb`, `new jsonb`, `reason` | API role has `INSERT`, `SELECT` only; indexes `(branch_id, at DESC)`, `(user_id, at DESC)`, `(type, entity_id)`; `pg_trgm` on `reason` |
@@ -606,6 +608,7 @@ NFR-USE-03 · NFR-LOC-01 · FR-USR-04
 
 - **Deployment:** merging to `main` deploys both apps through Vercel's Git integration. The API's build runs `drizzle-kit migrate` first. Migrations are backward compatible (add, then switch, then remove in a later release) so the old version keeps working during a deploy.
 - **Backup and restore: not supported in test production.** We rely only on what Neon's free plan keeps, without a guarantee. NFR-REC-01 (RPO 1 h) and NFR-REC-02 (RTO 4 h) must be met by the production set-up, with a restore test every 3 months.
+- **Docs site:** `apps/docs` is a third Vercel project: `main` → the docs site, each pull request → a preview; its build fails on a dead link in `docs/` ([ADR 14](../adr/14-docs-site.md)).
 - **Monitoring:** Sentry for browser and API errors, alerts by email, uptime check on `/health` (NFR-AVL-01 measured there); structured logs with ids only.
 
 ### 7.6 CI and test strategy
@@ -654,6 +657,7 @@ FR-MIG-01 · BRD A-03
 | Exports | Server-side, Chromium PDF + ExcelJS | In the browser, PDF drawing library | [11](../adr/11-server-side-exports.md) |
 | Monitoring | Sentry free plan | Vercel logs only, self-hosted | [12](../adr/12-monitoring-with-sentry.md) |
 | CI | Pre-push + required CI checks | Local only, CI only | [13](../adr/13-ci-and-pre-push-checks.md) |
+| Docs site | VitePress, on Vercel | Plain HTML, Docusaurus, Starlight, Fumadocs | [14](../adr/14-docs-site.md) |
 
 ---
 
@@ -732,3 +736,4 @@ Every R1 requirement → where this document covers it. R2 items are listed in �
 | 0.1 | 2026-12-07 | First draft for review: drivers, architecture, stack, data model, key mechanisms, API, cross-cutting concerns, go-live, risks, traceability; ADRs 11 – 13 | #9 |
 | 0.2 | 2026-12-07 | Owner's answers Q1 – Q4; provisional No-show and move earlier (state machine, day close, endpoints, events); based on SRS 1.4 | #9, #47 |
 | 1.0 | 2026-12-07 | Baselined: approved by the sponsor | #9 |
+| 1.1 | 2026-12-08 | §2.4, §3, §7.5, §9: docs site (`apps/docs`, ADR 14); §4.5 consent channels match SRS UC-05 A3; header based on SRS 1.6, Business Rules 1.7, BRD 1.2, Wireframes 1.5, ADRs 01 – 14 | #51 |

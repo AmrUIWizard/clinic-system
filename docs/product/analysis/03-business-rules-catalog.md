@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Phase** | 1 · Analysis |
-| **Version** | 1.6 (Baselined) |
+| **Version** | 1.7 (Baselined) |
 | **Author** | Business Analyst |
 | **Approver** | Clinic Owner (Sponsor) |
 | **Status** | Approved — changes now require a Change request issue |
@@ -39,7 +39,7 @@ Business rules are the policies and constraints the clinic follows, independent 
 | BR-SCH-04 | A doctor cannot have two appointments with overlapping times. | ✅ | R1 | Receptionists |
 | BR-SCH-05 | Doctor lateness, leave or absence must be recorded as soon as it is reported, and all affected appointments identified. | ✅ | R1 | Receptionists, Doctors |
 | BR-SCH-06 | The exact time of the 30-minute break is set per doctor and shift. | ✅ | R1 | BA, Review (2026-12-05) |
-| BR-SCH-07 | Each doctor must be scheduled for at least 8 hours per week; within that, the schedule is agreed between the doctor and reception. Exception: BR-OVR-03. | ✅ | R1 | Owner (2026-12-05) |
+| BR-SCH-07 | Each doctor must be scheduled for at least 8 hours per week, counted over **all the branches** they work in; within that, the schedule is agreed between the doctor and reception. Exception: BR-OVR-03. | ✅ | R1 | Owner (2026-12-05), #51 |
 | BR-SCH-08 | Any free slot that fits the visit duration can be booked; there is no limit on how far ahead a patient can book. | ✅ | R1 | Review (2026-12-05) |
 
 ## 3. Visit types & durations
@@ -146,7 +146,7 @@ Business rules are the policies and constraints the clinic follows, independent 
 | BR-ACC-12 | Only the **Owner** creates the Receptionist Admin and Accountant accounts, sets each doctor's share % (BR-CMP-05) and manages insurance companies and their coverage % (BR-INS-06). | ✅ | R1 | Owner (2026-12-05), #38 |
 | BR-ACC-13 | The **Owner** can do everything a Receptionist Admin can, in every branch (doctors, schedules, breaks, leave, accounts, end of day, price list), in addition to the owner-only tasks. | ✅ | R1 | Owner (2026-12-07), #44 |
 | BR-ACC-14 | The **Owner** (all branches) and the **Receptionist Admin** (their branch) can view the audit trail of all users, with filters; the Owner also sees each user's activity on their profile. Viewing and exporting the audit trail is itself recorded. | ✅ | R1 | Owner (2026-12-07), #44 |
-| BR-ACC-15 | Every user has a profile (name, email, phone, date joined, branches and roles). Users edit their own name, phone, language and password; the email used to sign in is changed only by the Owner or the branch's Receptionist Admin. | ✅ | R1 | Owner (2026-12-07), #44 |
+| BR-ACC-15 | Every user has a profile (name, email, phone, date joined, branches and roles). Users edit their own name, phone, language and password; the email used to sign in is changed only by the Owner or the branch's Receptionist Admin. The Owner changes their own email after re-entering their password. | ✅ | R1 | Owner (2026-12-07), #44, #51 |
 
 ## 11. Organization
 
@@ -156,10 +156,10 @@ Business rules are the policies and constraints the clinic follows, independent 
 | BR-ORG-02 | Each doctor belongs to exactly one field. Current fields: Internal Medicine, Orthopedics, Dentistry. | ✅ | R1 | #23 |
 | BR-ORG-03 | Only the **Owner** creates, edits and deactivates branches. A branch is never deleted; a deactivated branch keeps its history and takes no new bookings. | ✅ | R1 | Owner (2026-12-07), #42 |
 | BR-ORG-04 | A person has **one account** and may work in several branches with a **role per branch** (e.g. Receptionist in one branch, Receptionist Admin in another). To add someone to a branch, its Receptionist Admin (or the Owner, for any branch) picks an existing staff member or creates a new one. | ✅ | R1 | Owner (2026-12-07), #42 |
-| BR-ORG-05 | The Owner or a branch's Receptionist Admin can deactivate a person **in that branch only**, at any time. The person keeps their account and other branches but loses access to that branch at once. | ✅ | R1 | Owner (2026-12-07), #42 |
+| BR-ORG-05 | The Owner or a branch's Receptionist Admin can deactivate a person **in that branch only**, at any time. The person keeps their account and other branches but loses access to that branch at once. Deactivating the **whole account** (all branches) is done by the Owner, or by the Receptionist Admin when the person works in no other branch. | ✅ | R1 | Owner (2026-12-07), #42, #51 |
 | BR-ORG-06 | After signing in, a person sees **only the branches they are active in** (also when there is just one) and chooses which branch to open; they can switch later. | ✅ | R1 | Owner (2026-12-07), #42 |
 | BR-ORG-07 | **Patients**, fields and visit types are shared by all branches. Schedules, unavailability, appointments, day close and prices (R2) are kept per branch. A doctor working in several branches cannot have overlapping shifts. | ✅ | R1 | Owner (2026-12-07), #42 |
-| BR-ORG-08 | Every active branch always has **at least one active Receptionist Admin**; it may have several. Deactivating, or changing the role of, the last one requires choosing another member to become Receptionist Admin at the same time. A new branch gets its first Receptionist Admin when it is created. | ✅ | R1 | Owner (2026-12-07), #44 |
+| BR-ORG-08 | Every active branch always has **at least one active Receptionist Admin**; it may have several. Deactivating, or changing the role of, the last one requires choosing another member to become Receptionist Admin at the same time. A new branch gets its first Receptionist Admin when it is created. A Receptionist Admin can deactivate themselves only while another active Receptionist Admin remains. | ✅ | R1 | Owner (2026-12-07), #44, #51 |
 | BR-ORG-09 | Receptionist Admins are at the **same level**: one cannot deactivate, change the role of, or edit another Receptionist Admin. Only the Owner can. | ✅ | R1 | Owner (2026-12-07), #44 |
 
 ## 12. Overrides
@@ -213,3 +213,4 @@ Rules added from process modelling (#4) trace to the [TO-BE process models](02-t
 | 1.4 | 2026-12-07 | Added BR-ORG-08 (at least one Receptionist Admin per branch), BR-ORG-09 (admins at the same level), BR-ACC-13 (owner can do all admin tasks), BR-ACC-14 (audit trail of all users for Owner and Receptionist Admin, activity per user), BR-ACC-15 (profiles); BR-ACC-06 and BR-OVR-04 include the Owner | #44 | Clinic owner |
 | 1.5 | 2026-12-07 | BR-ACC-15: no profile photo | — | Clinic owner |
 | 1.6 | 2026-12-07 | BR-ATT-02, 03, 04: provisional No-show during the day, confirmed at the end-of-day review; added BR-ATT-07 (move a waiting patient earlier) | #47 | Clinic owner |
+| 1.7 | 2026-12-08 | Decisions from the backlog review: BR-SCH-07 counted over all branches; BR-ORG-05 who deactivates a whole account; BR-ORG-08 a Receptionist Admin deactivating themselves; BR-ACC-15 the Owner's own email | #51 | Clinic owner |
