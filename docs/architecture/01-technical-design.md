@@ -464,7 +464,7 @@ FR-RPT-07 · NFR-PRF-04 · UC-23 · W-25
 - One SQL query per figure, grouped by branch and doctor, over `appointment` for the period and, again, for the previous period.
 - **Appointments, completed, no-shows, cancellations:** counts by status.
 - **New patients:** patients whose first appointment falls in the period.
-- **Doctor utilisation:** booked hours ÷ working hours; working hours from the same shift and unavailability rules as §5.1 (definition: open question Q2).
+- **Doctor utilisation:** booked hours ÷ working hours. Booked hours count booked, arrived and completed appointments; **no-shows and cancellations are not counted** (Q2). Working hours come from the same shift and unavailability rules as §5.1.
 - Deactivated branches are left out ([ADR 01](../adr/01-modular-monolith.md)). One month for 5 branches is about 45,000 appointments — well within 3 s with `(branch_id, starts_at)`; no cache ([ADR 09](../adr/09-redis.md)).
 
 ---
@@ -670,7 +670,7 @@ FR-MIG-01 · BRD A-03
 | # | Question | Owner | Affects |
 |---|---|---|---|
 | Q1 | ✅ Everything prints on **A4**, receipts included. SRS §2.3 and NFR-PRN-01 (80 mm) need a change request. | Clinic owner | §5.8, R2 |
-| Q2 | Doctor utilisation: do **no-shows** count as booked hours? | Clinic owner | §5.9 |
+| Q2 | ✅ No-shows don't count as booked hours in doctor utilisation. | Clinic owner | §5.9 |
 | Q3 | ✅ As in the prototype: 24-hour times, Latin digits, in both languages. | Clinic owner | §7.4 |
 | Q4 | ✅ Refusing at entry with the reason is enough; no stored conflict list. | Clinic owner | §8 |
 
