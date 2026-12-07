@@ -12,7 +12,7 @@
 - Signed out after 30 min idle (NFR-SEC-04).
 - Staff on shared reception PCs: sign-out must work at once.
 - A person deactivated in a branch loses access to it **at once** (FR-USR-07, BR-ORG-05).
-- Emailed links: set the first password (UC-02), reset a forgotten one (single use, 30 min — UC-01 A2); email changes are sent to the old and new address (UC-24 A1).
+- Emailed links: set the first password (single use, 24 h — UC-02), reset a forgotten one (single use, 30 min — UC-01 A2); email changes are sent to the old and new address (UC-24 A1).
 
 ## Options
 

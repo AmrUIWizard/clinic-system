@@ -27,7 +27,7 @@ Store only shifts, breaks, unavailability and appointments. A pure function comp
 
 - Start times every 15 min for visits ≤ 15 min, 30 min otherwise (as in the prototype); a setting.
 - Shifts stored as local times and converted with `Africa/Cairo` rules, so daylight saving time is correct.
-- It uses the doctor's shifts and unavailability **in that branch**, and the doctor's appointments **in every branch**; shifts can't overlap across branches (ADR 02).
+- It uses the doctor's shifts and unavailability **in that branch** (an absence recorded in one branch doesn't block another), and the doctor's appointments **in every branch**; shifts can't overlap across branches (ADR 02).
 - A deactivated branch has no free slots (FR-SCH-08).
 - The same function re-checks the time at save; the overlap itself is guaranteed by ADR 02.
 - **Working hours** for utilisation come from the same shift and unavailability rules, summed per doctor and branch over the period.

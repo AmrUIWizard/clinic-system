@@ -231,7 +231,7 @@ The Receptionist Admin can also do everything a Receptionist does. The Owner can
    - **existing staff member:** search by name or email and pick the person;
    - **new person:** name, email; for a doctor also the field (BR-ORG-02).
 2. The admin sets the person's **role in this branch** (BR-ORG-04).
-3. For a new person, the system emails a link to set their password (BR-ACC-07). An existing person sees the branch in their branch list at next sign-in or switch.
+3. For a new person, the system emails a link to set their password, valid 24 hours (BR-ACC-07); the admin can send a new link. An existing person sees the branch in their branch list at next sign-in or switch.
 
 **Alternate flows**
 - **A1 Deactivate in a branch:** the admin of that branch or the owner deactivates the person in this branch only; they keep their account and other branches and lose access to this branch at once (BR-ORG-05).
@@ -279,7 +279,7 @@ The Receptionist Admin can also do everything a Receptionist does. The Owner can
 
 **Main flow**
 1. The receptionist selects the doctor and the type: **late** (until a time), **absent** (whole day), **leaving early** (from a time) or **leave** (date range).
-2. The system blocks that time for new bookings and lists the affected appointments with patient name and phone (BR-BKG-04).
+2. The system blocks that time for new bookings **in this branch only** and lists the affected appointments with patient name and phone (BR-BKG-04). A doctor absent from several branches is recorded in each branch (BR-ORG-07).
 3. For each affected appointment the receptionist calls the patient and either:
    - moves it to a free doctor **in the same field** the system suggests, after the patient approves (BR-BKG-05), or
    - reschedules it to one of the earliest free slots the system suggests.
@@ -825,6 +825,7 @@ erDiagram
   USER |o--o| DOCTOR : "account of"
   DOCTOR ||--o{ WEEKLY_SHIFT : works
   DOCTOR ||--o{ UNAVAILABILITY : has
+  BRANCH ||--o{ UNAVAILABILITY : "blocks"
   PATIENT ||--o{ APPOINTMENT : books
   PATIENT ||--o{ CONSENT : gives
   DOCTOR ||--o{ APPOINTMENT : sees
@@ -850,7 +851,7 @@ erDiagram
 | BRANCH_MEMBER | A person working in a branch | user, branch, role, active | R1 |
 | DOCTOR | A doctor | name, field, linked user | R1 |
 | WEEKLY_SHIFT | Repeating working time | branch, weekday, start, end, break start, valid from / to | R1 |
-| UNAVAILABILITY | Lateness, absence, leaving early, leave, reduced week | type, from, to, reason | R1 |
+| UNAVAILABILITY | Lateness, absence, leaving early, leave, reduced week, in one branch | branch, type, from, to, reason | R1 |
 | VISIT_TYPE | New, Follow-up, Procedure | default duration | R1 |
 | PATIENT | A patient (shared by all branches) | name, phone, insured flag, anonymized flag | R1 |
 | CONSENT | Data-protection consent | verbal: date, channel, user · form: signed date, user | R1 |
@@ -1046,4 +1047,4 @@ Consulted before approval: receptionists, doctors, accountant, designer, develop
 | 1.0 | 2026-12-05 | Baselined: approved by the sponsor | #7 | Clinic owner |
 | 1.1 | 2026-12-07 | Branch management: new UC-22 (owner manages branches), FR-SCH-08, 09, FR-USR-06, 07; UC-01 branch list after sign-in; UC-02 add existing staff, role and deactivation per branch; FR-SCH-01, FR-USR-03, FR-PAY-01 updated; §2.2 roles per branch; §6.1 BRANCH_MEMBER, branch on shifts, appointments and prices | #42 | Clinic owner |
 | 1.2 | 2026-12-07 | Owner powers and profiles: §2.2 owner can do all Receptionist Admin tasks, new rows; UC-02 owner staff list, last Receptionist Admin, admins at the same level; UC-22 first Receptionist Admin; new UC-23 owner dashboard, UC-24 profile, UC-25 audit trail with filters (Receptionist Admin: own branch; Owner: all); new FR-USR-08 … 11, FR-RPT-07, 08, NFR-PRF-04; FR-AUD-02 activity per user; USER phone, photo, date joined | #44 | Clinic owner |
-| 1.3 | 2026-12-07 | No profile photo: removed from §2.2, UC-24, FR-USR-08, USER and the glossary | — | Clinic owner |
+| 1.3 | 2026-12-07 | No profile photo: removed from §2.2, UC-24, FR-USR-08, USER and the glossary. UC-02 set-password link valid 24 hours. UC-04 and §6.1: unavailability is recorded per branch (BR-ORG-07) | — | Clinic owner |

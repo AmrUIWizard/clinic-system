@@ -27,7 +27,7 @@ Accounts · Organization & Schedules · Booking · Attendance · Data Protection
 **Branches** (BRQ-23) are separated **in code**, not by database row-level security:
 
 - A person has one account and can work in **several branches, with a role per branch** (`branch_member`: user, branch, role, active) — BR-ORG-04.
-- The **Owner** is a flag on the user, not a membership: the Owner can open every active branch and acts there with all Receptionist Admin rights plus the owner-only tasks (BR-ACC-13).
+- There is **exactly one Owner** (a partial unique index on the flag). The Owner is a flag on the user, not a membership: the Owner can open every active branch and acts there with all Receptionist Admin rights plus the owner-only tasks (BR-ACC-13).
 - After sign-in the user picks their **active branch** from a list (or switches later); the session holds it (ADR 03).
 - **Per branch** (`branch_id`): weekly shifts, unavailability, appointments, day close, R2 prices (BR-ORG-07). Every query goes through one helper that adds the active branch.
 - **Shared clinic-wide:** users, doctors, patients, fields, visit types.
