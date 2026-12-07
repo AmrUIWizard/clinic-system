@@ -1417,7 +1417,7 @@ function scProfile(){
   const roles = u.owner ? [T('Owner') + ' · ' + T('All branches')] : Object.keys(u.m).filter(k => BR(k)).map(k => `${bname(k)} · ${T(ROLELBL[u.m[k].role])}${u.m[k].active ? '' : ' (' + T('Deactivated') + ')'}`);
   let h = `<div class="card"><div class="row" style="gap:16px;flex-wrap:nowrap"><span class="avatar" style="width:64px;height:64px;font-size:22px">${initials(u.name)}</span>
       <div class="grow"><h2 style="margin:0">${esc(T(u.name))}</h2><p class="muted" style="margin:2px 0">${T('Joined')} ${esc(u.joined)} · ${esc(u.email)}</p><div class="chips2">${roles.map(r => `<span class="chip2">${r}</span>`).join('')}</div></div>
-      ${canPersonal ? `<button class="btn" data-act="photo">${T('Change photo')}</button>` : ''}</div></div>`;
+      </div></div>`;
   if (own && !self) h += `<div class="tabs mt"><button class="tab ${tab === 'details' ? 'on' : ''}" data-act="set" data-arg="pfTab|details">${T('Details')}</button><button class="tab ${tab === 'activity' ? 'on' : ''}" data-act="set" data-arg="pfTab|activity">${T('Activity')}</button></div>`;
   if (tab === 'activity'){
     def('actType', 'all'); def('actBr', 'all');
@@ -1972,7 +1972,6 @@ const ACT = {
   /* profile */
   myProfile: () => { S.ui.profUser = meUser().id; S.ui.pf = null; S.ui.pw = {}; S.ui.pwErr = ''; go('profile'); },
   openProfile: id => { S.ui.profUser = id; S.ui.pf = null; S.ui.pfTab = 'details'; go('profile'); },
-  photo: () => toast(T('Photo upload is simulated in the prototype.')),
   pfSave: () => { const u = UID(S.ui.pf.id), f = S.ui.pf;
     if (!f.name.trim() || !String(f.email).includes('@')) return toast(T('Check the name and email.'));
     const taken = emailUser(f.email); if (taken && taken !== u) return toast(T('This email is already used by') + ' ' + esc(T(taken.name)) + '.');
@@ -2088,7 +2087,6 @@ const AR = {
   'By doctor':'حسب الطبيب',
   'Cancellations':'الإلغاءات',
   'Change password':'تغيير كلمة المرور',
-  'Change photo':'تغيير الصورة',
   'Change role':'تغيير الدور',
   'Check the name and email.':'راجع الاسم والبريد.',
   'Choose a branch to change roles or deactivate.':'اختر فرعاً لتغيير الأدوار أو الإيقاف.',
@@ -2120,7 +2118,6 @@ const AR = {
   'Password changed.':'تم تغيير كلمة المرور.',
   'People are never deleted. Deactivating a person here removes access to this branch only; they keep their other branches. Receptionist Admins cannot change each other; only the Owner can. Each branch always keeps at least one Receptionist Admin.':'لا يُحذف أي شخص أبداً. الإيقاف هنا يمنع الوصول لهذا الفرع فقط. مشرفو الاستقبال لا يغيّر أحدهم الآخر؛ المالك وحده يفعل. يبقى في كل فرع مشرف استقبال واحد على الأقل.',
   'Personal details':'البيانات الشخصية',
-  'Photo upload is simulated in the prototype.':'رفع الصورة محاكاة في النموذج.',
   'Profile':'الملف الشخصي',
   'Profile saved.':'تم حفظ الملف.',
   'Repeat new password':'أعد كتابة كلمة المرور الجديدة',

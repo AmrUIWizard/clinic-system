@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Phase** | 1 · Analysis |
-| **Version** | 1.4 (Baselined) |
+| **Version** | 1.5 (Baselined) |
 | **Author** | Business Analyst |
 | **Approver** | Clinic Owner (Sponsor) |
 | **Status** | Approved — changes now require a Change request issue |
@@ -145,7 +145,7 @@ Business rules are the policies and constraints the clinic follows, independent 
 | BR-ACC-12 | Only the **Owner** creates the Receptionist Admin and Accountant accounts, sets each doctor's share % (BR-CMP-05) and manages insurance companies and their coverage % (BR-INS-06). | ✅ | R1 | Owner (2026-12-05), #38 |
 | BR-ACC-13 | The **Owner** can do everything a Receptionist Admin can, in every branch (doctors, schedules, breaks, leave, accounts, end of day, price list), in addition to the owner-only tasks. | ✅ | R1 | Owner (2026-12-07), #44 |
 | BR-ACC-14 | The **Owner** (all branches) and the **Receptionist Admin** (their branch) can view the audit trail of all users, with filters; the Owner also sees each user's activity on their profile. Viewing and exporting the audit trail is itself recorded. | ✅ | R1 | Owner (2026-12-07), #44 |
-| BR-ACC-15 | Every user has a profile (name, email, phone, optional photo, date joined, branches and roles). Users edit their own name, phone, photo, language and password; the email used to sign in is changed only by the Owner or the branch's Receptionist Admin. | ✅ | R1 | Owner (2026-12-07), #44 |
+| BR-ACC-15 | Every user has a profile (name, email, phone, date joined, branches and roles). Users edit their own name, phone, language and password; the email used to sign in is changed only by the Owner or the branch's Receptionist Admin. | ✅ | R1 | Owner (2026-12-07), #44 |
 
 ## 11. Organization
 
@@ -210,3 +210,4 @@ Rules added from process modelling (#4) trace to the [TO-BE process models](02-t
 | 1.2 | 2026-12-05 | Added BR-PAY-14, BR-INS-06, BR-CMP-05, BR-ACC-12; BR-ACC-06 limited to day-to-day settings | #38 | Clinic owner |
 | 1.3 | 2026-12-07 | Branch management: BR-ORG-01 staff in several branches; added BR-ORG-03 … 07 (owner manages branches, role per branch, deactivate per branch, branch list after sign-in, shared vs per-branch data); BR-ACC-06, BR-ACC-09 and BR-PAY-01 per branch | #42 | Clinic owner |
 | 1.4 | 2026-12-07 | Added BR-ORG-08 (at least one Receptionist Admin per branch), BR-ORG-09 (admins at the same level), BR-ACC-13 (owner can do all admin tasks), BR-ACC-14 (audit trail of all users for Owner and Receptionist Admin, activity per user), BR-ACC-15 (profiles); BR-ACC-06 and BR-OVR-04 include the Owner | #44 | Clinic owner |
+| 1.5 | 2026-12-07 | BR-ACC-15: no profile photo | — | Clinic owner |

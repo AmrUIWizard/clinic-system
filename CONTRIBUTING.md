@@ -37,7 +37,7 @@ Examples:
 
 ```
 docs(product): add problem statement
-docs(adr): add 0001 monolith vs services
+docs(adr): add 01 modular monolith
 feat(web): add booking calendar view
 fix(api): reject booking outside doctor hours
 ```
