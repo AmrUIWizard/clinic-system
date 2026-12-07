@@ -456,7 +456,7 @@ The Receptionist Admin can also do everything a Receptionist does. The Owner can
 
 **Alternate flows**
 - **A1 Edit:** the owner changes the name, address or phone.
-- **A2 Deactivate:** the branch takes no new bookings and disappears from staff branch lists; its history, audit trail and reports stay. Future booked appointments are listed for rescheduling first.
+- **A2 Deactivate:** the branch takes no new bookings and disappears from every branch list, the owner's too; its history, audit trail and reports are kept but not shown, also to the owner (dashboard, reports, audit trail), until it is reactivated. Future booked appointments are listed for rescheduling first.
 - **A3 Reactivate:** the owner makes a deactivated branch active again.
 
 **Exception flows**
@@ -1047,4 +1047,4 @@ Consulted before approval: receptionists, doctors, accountant, designer, develop
 | 1.0 | 2026-12-05 | Baselined: approved by the sponsor | #7 | Clinic owner |
 | 1.1 | 2026-12-07 | Branch management: new UC-22 (owner manages branches), FR-SCH-08, 09, FR-USR-06, 07; UC-01 branch list after sign-in; UC-02 add existing staff, role and deactivation per branch; FR-SCH-01, FR-USR-03, FR-PAY-01 updated; §2.2 roles per branch; §6.1 BRANCH_MEMBER, branch on shifts, appointments and prices | #42 | Clinic owner |
 | 1.2 | 2026-12-07 | Owner powers and profiles: §2.2 owner can do all Receptionist Admin tasks, new rows; UC-02 owner staff list, last Receptionist Admin, admins at the same level; UC-22 first Receptionist Admin; new UC-23 owner dashboard, UC-24 profile, UC-25 audit trail with filters (Receptionist Admin: own branch; Owner: all); new FR-USR-08 … 11, FR-RPT-07, 08, NFR-PRF-04; FR-AUD-02 activity per user; USER phone, photo, date joined | #44 | Clinic owner |
-| 1.3 | 2026-12-07 | No profile photo: removed from §2.2, UC-24, FR-USR-08, USER and the glossary. UC-02 set-password link valid 24 hours. UC-04 and §6.1: unavailability is recorded per branch (BR-ORG-07). §2.1 email service (Resend) for account emails | — | Clinic owner |
+| 1.3 | 2026-12-07 | No profile photo: removed from §2.2, UC-24, FR-USR-08, USER and the glossary. UC-02 set-password link valid 24 hours. UC-04 and §6.1: unavailability is recorded per branch (BR-ORG-07). §2.1 email service (Resend) for account emails. UC-22 A2: a deactivated branch's data is hidden, also from the owner, until reactivated | — | Clinic owner |

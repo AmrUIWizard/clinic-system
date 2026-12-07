@@ -1,6 +1,6 @@
 # 10. Send account emails through Resend
 
-**Status:** ✅ Accepted · **Date:** 2026-12-07 · **Drivers:** UC-01 A2 · UC-02 · UC-24 A1 · FR-USR-03, 08 · BR-ACC-07 · NFR-USE-03 · NFR-PRV-02
+**Status:** ✅ Accepted · **Date:** 2026-12-07 · **Drivers:** UC-01 A2 · UC-02 · UC-24 A1 · FR-USR-03, 08 · BR-ACC-07 · NFR-USE-03
 
 [← Back to ADRs](README.md)
 
@@ -31,6 +31,5 @@
 ## Consequences
 
 - SRS §2.1 lists the email service as the one integration in this project.
-- Staff email addresses pass through Resend; the PDPC permit (NFR-PRV-02) should mention it.
 - If Resend is unavailable, people can't get their links until it is back; nothing else stops.
 - Moving to another service means changing only the `mailer`.

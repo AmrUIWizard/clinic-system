@@ -31,7 +31,7 @@ Accounts · Organization & Schedules · Booking · Attendance · Data Protection
 - After sign-in the user picks their **active branch** from a list (or switches later); the session holds it (ADR 03).
 - **Per branch** (`branch_id`): weekly shifts, unavailability, appointments, day close, R2 prices (BR-ORG-07). Every query goes through one helper that adds the active branch.
 - **Shared clinic-wide:** users, doctors, patients, fields, visit types.
-- Only the Owner creates, edits, deactivates and reactivates branches; branches are never deleted. A deactivated branch takes no new bookings and leaves every branch list (BR-ORG-03).
+- Only the Owner creates, edits, deactivates and reactivates branches; branches are never deleted. A deactivated branch takes no new bookings and leaves every branch list, the Owner's too; its data is kept but hidden from everyone — dashboard, reports, audit trail — until it is reactivated (BR-ORG-03, UC-22 A2). The branch helper refuses a deactivated branch.
 - Permission tests per role check that no user sees another branch's data.
 
 **Membership rules** live in the Accounts module and run inside the transaction that changes a membership:

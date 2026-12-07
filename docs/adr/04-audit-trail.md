@@ -47,7 +47,7 @@
 
 **Who sees what**
 - Receptionist Admin: entries with `branch_id` = their branch. A change to shared data (a patient, a staff profile) belongs to the branch where it was made.
-- Owner: everything, including `branch_id IS NULL`; the *Activity* tab is the same query filtered by `user_id`.
+- Owner: everything, including `branch_id IS NULL`, except entries of a **deactivated branch**, which reappear when it is reactivated (UC-22 A2); the *Activity* tab is the same query filtered by `user_id`.
 
 **Searching**
 - Indexes: `(branch_id, at DESC)`, `(user_id, at DESC)`, `(type, entity_id)`.
