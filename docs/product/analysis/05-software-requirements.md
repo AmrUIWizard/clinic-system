@@ -3,12 +3,12 @@
 | | |
 |---|---|
 | **Phase** | 1 · Analysis |
-| **Version** | 1.5 (Baselined) |
+| **Version** | 1.6 (Baselined) |
 | **Author** | Business Analyst |
 | **Approver** | Clinic Owner (Sponsor) |
 | **Status** | Approved — changes now require a Change request issue |
 | **Related issue** | #7 |
-| **Based on** | [BRD](04-business-requirements.md) v1.2 · [Business Rules Catalog](03-business-rules-catalog.md) v1.6 · [TO-BE Process Models](02-to-be-processes.md) v1.1 |
+| **Based on** | [BRD](04-business-requirements.md) v1.2 · [Business Rules Catalog](03-business-rules-catalog.md) v1.7 · [TO-BE Process Models](02-to-be-processes.md) v1.1 |
 
 [← Back to Analysis](README.md)
 
@@ -46,7 +46,7 @@ Out of scope: see [BRD §4.2](04-business-requirements.md#42-out-of-scope).
 
 ### 1.4 References
 
-[Problem Statement](../discovery/01-problem-statement.md) v1.3 · [Stakeholder Register](../discovery/02-stakeholder-register.md) v1.2 · [AS-IS](01-as-is-processes.md) v1.0 · [TO-BE](02-to-be-processes.md) v1.1 · [Business Rules Catalog](03-business-rules-catalog.md) v1.6 · [BRD](04-business-requirements.md) v1.2 · Egypt Personal Data Protection Law No. 151 of 2020 (PDPL) and its Executive Regulations (2025).
+[Problem Statement](../discovery/01-problem-statement.md) v1.3 · [Stakeholder Register](../discovery/02-stakeholder-register.md) v1.2 · [AS-IS](01-as-is-processes.md) v1.0 · [TO-BE](02-to-be-processes.md) v1.1 · [Business Rules Catalog](03-business-rules-catalog.md) v1.7 · [BRD](04-business-requirements.md) v1.2 · Egypt Personal Data Protection Law No. 151 of 2020 (PDPL) and its Executive Regulations (2025).
 
 ## 2. Overall description
 
@@ -211,7 +211,7 @@ The Receptionist Admin can also do everything a Receptionist does. The Owner can
 
 **Alternate flows**
 - **A1 Change language:** the user switches between Arabic and English at any time; the choice is saved for next time.
-- **A2 Forgotten password:** the user asks for a reset; the system emails a single-use link valid for 30 minutes.
+- **A2 Forgotten password:** the user asks for a reset; the system emails a single-use link valid for 30 minutes. After the new password is saved, all the user's open sessions end.
 - **A3 Switch branch:** the user goes back to the branch list at any time and opens another branch they are active in.
 
 **Exception flows**
@@ -236,7 +236,7 @@ The Receptionist Admin can also do everything a Receptionist does. The Owner can
 
 **Alternate flows**
 - **A1 Deactivate in a branch:** the admin of that branch or the owner deactivates the person in this branch only; they keep their account and other branches and lose access to this branch at once (BR-ORG-05).
-- **A2 Deactivate the account:** a person leaves the clinic; the account is deactivated in all branches, never deleted, so history stays linked (BR-ACC-04).
+- **A2 Deactivate the account:** a person leaves the clinic; the account is deactivated in all branches, never deleted, so history stays linked (BR-ACC-04). The Owner can always do it; a Receptionist Admin only when the person works in no other branch (BR-ORG-05).
 - **A3 Reactivate:** a person deactivated in a branch is made active there again, with the same or a new role.
 - **A4 Doctor leaves with future appointments:** the system lists them for rescheduling (continues in UC-04).
 - **A5 Owner's staff list:** the owner sees the members of **all branches** with a *Branches* column (each branch and the role there), filters by branch and role, and searches by name, email or phone. A row opens the person's profile (UC-24).
@@ -247,6 +247,7 @@ The Receptionist Admin can also do everything a Receptionist does. The Owner can
 - **E2 Already in the branch:** the person is already active in this branch; the system shows their current role.
 - **E3 Last Receptionist Admin:** the owner deactivates, or changes the role of, the only active Receptionist Admin of the branch; the system requires choosing another member of the branch (or adding a person) as Receptionist Admin before saving (BR-ORG-08).
 - **E4 Another Receptionist Admin:** a Receptionist Admin cannot deactivate, change the role of, or edit another Receptionist Admin; the action is not offered and is refused on the server (BR-ORG-09).
+- **E5 Deactivate oneself:** a Receptionist Admin can deactivate themselves in the branch only while another active Receptionist Admin remains; otherwise only the Owner can, with a replacement (BR-ORG-08).
 
 #### UC-03 Manage a doctor's weekly schedule
 
@@ -259,7 +260,7 @@ The Receptionist Admin can also do everything a Receptionist does. The Owner can
 **Main flow**
 1. The admin selects the doctor and enters the working shifts for each weekday (start and end time).
 2. For each shift the admin sets the 30-minute break time (BR-SCH-02, BR-SCH-06).
-3. The system checks the week totals **at least 8 hours** (BR-SCH-07).
+3. The system checks the week totals **at least 8 hours**, counted over all the branches the doctor works in (BR-SCH-07).
 4. The system saves the schedule from a chosen start date and repeats it weekly.
 
 **Alternate flows**
@@ -290,6 +291,7 @@ The Receptionist Admin can also do everything a Receptionist does. The Owner can
 - **A1 Patient already at the clinic:** same as step 3; in R2, if the visit fee was paid, it is refunded when the appointment is not kept (BR-PAY-12, UC-17).
 - **A2 Patient cannot be reached:** the item stays in the list, marked "not reached"; the list is shown again at the end-of-day review.
 - **A3 Apology discount:** the system flags the moved appointment as eligible for an apology discount at payment (BR-DSC-05; R2).
+- **A4 Recorded by mistake:** the same role removes the recording; the time is free again. Call-list items it created that are still open, and whose appointment is back inside working time, close automatically; appointments already moved stay moved.
 
 **Exception flows**
 - **E1 No free doctor in the field:** only rescheduling is offered.
@@ -491,10 +493,10 @@ The Receptionist Admin can also do everything a Receptionist does. The Owner can
 **Main flow**
 1. The user opens **My profile** from their name in the menu.
 2. The system shows name, email, phone, date joined, and their branches with the role in each.
-3. The user edits their name, phone or language, or changes their password (current password required), and saves.
+3. The user edits their name, phone or language, or changes their password (current password required), and saves. After a password change, the user's other open sessions end.
 
 **Alternate flows**
-- **A1 Staff profile:** the Receptionist Admin opens the profile of a member of their branch from Accounts (UC-02); the owner can open any user's profile. They can change the email (the user is emailed at the old and new address) and the role in the branch (UC-02).
+- **A1 Staff profile:** the Receptionist Admin opens the profile of a member of their branch from Accounts (UC-02); the owner can open any user's profile. They can change the email (the user is emailed at the old and new address) and the role in the branch (UC-02). The Owner changes their own email on their own profile after re-entering their password, with the same notice (BR-ACC-15).
 - **A2 Activity log (owner):** the owner opens the *Activity* tab of a profile: the user's audit trail entries (what, when, branch, old / new value, reason), filtered by period, branch and type (FR-AUD-02).
 
 **Exception flows**
@@ -713,7 +715,7 @@ Only extra charges can be split. At least 50% now, the rest due at the next book
 | FR-USR-04 | Let each user choose Arabic or English and remember the choice. | UC-01 | BRQ-26 | R1 | Must |
 | FR-USR-06 | After sign-in, show only the branches the user is active in (also when there is one), let the user open one and switch later; apply the user's role in the open branch and show only that branch's data. | UC-01 | BRQ-20, 23 · BR-ORG-04, 06 | R1 | Must |
 | FR-USR-07 | Let the Owner or the branch's Receptionist Admin deactivate and reactivate a person in that branch only; the person loses access to that branch at once. | UC-02 | BRQ-20, 23 · BR-ORG-05 | R1 | Must |
-| FR-USR-08 | Give every user a profile (name, email, phone, date joined, branches and roles); let users edit their own name, phone, language and password; let only the Owner or the branch's Receptionist Admin change the email. | UC-24 | BRQ-20 · BR-ACC-15 | R1 | Must |
+| FR-USR-08 | Give every user a profile (name, email, phone, date joined, branches and roles); let users edit their own name, phone, language and password; let only the Owner or the branch's Receptionist Admin change the email (the Owner's own after re-entering the password). | UC-24 | BRQ-20 · BR-ACC-15 | R1 | Must |
 | FR-USR-09 | Keep at least one active Receptionist Admin in every active branch: require a new branch's first Receptionist Admin, and require a replacement when the last one is deactivated or changes role. | UC-02, UC-22 | BRQ-20, 23 · BR-ORG-08 | R1 | Must |
 | FR-USR-10 | Refuse any change by a Receptionist Admin to another Receptionist Admin's membership, role or profile; only the Owner can make it. | UC-02 | BRQ-20 · BR-ORG-09 | R1 | Must |
 | FR-USR-11 | Show the Owner the staff of all branches, with each person's branches and roles, filters by branch and role, and search by name, email or phone. | UC-02 | BRQ-20, 23 · BR-ACC-13 | R1 | Must |
@@ -1059,3 +1061,4 @@ Consulted before approval: receptionists, doctors, accountant, designer, develop
 | 1.3 | 2026-12-07 | No profile photo: removed from §2.2, UC-24, FR-USR-08, USER and the glossary. UC-02 set-password link valid 24 hours. UC-04 and §6.1: unavailability is recorded per branch (BR-ORG-07). §2.1 email service (Resend) for account emails. UC-22 A2: a deactivated branch's data is hidden, also from the owner, until reactivated | — | Clinic owner |
 | 1.4 | 2026-12-07 | Provisional No-show and moving a waiting patient earlier: §2.2 new row, UC-08 A3, A4, UC-10, FR-ATT-05, 07, new FR-ATT-08, §6.2, glossary. All printing on A4: §2.3, NFR-PRN-01 | #47 | Clinic owner |
 | 1.5 | 2026-12-07 | §1.4 references and header updated to current versions; FR-ATT-08 added to the BRQ-09, BRQ-10 traceability; Q13 notes the A4 change | #47, #49 | Clinic owner |
+| 1.6 | 2026-12-08 | Decisions from the backlog review: UC-01 A2 and UC-24 sessions end after a password reset or change; UC-02 A2 who deactivates a whole account, new E5 (deactivate oneself); UC-03 8 hours over all branches; UC-04 new A4 (recorded by mistake); UC-24 A1 and FR-USR-08 the Owner's own email; references to Business Rules v1.7 | #51 | Clinic owner |

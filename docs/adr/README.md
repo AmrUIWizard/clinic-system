@@ -4,7 +4,7 @@
 |---|---|
 | **Milestone** | M3 · Design |
 | **Related issue** | #10 |
-| **Based on** | [SRS](../product/analysis/05-software-requirements.md) v1.5 · [Business Rules Catalog](../product/analysis/03-business-rules-catalog.md) v1.6 |
+| **Based on** | [SRS](../product/analysis/05-software-requirements.md) v1.6 · [Business Rules Catalog](../product/analysis/03-business-rules-catalog.md) v1.7 |
 | **Used by** | [Technical Design Document](../architecture/01-technical-design.md) (#9) |
 
 [← Back to README](../../README.md)
@@ -30,6 +30,7 @@ One file per architectural choice: the problem, the options, what we chose and w
 | 11 | [Generate PDF and Excel exports on the server](11-server-side-exports.md) | ✅ Accepted |
 | 12 | [Error tracking and monitoring with Sentry](12-monitoring-with-sentry.md) | ✅ Accepted |
 | 13 | [CI and pre-push checks required before merge](13-ci-and-pre-push-checks.md) | ✅ Accepted |
+| 14 | [Docs site with VitePress](14-docs-site.md) | ✅ Accepted |
 
 **Status:** 🟡 Proposed (open for review) · ✅ Accepted (binding) · ⛔ Superseded (replaced, kept for history)
 
@@ -64,3 +65,4 @@ What we chose and why, in a few lines.
 |---|---|---|---|
 | 1.0 | 2026-12-07 | Index, template; ADRs 01 … 10 accepted, checked against SRS v1.3 (branches, owner powers, audit trail filters, dashboard) | #10 |
 | 1.1 | 2026-12-07 | ADRs 11 – 13 accepted: server-side exports, Sentry, CI and pre-push checks | #9 |
+| 1.2 | 2026-12-08 | ADR 14 accepted (docs site); ADR 03 amended: all sessions end after a password reset or change | #51 |
