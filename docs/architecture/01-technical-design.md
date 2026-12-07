@@ -626,7 +626,7 @@ FR-MIG-01 · BRD A-03
 
 1. **Seed** (command line, once): the Owner account, fields (BR-ORG-02), visit types (FR-SCH-07).
 2. The Owner creates the first branch with its Receptionist Admin (UC-22); the Receptionist Admin adds receptionists and doctors (UC-02) and enters weekly schedules (UC-03).
-3. **Future paper appointments** are entered through normal booking before the go-live date. Because booking only offers free times, any paper appointment that doesn't fit a schedule is refused with the reason (outside the shift, in the break, taken); the receptionist notes it and resolves it with the patient (open question Q4).
+3. **Future paper appointments** are entered through normal booking before the go-live date. Because booking only offers free times, any paper appointment that doesn't fit a schedule is refused with the reason (outside the shift, in the break, taken); the receptionist notes it on paper and resolves it with the patient. No conflict list is stored in the system (Q4).
 4. On go-live day, staff use the system; the paper list is printed each morning as the fallback (NFR-AVL-02).
 
 ---
@@ -672,7 +672,7 @@ FR-MIG-01 · BRD A-03
 | Q1 | ✅ Everything prints on **A4**, receipts included. SRS §2.3 and NFR-PRN-01 (80 mm) need a change request. | Clinic owner | §5.8, R2 |
 | Q2 | Doctor utilisation: do **no-shows** count as booked hours? | Clinic owner | §5.9 |
 | Q3 | ✅ As in the prototype: 24-hour times, Latin digits, in both languages. | Clinic owner | §7.4 |
-| Q4 | FR-MIG-01 "report any that conflict with a schedule": is refusing at entry with the reason enough, or is a stored list of conflicting paper appointments needed? | Clinic owner | §8 |
+| Q4 | ✅ Refusing at entry with the reason is enough; no stored conflict list. | Clinic owner | §8 |
 
 ---
 
@@ -700,7 +700,7 @@ Every R1 requirement → where this document covers it. R2 items are listed in �
 | FR-DPR-02 | §4.1, §7.2 |
 | FR-DPR-03, 04 | §5.7, §5.8 |
 | FR-DPR-05 | §5.8, §6.2, ADR 04 |
-| FR-MIG-01 | §8 (Q4) |
+| FR-MIG-01 | §8 |
 | FR-RPT-07 | §5.9 |
 | NFR-PRF-01, 02, 04 · NFR-SCL-01 | §5.1, §5.9, §4 indexes, §7.6 load test |
 | NFR-CON-01 | §5.2, §7.6 |
