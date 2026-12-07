@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Milestone** | M3 · Design |
-| **Input** | [SRS](../product/analysis/05-software-requirements.md) v1.4 · [Business Rules Catalog](../product/analysis/03-business-rules-catalog.md) v1.6 · [Wireframes](../product/ux/02-wireframes.md) v1.4 |
+| **Input** | [SRS](../product/analysis/05-software-requirements.md) v1.5 · [Business Rules Catalog](../product/analysis/03-business-rules-catalog.md) v1.6 · [Wireframes](../product/ux/02-wireframes.md) v1.4 |
 | **Output** | How the system will be built, ready for the backlog (M4) and development |
 
 [← Back to README](../../README.md)

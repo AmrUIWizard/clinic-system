@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Phase** | 2 · UX |
-| **Version** | 1.4 (Baselined) |
+| **Version** | 1.5 (Baselined) |
 | **Author** | Business Analyst / Designer |
 | **Related issue** | #8 |
-| **Based on** | [User Journeys](01-user-journeys.md) v0.1 · [SRS](../analysis/05-software-requirements.md) v1.4 |
+| **Based on** | [User Journeys](01-user-journeys.md) v1.1 · [SRS](../analysis/05-software-requirements.md) v1.4 |
 
 [← Back to UX](README.md) · [User journeys](01-user-journeys.md)
 
@@ -160,3 +160,4 @@ flowchart LR
 | 1.2 | 2026-12-07 | Owner powers and profiles: W-10 owner view of all branches with filters, last Receptionist Admin dialog, no actions on another Receptionist Admin; W-23 first Receptionist Admin on create; new W-24 profile, W-25 owner dashboard, W-26 audit trail with filters; owner menu includes the Receptionist Admin menu | #44 | Clinic owner |
 | 1.3 | 2026-12-07 | W-24: no profile photo | — | Clinic owner |
 | 1.4 | 2026-12-07 | W-02, W-05: *No-show (provisional)* after the start time and *Move earlier*; W-08 confirms provisional no-shows; W-20 all printouts on A4 | #47 | Clinic owner |
+| 1.5 | 2026-12-07 | Header: based on User Journeys v1.1; prototype W-20 receipt on A4 (missed in 1.4) | #47, #49 | Clinic owner |

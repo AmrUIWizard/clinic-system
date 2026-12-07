@@ -658,7 +658,7 @@ const SCREENS = {
   reports:     {w:'W-17', title:'Reports', rel:'R2', role:'acc', users:'Accountant, Owner', refs:'UC-19 · FR-RPT-02 … 05 · FR-PAY-08 · J-06, J-07', render:()=>scReports()},
   owner:       {w:'W-18', title:"Doctors' share and insurance companies", rel:'R2', role:'own', users:'Owner', refs:'UC-21 · J-07', render:()=>scOwner()},
   prices:      {w:'W-19', title:'Price list', rel:'R2', role:'ra', users:'Receptionist Admin', refs:'UC-13', render:()=>scPrices()},
-  prints:      {w:'W-20', title:'Printouts', rel:'R1 / R2', role:'ra', users:'Receptionists', refs:'Receipt 80 mm · consent form · paper fallback list · NFR-AVL-02', render:()=>scPrints()},
+  prints:      {w:'W-20', title:'Printouts', rel:'R1 / R2', role:'ra', users:'Receptionists', refs:'All on A4: receipt · consent form · paper fallback list · NFR-AVL-02, NFR-PRN-01', render:()=>scPrints()},
 };
 
 /* ---------- ui state helpers ---------- */
@@ -1757,11 +1757,11 @@ function scPrints(){
   if (S.ui.ptab === 'receipt'){
     const r = S.lastReceipt || {no:'R-2026-01842', when:'12 Dec 2026 16:05', by:'Nour', pid:'p1', doc:'mona', type:'N', lines:[['Price', 100000], ['Insurance disc. 30%', -30000], ['Insurer 80%', -56000], ['Apology disc. 50%', -7000]], paid:7000, method:'cash', bal:'Balance due 14 Dec', balAmt:30000};
     const p = P(r.pid), d = D(r.doc);
-    body = `<div class="receipt" dir="${LANG === 'ar' ? 'rtl' : 'ltr'}"><div class="c"><b>${T('Clinic Name')}</b><br>${bname(S.branch)} · ${esc(BR(S.branch).phone)}</div><hr>
+    body = `<div class="receipt a4" style="aspect-ratio:auto" dir="${LANG === 'ar' ? 'rtl' : 'ltr'}"><div class="c"><b>${T('Clinic Name')}</b><br>${bname(S.branch)} · ${esc(BR(S.branch).phone)}</div><hr>
       <div>${T('Receipt')} ${r.no}${r.copy ? ' · ' + T('COPY') : ''}</div><div>${r.when} · ${T(r.by)}</div><hr><div>${pname(p)} ${p.phone}</div><div>${T(d.name)} · ${T(FIELDS[d.field])} · ${T(TYPES[r.type].label)}</div><hr>
       ${r.lines.map(l => `<div class="l"><span>${esc(T(l[0]))}</span><span>${l[1] < 0 ? '- ' + money(-l[1]) : money(l[1])}</span></div>`).join('')}<hr>
       <div class="l"><b>${T('PAID')} (${T(r.method)})</b><b>${money(r.paid)}</b></div>${r.balAmt ? `<div class="l"><span>${T(r.bal)}</span><span>${money(r.balAmt)}</span></div>` : ''}<hr>
-      <div class="c">${T('Thank you — get well')}</div></div><p class="muted mt" style="text-align:center"><small>${T('80 mm receipt printer. Reprints are marked "COPY".')}</small></p>`;
+      <div class="c">${T('Thank you — get well')}</div></div><p class="muted mt" style="text-align:center"><small>${T('Printed on A4. Reprints are marked "COPY".')}</small></p>`;
   } else if (S.ui.ptab === 'consent'){
     body = `<div class="a4"><h2 style="text-align:center">${T('Clinic Name')}</h2><h3 style="text-align:center">${T('Patient data consent')}</h3>
       <p>${T('Patient name')}: ____________________ &nbsp; ${T('Phone')}: ______________</p>
@@ -1775,7 +1775,7 @@ function scPrints(){
       <table><thead><tr><th>${T('Time')}</th><th>${T('Patient')}</th><th>${T('Phone')}</th><th>${T('Type')}</th><th>${T('Arrived')}</th><th>${T('Completed')}</th><th>${T('Notes')}</th></tr></thead><tbody>
       ${list.map(a => `<tr><td>${tm(a.t)}</td><td>${pname(P(a.pid))}</td><td>${P(a.pid).phone}</td><td>${T(a.type)}</td><td></td><td></td><td></td></tr>`).join('')}</tbody></table></div>`;
   }
-  return `<div class="tabs">${tab('receipt', 'Receipt (80 mm)')}${tab('consent', 'Consent form (A4)')}${tab('paper', 'Paper fallback list (A4)')}</div>${body}
+  return `<div class="tabs">${tab('receipt', 'Receipt (A4)')}${tab('consent', 'Consent form (A4)')}${tab('paper', 'Paper fallback list (A4)')}</div>${body}
     <div class="row end mt"><button class="btn primary" data-act="print">${T('Print')}</button></div>`;
 }
 
@@ -2508,8 +2508,8 @@ const AR = {
   'Company':'الشركة','Discount':'الخصم','Coverage':'التغطية','Add company':'إضافة شركة','Discount %':'الخصم %','Coverage %':'التغطية %','From':'من','Past visits keep the old values.':'الزيارات السابقة تحتفظ بالقيم القديمة.',
   'Misr Insurance':'مصر للتأمين','Allianz':'أليانز',
   'New prices effective from':'الأسعار الجديدة سارية من','Save new prices':'حفظ الأسعار الجديدة','Old prices are kept. A booking keeps the price of its booking date.':'الأسعار القديمة محفوظة. الحجز يحتفظ بسعر تاريخ الحجز.','Procedures and services':'الإجراءات والخدمات',
-  'Receipt (80 mm)':'إيصال (80 مم)','Consent form (A4)':'نموذج الموافقة (A4)','Paper fallback list (A4)':'القائمة الورقية الاحتياطية (A4)','Receipt':'إيصال','COPY':'نسخة','PAID':'مدفوع',
-  'Thank you — get well':'شكراً — مع تمنياتنا بالشفاء','80 mm receipt printer. Reprints are marked "COPY".':'طابعة إيصالات 80 مم. إعادة الطباعة تُعلَّم «نسخة».','Patient data consent':'الموافقة على بيانات المريض','Patient name':'اسم المريض',
+  'Receipt (A4)':'إيصال (A4)','Consent form (A4)':'نموذج الموافقة (A4)','Paper fallback list (A4)':'القائمة الورقية الاحتياطية (A4)','Receipt':'إيصال','COPY':'نسخة','PAID':'مدفوع',
+  'Thank you — get well':'شكراً — مع تمنياتنا بالشفاء','Printed on A4. Reprints are marked "COPY".':'يُطبع على ورق A4. تُعلَّم النسخ المعادة بكلمة «نسخة».','Patient data consent':'الموافقة على بيانات المريض','Patient name':'اسم المريض',
   'The clinic stores your name, phone number, visits and payments to book and run your visits. Medical notes are not stored in this system.':'تحفظ العيادة اسمك ورقم هاتفك وزياراتك ومدفوعاتك لحجز وإدارة زياراتك. لا تُحفظ الملاحظات الطبية في هذا النظام.',
   'Under the Egyptian Personal Data Protection Law you can ask to see, correct or delete your data at reception.':'وفق قانون حماية البيانات الشخصية المصري يمكنك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها من الاستقبال.',
   "Wording to be checked by the clinic's legal adviser.":'الصياغة تُراجع من المستشار القانوني للعيادة.','Patient signature':'توقيع المريض','Paper fallback list':'القائمة الورقية الاحتياطية',

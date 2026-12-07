@@ -2,7 +2,7 @@
 
 > Replacing paper-and-phone appointment handling with a single digital source of truth for doctor schedules, appointments, visits and payments.
 
-**Status:** 🟡 Phase 3 — Design
+**Status:** 🟡 Phase 4 — Backlog
 
 ---
 
@@ -45,9 +45,9 @@ Documents are added phase by phase. ✅ = baselined · 📝 = draft / working do
 | 0 · Planning | Milestones & Timeline | BA / PM | ⏳ |
 | 1 · Analysis | [AS-IS](docs/product/analysis/01-as-is-processes.md) / [TO-BE](docs/product/analysis/02-to-be-processes.md) Process Models | BA | ✅ v1.0 (TO-BE v1.1) |
 | 1 · Analysis | [Business Rules Catalog](docs/product/analysis/03-business-rules-catalog.md) | BA | ✅ v1.6 |
-| 1 · Analysis | [Business Requirements Document (BRD)](docs/product/analysis/04-business-requirements.md) | BA | ✅ v1.1 |
-| 1 · Analysis | [Software Requirements Specification (SRS)](docs/product/analysis/05-software-requirements.md) | BA | ✅ v1.4 |
-| 2 · UX | [User Journeys](docs/product/ux/01-user-journeys.md) & [Wireframes](docs/product/ux/02-wireframes.md) · [▶ clickable](https://amruiwizard.github.io/clinic-system/docs/product/ux/prototype/) · [Usability Check](docs/product/ux/03-usability-check.md) | Designer | ✅ v1.0 (Wireframes v1.4) |
+| 1 · Analysis | [Business Requirements Document (BRD)](docs/product/analysis/04-business-requirements.md) | BA | ✅ v1.2 |
+| 1 · Analysis | [Software Requirements Specification (SRS)](docs/product/analysis/05-software-requirements.md) | BA | ✅ v1.5 |
+| 2 · UX | [User Journeys](docs/product/ux/01-user-journeys.md) & [Wireframes](docs/product/ux/02-wireframes.md) · [▶ clickable](https://amruiwizard.github.io/clinic-system/docs/product/ux/prototype/) · [Usability Check](docs/product/ux/03-usability-check.md) | Designer | ✅ v1.0 (User Journeys v1.1, Wireframes v1.5) |
 | 3 · Design | [Technical Design Doc](docs/architecture/01-technical-design.md) | Tech Lead | ✅ v1.0 |
 | 3 · Design | [Architecture Decision Records](docs/adr/README.md) | Engineers | ✅ 01 – 13 |
 | 4 · Backlog | Epics, User Stories, MVP Slice | BA / PO | ⏳ |
@@ -108,6 +108,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for commit, branch, issue and pull reques
 | M0 · Discovery | Validate problem, stakeholders, priorities | ✅ Done |
 | M1 · Analysis | Processes, business rules, BRD, SRS | ✅ Done |
 | M2 · UX | Journeys, wireframes, prototype | ✅ Done |
-| M3 · Design | Technical design, ADRs | 🟡 In progress |
-| M4 · Backlog Ready | Stories, MVP slice, release plan | ⏳ |
+| M3 · Design | Technical design, ADRs | ✅ Done |
+| M4 · Backlog Ready | Stories, MVP slice, release plan | 🟡 In progress |
 | R1 · MVP | Scheduling release | ⏳ |

@@ -4,7 +4,7 @@
 |---|---|
 | **Milestone** | M3 · Design |
 | **Related issue** | #10 |
-| **Based on** | [SRS](../product/analysis/05-software-requirements.md) v1.3 · [Business Rules Catalog](../product/analysis/03-business-rules-catalog.md) v1.5 |
+| **Based on** | [SRS](../product/analysis/05-software-requirements.md) v1.5 · [Business Rules Catalog](../product/analysis/03-business-rules-catalog.md) v1.6 |
 | **Used by** | [Technical Design Document](../architecture/01-technical-design.md) (#9) |
 
 [← Back to README](../../README.md)
