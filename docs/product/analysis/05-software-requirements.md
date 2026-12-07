@@ -3,12 +3,12 @@
 | | |
 |---|---|
 | **Phase** | 1 · Analysis |
-| **Version** | 1.4 (Baselined) |
+| **Version** | 1.5 (Baselined) |
 | **Author** | Business Analyst |
 | **Approver** | Clinic Owner (Sponsor) |
 | **Status** | Approved — changes now require a Change request issue |
 | **Related issue** | #7 |
-| **Based on** | [BRD](04-business-requirements.md) v1.1 · [Business Rules Catalog](03-business-rules-catalog.md) v1.6 · [TO-BE Process Models](02-to-be-processes.md) v1.1 |
+| **Based on** | [BRD](04-business-requirements.md) v1.2 · [Business Rules Catalog](03-business-rules-catalog.md) v1.6 · [TO-BE Process Models](02-to-be-processes.md) v1.1 |
 
 [← Back to Analysis](README.md)
 
@@ -46,7 +46,7 @@ Out of scope: see [BRD §4.2](04-business-requirements.md#42-out-of-scope).
 
 ### 1.4 References
 
-[Problem Statement](../discovery/01-problem-statement.md) v1.3 · [Stakeholder Register](../discovery/02-stakeholder-register.md) v1.1 · [AS-IS](01-as-is-processes.md) v1.0 · [TO-BE](02-to-be-processes.md) v1.0 · [Business Rules Catalog](03-business-rules-catalog.md) v1.5 · [BRD](04-business-requirements.md) v1.1 · Egypt Personal Data Protection Law No. 151 of 2020 (PDPL) and its Executive Regulations (2025).
+[Problem Statement](../discovery/01-problem-statement.md) v1.3 · [Stakeholder Register](../discovery/02-stakeholder-register.md) v1.2 · [AS-IS](01-as-is-processes.md) v1.0 · [TO-BE](02-to-be-processes.md) v1.1 · [Business Rules Catalog](03-business-rules-catalog.md) v1.6 · [BRD](04-business-requirements.md) v1.2 · Egypt Personal Data Protection Law No. 151 of 2020 (PDPL) and its Executive Regulations (2025).
 
 ## 2. Overall description
 
@@ -993,7 +993,7 @@ Q4, Q9, Q10 and Q11 change approved documents; they are handled in a change requ
 | # | Question | Answer |
 |---|---|---|
 | Q12 | What the doctor sees in "My earnings" | Number of visits and own share only → UC-20, FR-RPT-06 |
-| Q13 | Receipt printer | 80 mm receipt printer → NFR-PRN-01 |
+| Q13 | Receipt printer | 80 mm receipt printer → NFR-PRN-01 (changed to A4 by #47) |
 | Q14 | Undoing "Completed" | The doctor cannot undo; only the Receptionist Admin, at any time, with a reason → UC-09, FR-ATT-04 |
 
 ### 9.3 Small assumptions — confirmed (2026-12-05)
@@ -1018,8 +1018,8 @@ No open questions remain.
 | BRQ-06 | UC-05 | FR-BKG-01, 02 |
 | BRQ-07 | UC-05 … 07 | FR-BKG-07, 08 |
 | BRQ-08 | UC-04, 06 | FR-SCH-06, FR-BKG-09 |
-| BRQ-09 | UC-08, 09 | FR-ATT-01 … 04 |
-| BRQ-10 | UC-10 | FR-ATT-05 … 07 |
+| BRQ-09 | UC-08, 09 | FR-ATT-01 … 04, 08 |
+| BRQ-10 | UC-08, 10 | FR-ATT-05 … 08 |
 | BRQ-11 | UC-13 | FR-PAY-01, 02, FR-MIG-02 |
 | BRQ-12 | UC-14, 15 | FR-PAY-04, 05, 12, NFR-PRN-01 |
 | BRQ-13 | UC-15, 16 | FR-PAY-06 … 08, FR-BKG-10, FR-RPT-04 |
@@ -1058,3 +1058,4 @@ Consulted before approval: receptionists, doctors, accountant, designer, develop
 | 1.2 | 2026-12-07 | Owner powers and profiles: §2.2 owner can do all Receptionist Admin tasks, new rows; UC-02 owner staff list, last Receptionist Admin, admins at the same level; UC-22 first Receptionist Admin; new UC-23 owner dashboard, UC-24 profile, UC-25 audit trail with filters (Receptionist Admin: own branch; Owner: all); new FR-USR-08 … 11, FR-RPT-07, 08, NFR-PRF-04; FR-AUD-02 activity per user; USER phone, photo, date joined | #44 | Clinic owner |
 | 1.3 | 2026-12-07 | No profile photo: removed from §2.2, UC-24, FR-USR-08, USER and the glossary. UC-02 set-password link valid 24 hours. UC-04 and §6.1: unavailability is recorded per branch (BR-ORG-07). §2.1 email service (Resend) for account emails. UC-22 A2: a deactivated branch's data is hidden, also from the owner, until reactivated | — | Clinic owner |
 | 1.4 | 2026-12-07 | Provisional No-show and moving a waiting patient earlier: §2.2 new row, UC-08 A3, A4, UC-10, FR-ATT-05, 07, new FR-ATT-08, §6.2, glossary. All printing on A4: §2.3, NFR-PRN-01 | #47 | Clinic owner |
+| 1.5 | 2026-12-07 | §1.4 references and header updated to current versions; FR-ATT-08 added to the BRQ-09, BRQ-10 traceability; Q13 notes the A4 change | #47, #49 | Clinic owner |

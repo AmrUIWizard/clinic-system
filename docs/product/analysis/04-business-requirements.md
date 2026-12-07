@@ -3,12 +3,12 @@
 | | |
 |---|---|
 | **Phase** | 1 · Analysis |
-| **Version** | 1.1 (Baselined) |
+| **Version** | 1.2 (Baselined) |
 | **Author** | Business Analyst |
 | **Approver** | Clinic Owner (Sponsor) |
 | **Status** | Approved — changes now require a Change request issue |
 | **Related issue** | #6 |
-| **Based on** | [Problem Statement](../discovery/01-problem-statement.md) v1.2 · [Stakeholder Register](../discovery/02-stakeholder-register.md) v1.1 · [TO-BE Process Models](02-to-be-processes.md) v0.3 · [Business Rules Catalog](03-business-rules-catalog.md) v1.1 |
+| **Based on** | [Problem Statement](../discovery/01-problem-statement.md) v1.3 · [Stakeholder Register](../discovery/02-stakeholder-register.md) v1.2 · [TO-BE Process Models](02-to-be-processes.md) v1.0 · [Business Rules Catalog](03-business-rules-catalog.md) v1.2 |
 
 [← Back to Analysis](README.md)
 
@@ -259,3 +259,4 @@ Consulted before approval (RACI): receptionists, doctors, accountant, delivery t
 | 0.2 | 2026-12-05 | Owner answers: Arabic and English (BRQ-26); hosting outside Egypt with PDPC approvals; end-of-day visit review (BRQ-10, A-06, R-04); A-05, D-01, D-03 confirmed; BRQ-19 stays Should | #6 | — |
 | 1.0 | 2026-12-05 | Baselined: approved by the sponsor | #6 | Clinic owner |
 | 1.1 | 2026-12-05 | Printed receipts (BRQ-12); insurer coverage set by the owner now in scope (BRQ-15, §4.2); refund when patient leaves unseen (BRQ-16); share % per doctor set by the owner (BRQ-18) | #38 | Clinic owner |
+| 1.2 | 2026-12-07 | Header: *Based on* lists the versions v1.1 was approved with | #49 | Clinic owner |

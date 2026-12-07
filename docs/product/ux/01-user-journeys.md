@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Phase** | 2 · UX |
-| **Version** | 1.0 (Baselined) |
+| **Version** | 1.1 (Baselined) |
 | **Author** | Business Analyst / Designer |
 | **Related issue** | #8 |
 | **Based on** | [SRS](../analysis/05-software-requirements.md) v1.0 · [TO-BE Process Models](../analysis/02-to-be-processes.md) v1.0 · [Interview notes](../discovery/notes/README.md) |
@@ -97,9 +97,9 @@ journey
     Types the phone number, patient found: 5: Nour
     Picks Orthopedics, Follow-up, tomorrow: 4: Nour
     Sees only free slots: 5: Nour
-    Saves; booking visible to everyone: 5: Nour
+    Saves, booking visible to everyone: 5: Nour
   section Interrupted
-    Walk-in arrives; same screen, today first: 4: Nour
+    Walk-in arrives, same screen, today first: 4: Nour
     Colleague cannot take the same slot: 5: Nour
 ```
 
@@ -146,8 +146,8 @@ journey
   section Fixing it
     Calls each patient from the list: 3: Nour
     System suggests a free orthopedist or earliest slots: 5: Nour
-    Patient approves; moved in one click: 4: Nour, Patient
-    List is empty; nothing forgotten: 5: Nour
+    Patient approves, moved in one click: 4: Nour, Patient
+    List is empty, nothing forgotten: 5: Nour
 ```
 
 | # | Step | Screen | What the design must do |
@@ -170,10 +170,10 @@ journey
   title J-03 With the system
   section Arrival
     Nour finds today's appointment: 5: Nour
-    Checks her in; consent form already signed: 5: Nour
+    Checks her in, consent form already signed: 5: Nour
   section Visit fee (R2)
-    Insurance company selected; amounts calculated: 5: Nour
-    Patient pays; receipt printed: 4: Nour, Patient
+    Insurance company selected, amounts calculated: 5: Nour
+    Patient pays, receipt printed: 4: Nour, Patient
   section Visit
     Dr. Hassan sees her in his list: 5: Dr. Hassan
     Marks the visit completed: 4: Dr. Hassan
@@ -219,7 +219,7 @@ journey
   title J-04 With the system
   section Review with doctors
     System lists visits not marked completed: 5: Nour
-    Confirms with Dr. Hassan; completes 1 forgotten visit: 4: Nour, Dr. Hassan
+    Confirms with Dr. Hassan, completes 1 forgotten visit: 4: Nour, Dr. Hassan
   section No-shows
     System lists patients not checked in: 5: Nour
     Marks them No-show: 4: Nour
@@ -277,7 +277,7 @@ journey
   title J-06 Today
   section End of day
     Receives a handwritten list: 2: Mr. Tarek
-    Adds it up; total does not match the cash: 1: Mr. Tarek
+    Adds it up, total does not match the cash: 1: Mr. Tarek
     Tracks who owes what on paper: 1: Mr. Tarek
   section Month end
     Adds up each doctor's visits by hand: 1: Mr. Tarek
@@ -289,13 +289,13 @@ journey
 journey
   title J-06 With the system
   section End of day
-    Nour enters the counted cash; difference shown: 4: Nour
+    Nour enters the counted cash, difference shown: 4: Nour
     Tarek confirms the amount received: 5: Mr. Tarek
   section Ongoing
     Notified of a balance unpaid for 1 year: 3: Mr. Tarek
     Confirms it as bad debt: 4: Mr. Tarek
   section Month end
-    Opens revenue per doctor; exports to Excel: 5: Mr. Tarek
+    Opens revenue per doctor, exports to Excel: 5: Mr. Tarek
 ```
 
 | # | Step | Screen | What the design must do |
@@ -315,8 +315,8 @@ journey
 journey
   title J-07 With the system
   section Daily check
-    Opens reports on her phone: 4: Dr. Amal
-    Sees today's visits and revenue per doctor: 5: Dr. Amal
+    Opens the dashboard on her computer: 4: Dr. Amal
+    Sees today's visits per branch and doctor: 5: Dr. Amal
   section Settings
     Changes Dr. Karim's share to 25% from next month: 4: Dr. Amal
     Adds a new insurance company with 90% coverage: 4: Dr. Amal
@@ -324,7 +324,7 @@ journey
 
 | # | Step | Screen | What the design must do |
 |---|---|---|---|
-| 1 | Reports | W-17 | Today first; big numbers (visits, revenue, outstanding); then per doctor |
+| 1 | Owner dashboard | W-25 | On a computer (not needed on a phone). Today first; big numbers (visits, completed, no-shows, utilisation; revenue and outstanding added in R2); then per branch and per doctor |
 | 2 | Share % | W-18 | Per doctor, with effective date; history visible |
 | 3 | Insurers | W-18 | Name, coverage %, effective date, active |
 
@@ -387,3 +387,4 @@ For each task record: completed (yes / with help / no), time, errors, and what t
 |---|---|---|---|---|
 | 0.1 | 2026-12-05 | Initial personas, journeys J-01 … J-08, design principles, usability check plan | #8 | — |
 | 1.0 | 2026-12-06 | Baselined: journeys confirmed by the usability check (all tasks T1 … T5 done without help) | #8 | Clinic owner |
+| 1.1 | 2026-12-07 | J-07: the owner uses the dashboard (W-25, R1) on her computer; not needed on a phone. Journey diagrams fixed so they display (semicolons in step text broke them) | #49 | Clinic owner |
