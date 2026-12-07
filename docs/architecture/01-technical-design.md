@@ -3,11 +3,11 @@
 | | |
 |---|---|
 | **Phase** | 3 · Design |
-| **Version** | 0.1 (Draft — for review) |
+| **Version** | 0.2 (Draft — for review) |
 | **Author** | Tech Lead |
 | **Approver** | Clinic Owner (Sponsor) |
 | **Related issue** | #9 |
-| **Based on** | [SRS](../product/analysis/05-software-requirements.md) v1.3 · [Business Rules Catalog](../product/analysis/03-business-rules-catalog.md) v1.5 · [BRD](../product/analysis/04-business-requirements.md) v1.1 · [Wireframes](../product/ux/02-wireframes.md) v1.3 · [ADRs](../adr/README.md) 01 – 13 |
+| **Based on** | [SRS](../product/analysis/05-software-requirements.md) v1.4 · [Business Rules Catalog](../product/analysis/03-business-rules-catalog.md) v1.6 · [BRD](../product/analysis/04-business-requirements.md) v1.1 · [Wireframes](../product/ux/02-wireframes.md) v1.4 · [ADRs](../adr/README.md) 01 – 13 |
 
 [← Back to Architecture](README.md)
 
@@ -254,7 +254,7 @@ erDiagram
 |---|---|---|
 | `patient` | `id`, `name text`, `phone text` (11 digits), `insured boolean`, `anonymized_at`, `version`, timestamps | Shared by all branches; several patients per phone (BR-BKG-08); `pg_trgm` on `name`; `pg_trgm` on `phone` for partial match; on anonymization `name = ''`, `phone = NULL` |
 | `consent` | `patient_id`, `verbal_on`, `verbal_channel ('phone','in_person')`, `verbal_by`, `form_signed_on`, `form_by` | PK `patient_id` (FR-DPR-01) |
-| `appointment` | `id`, `branch_id`, `patient_id`, `doctor_id`, `visit_type_id`, `starts_at`, `ends_at`, `status ('booked','arrived','completed','cancelled','no_show')`, `checked_in_at`, `completed_by`, `completed_on_confirmation boolean`, `move_approved boolean`, `apology_eligible boolean` (R2), `booked_price_piasters bigint` (R2, null in R1), `reason text`, `created_by`, `version`, timestamps | `CHECK (starts_at < ends_at)`; **`EXCLUDE` no overlap per doctor** for booked / arrived / completed ([ADR 02](../adr/02-preventing-double-booking.md)); indexes `(doctor_id, starts_at)`, `(branch_id, starts_at)`, `(patient_id, starts_at DESC)` |
+| `appointment` | `id`, `branch_id`, `patient_id`, `doctor_id`, `visit_type_id`, `starts_at`, `ends_at`, `status ('booked','arrived','completed','cancelled','no_show')`, `no_show_confirmed_at` (null = provisional, FR-ATT-08), `checked_in_at`, `completed_by`, `completed_on_confirmation boolean`, `move_approved boolean`, `apology_eligible boolean` (R2), `booked_price_piasters bigint` (R2, null in R1), `reason text`, `created_by`, `version`, timestamps | `CHECK (starts_at < ends_at)`; **`EXCLUDE` no overlap per doctor** for booked / arrived / completed ([ADR 02](../adr/02-preventing-double-booking.md)); indexes `(doctor_id, starts_at)`, `(branch_id, starts_at)`, `(patient_id, starts_at DESC)` |
 | `day_close` | `branch_id`, `day date`, `closed_by`, `closed_at` | PK `(branch_id, day)` (FR-ATT-06) |
 | `audit_entry` | As in [ADR 04](../adr/04-audit-trail.md): `id`, `at`, `user_id` (null = system job), `role`, `branch_id`, `type`, `entity_id`, `action`, `old jsonb`, `new jsonb`, `reason` | API role has `INSERT`, `SELECT` only; indexes `(branch_id, at DESC)`, `(user_id, at DESC)`, `(type, entity_id)`; `pg_trgm` on `reason` |
 
@@ -354,7 +354,7 @@ sequenceDiagram
 | Event | Sent when | Screen reaction |
 |---|---|---|
 | `appointment.changed {id, doctorId, day}` | Any appointment write | Refetch the day / lists showing it |
-| `doctor.free {doctorId}` | Visit completed, or *Ready* switched on | **Sound** and FREE on W-02 |
+| `doctor.free {doctorId}` | Visit completed, *Ready* switched on, or the next patient marked No-show (provisional) | **Sound** and FREE on W-02; *Move earlier* offered if a patient is waiting |
 | `doctor.status {doctorId}` | *Ready* off, late, absent | Update status on W-02 |
 | `callList.changed {}` | Item added or resolved | Warning bar on W-02, W-07 |
 | `day.closed {day}` | Day closed | W-08, lock edits |
@@ -375,7 +375,10 @@ One function `transition(appointment, action, actor, input)` owns every status c
 | Booked → Booked | reschedule, move | R, RA, O | New slot free; a move needs the same field and `move_approved` (FR-BKG-09) |
 | Booked → Cancelled | cancel | R, RA, O | Reason; (R2) no balance due at it (FR-BKG-10) |
 | Booked → Arrived | check in | R, RA, O | On the appointment day, until the day is closed; first visit needs the signed form (W-06) |
-| Booked → No-show | no-show | R, RA, O | On or after the appointment day; final (FR-ATT-07) |
+| Booked → No-show (provisional) | mark not arrived | R, RA, O | Today, after the start time; frees the time at once (FR-ATT-08) |
+| No-show (provisional) → Booked | patient came — reschedule | R, RA, O | Same day; to the earliest free slot (BR-ATT-03) |
+| Booked or provisional → No-show (confirmed) | confirm no-show | R, RA, O | End-of-day review; sets `no_show_confirmed_at`; final (FR-ATT-07) |
+| Arrived → Arrived | move earlier | R, RA, O | Same doctor, same day, the doctor is free, the new time is free (BR-ATT-07) |
 | Arrived → Completed | complete | Doctor (own) | Today |
 | Arrived → Completed | complete on confirmation | R, RA, O | End-of-day review; `completed_on_confirmation = true` (BR-ATT-06) |
 | Completed → Arrived | undo complete | RA, O | Reason, any time |
@@ -415,7 +418,7 @@ sequenceDiagram
   participant DB as PostgreSQL
   RA->>A: POST /days/2027-01-10/close
   A->>DB: BEGIN, advisory lock (branch, day) exclusive
-  A->>DB: count booked / arrived for branch and day
+  A->>DB: count booked, arrived and provisional no-shows for branch and day
   alt any left
     A-->>RA: 409 with the three lists (W-08 tabs)
   else none
@@ -424,6 +427,7 @@ sequenceDiagram
   end
 ```
 
+- Provisional no-shows must be confirmed before the day can close (W-08 tab 2).
 - Every appointment write takes the same advisory lock in **shared** mode, so nothing changes the day while it is being closed.
 - After closing, only RA / O can change that day's appointments, with a reason (§5.4).
 
@@ -453,7 +457,7 @@ NFR-AVL-02 · FR-DPR-01, 03, 05 · FR-AUD-02 · FR-PAY-12 (R2) · [ADR 11](../ad
 |---|---|---|
 | Paper fallback list | Each doctor's appointments for the day with patient name and phone | Each morning (NFR-AVL-02); recorded as a view (FR-DPR-05) |
 | Consent form | Patient name, date, form text, signature lines; in the patient's chosen language | First visit (FR-DPR-01) |
-| Receipt (R2) | As FR-PAY-12, on A4 (change request pending, Q1) | R2 |
+| Receipt (R2) | As FR-PAY-12, on A4 (#47) | R2 |
 
 **Exports** (server-side): PDF from HTML in headless Chromium, Excel with ExcelJS — audit trail (UC-25 A1), patient data (UC-11), R2 reports. Each export writes an audit entry before the file is returned.
 
@@ -528,7 +532,8 @@ Roles: **R** Receptionist · **RA** Receptionist Admin · **D** Doctor · **AC**
 | `POST /appointments/{id}/check-in` | R | Arrived | UC-08 · FR-ATT-02 |
 | `POST /appointments/{id}/complete` | D (own); R at end of day | Completed | UC-09, 10 · FR-ATT-04, 05 |
 | `POST /appointments/{id}/undo-complete` | RA | Back to Arrived, reason | UC-09 E1 · FR-ATT-04 |
-| `POST /appointments/{id}/no-show` | R | No-show | UC-10 · FR-ATT-07 |
+| `POST /appointments/{id}/no-show` | R | No-show: provisional during the day, `{ confirm: true }` at the end-of-day review | UC-08 A3 · UC-10 · FR-ATT-07, 08 |
+| `POST /appointments/{id}/move-earlier` | R | Move a checked-in patient to now, same doctor | UC-08 A4 · FR-ATT-08 |
 | `GET /today` | R | Board: doctors with status, today's appointments | W-02 · FR-ATT-04 |
 | `GET /doctors/me/day` · `PUT /doctors/me/ready` | D | My day; *Ready* switch | W-11 · FR-ATT-03, 04 |
 | `GET /days/{day}/review` · `POST /days/{day}/close` | R; close: RA | End-of-day lists; close | UC-10 · FR-ATT-05, 06 |
@@ -669,8 +674,8 @@ FR-MIG-01 · BRD A-03
 
 | # | Question | Owner | Affects |
 |---|---|---|---|
-| Q1 | ✅ Everything prints on **A4**, receipts included. SRS §2.3 and NFR-PRN-01 (80 mm) need a change request. | Clinic owner | §5.8, R2 |
-| Q2 | ✅ No-shows don't count as booked hours in doctor utilisation. | Clinic owner | §5.9 |
+| Q1 | ✅ Everything prints on **A4**, receipts included (SRS §2.3 and NFR-PRN-01 changed by #47). | Clinic owner | §5.8, R2 |
+| Q2 | ✅ No-shows (provisional or confirmed) don't count as booked hours in doctor utilisation. | Clinic owner | §5.9 |
 | Q3 | ✅ As in the prototype: 24-hour times, Latin digits, in both languages. | Clinic owner | §7.4 |
 | Q4 | ✅ Refusing at entry with the reason is enough; no stored conflict list. | Clinic owner | §8 |
 
@@ -694,7 +699,7 @@ Every R1 requirement → where this document covers it. R2 items are listed in �
 | FR-BKG-04 | §5.2, ADR 02 |
 | FR-BKG-05 | §5.3, ADR 07 (risk R-01) |
 | FR-BKG-08, 09 | §5.4 |
-| FR-ATT-01 … 07 | §5.4, §5.6 |
+| FR-ATT-01 … 08 | §5.4, §5.6 |
 | FR-AUD-01, 02 | §7.3, ADR 04 |
 | FR-DPR-01 | §4.5 (`consent`), §5.4, §5.8 |
 | FR-DPR-02 | §4.1, §7.2 |
@@ -724,3 +729,4 @@ Every R1 requirement → where this document covers it. R2 items are listed in �
 | Version | Date | Change | Source |
 |---|---|---|---|
 | 0.1 | 2026-12-07 | First draft for review: drivers, architecture, stack, data model, key mechanisms, API, cross-cutting concerns, go-live, risks, traceability; ADRs 11 – 13 | #9 |
+| 0.2 | 2026-12-07 | Owner's answers Q1 – Q4; provisional No-show and move earlier (state machine, day close, endpoints, events); based on SRS 1.4 | #9, #47 |

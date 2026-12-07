@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Phase** | 2 · UX |
-| **Version** | 1.3 (Baselined) |
+| **Version** | 1.4 (Baselined) |
 | **Author** | Business Analyst / Designer |
 | **Related issue** | #8 |
-| **Based on** | [User Journeys](01-user-journeys.md) v0.1 · [SRS](../analysis/05-software-requirements.md) v1.3 |
+| **Based on** | [User Journeys](01-user-journeys.md) v0.1 · [SRS](../analysis/05-software-requirements.md) v1.4 |
 
 [← Back to UX](README.md) · [User journeys](01-user-journeys.md)
 
@@ -67,7 +67,7 @@ Every screen after sign-in sits in the same frame: top bar (clinic, **open branc
 | W-17 | Reports | Accountant, Owner | R2 | UC-19 | J-06, 07 |
 | W-18 | Owner settings: share % and insurers | Owner | R2 | UC-21 | J-07 |
 | W-19 | Price list | Receptionist Admin | R2 | UC-13 | — |
-| W-20 | Printouts: receipt, consent form, paper fallback list | — | R1 / R2 | — | J-03 |
+| W-20 | Printouts on A4: receipt, consent form, paper fallback list | — | R1 / R2 | — | J-03 |
 | W-21 | Patient profile: details, upcoming appointments with actions, visit history | Receptionists | R1 | UC-05, 06, 07 | J-01 |
 | W-22 | Choose a branch (after sign-in, and from *Switch branch*) | All | R1 | UC-01 | — |
 | W-23 | Branches: list, create, edit, deactivate | Owner | R1 | UC-22 | — |
@@ -80,14 +80,14 @@ Every screen after sign-in sits in the same frame: top bar (clinic, **open branc
 | Screen | Rule | Ref |
 |---|---|---|
 | W-01 | Error never says whether the email or the password is wrong; locked after 5 tries for 15 minutes | UC-01 E1, NFR-SEC-03 |
-| W-02 | Doctor status: free / with patient / not ready / late / absent; free rows open booking with doctor and time filled in; warning bar while call-list items are open | FR-ATT-04, FR-BKG-03, P4 |
+| W-02 | Doctor status: free / with patient / not ready / late / absent; free rows open booking with doctor and time filled in; warning bar while call-list items are open. A booked patient whose time has passed shows *Not arrived* → **No-show (provisional)**. When a doctor is free and one of their checked-in patients is waiting for a later time, the row shows **Move earlier** | FR-ATT-04, FR-ATT-08, FR-BKG-03, P4 |
 | W-03 | Two lists: today's patients and all patients; search by name or phone; a row opens the patient profile (W-21) | FR-BKG-02 |
 | W-04 | Three steps on one page: 1 patient (search an existing patient first, or add a new one — consent tick required), 2 visit, 3 date and time. Only free times that fit the visit length, inside the schedule and outside breaks; a time taken meanwhile is refused with a clear message (try 18:00 to see it); walk-in books today | FR-BKG-02, 03, 04, 07, BR-BKG-08, FR-DPR-01 |
-| W-05 | Only the actions allowed for the status and role; cancel needs a reason and is refused when a balance is due there; undo "completed" only by the Receptionist Admin | FR-BKG-08, 10, UC-09 E1 |
+| W-05 | Only the actions allowed for the status and role; cancel needs a reason and is refused when a balance is due there; undo "completed" only by the Receptionist Admin. After the start time: *No-show (provisional)*; for a provisional No-show who turns up: *Reschedule…*; for a waiting patient when the doctor is free: *Move earlier* | FR-BKG-08, 10, FR-ATT-08, UC-09 E1 |
 | W-06 | First visit: check-in blocked until the signed consent form is ticked | FR-DPR-01 |
 | W-07 | Call list sorted "already here" first; quick move to the same field the same day, or *Reschedule…* in a dialog without leaving the list; only with the patient's agreement; "not reached" stays open. A "How to work through the call list" box lists the steps (usability finding F-01). Recording late / absent / leaving early / leave shows the matching time or dates under the choice | FR-BKG-09, FR-SCH-05, UC-04 A2 |
 | Reschedule dialog (W-05, W-07, W-21) | New date and free time (same doctor or any doctor in the field); optional apology discount (1 – 50 %, reason required). If the patient already paid, the refund = paid × agreed %, and the dialog cannot be saved until the receptionist confirms the money was given back (R2) | FR-BKG-08, UC-04, UC-17 |
-| W-08 | Close the day only by the Receptionist Admin, and only when all three tabs are empty. A "How to close the day" box lists the steps (usability finding F-02) | FR-ATT-06, BR-ATT-06 |
+| W-08 | Close the day only by the Receptionist Admin, and only when all three tabs are empty. The *Not checked in* tab also lists the provisional no-shows, marked as such, with *Confirm No-show*. A "How to close the day" box lists the steps (usability finding F-02) | FR-ATT-05, 06, BR-ATT-02, 06 |
 | W-09 | Standing schedule under 8 h a week cannot be saved; reduced week needs a reason | FR-SCH-03, BR-OVR-03 |
 | W-11 | The day as a timeline: visits, the break, free gaps and a *now* line. "Visit completed" asks for confirmation; no undo for the doctor. After finishing early the doctor sets *Ready for the next patient* on or off; reception sees FREE or NOT READY | FR-ATT-04 |
 | W-12 | PIN first (prototype PIN 1234); locked after 5 wrong tries; own visits and share only | NFR-SEC-05, FR-RPT-06 |
@@ -159,3 +159,4 @@ flowchart LR
 | 1.1 | 2026-12-07 | Branch management: new W-22 choose branch, W-23 branches (Owner); W-10 add existing staff and deactivate per branch; open branch and *Switch branch* in the top bar | #42 | Clinic owner |
 | 1.2 | 2026-12-07 | Owner powers and profiles: W-10 owner view of all branches with filters, last Receptionist Admin dialog, no actions on another Receptionist Admin; W-23 first Receptionist Admin on create; new W-24 profile, W-25 owner dashboard, W-26 audit trail with filters; owner menu includes the Receptionist Admin menu | #44 | Clinic owner |
 | 1.3 | 2026-12-07 | W-24: no profile photo | — | Clinic owner |
+| 1.4 | 2026-12-07 | W-02, W-05: *No-show (provisional)* after the start time and *Move earlier*; W-08 confirms provisional no-shows; W-20 all printouts on A4 | #47 | Clinic owner |

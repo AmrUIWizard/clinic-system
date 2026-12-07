@@ -3,12 +3,12 @@
 | | |
 |---|---|
 | **Phase** | 1 · Analysis |
-| **Version** | 1.3 (Baselined) |
+| **Version** | 1.4 (Baselined) |
 | **Author** | Business Analyst |
 | **Approver** | Clinic Owner (Sponsor) |
 | **Status** | Approved — changes now require a Change request issue |
 | **Related issue** | #7 |
-| **Based on** | [BRD](04-business-requirements.md) v1.1 · [Business Rules Catalog](03-business-rules-catalog.md) v1.5 · [TO-BE Process Models](02-to-be-processes.md) v1.0 |
+| **Based on** | [BRD](04-business-requirements.md) v1.1 · [Business Rules Catalog](03-business-rules-catalog.md) v1.6 · [TO-BE Process Models](02-to-be-processes.md) v1.1 |
 
 [← Back to Analysis](README.md)
 
@@ -67,6 +67,7 @@ Roles are **per branch** (BR-ORG-04): a person works with the permissions of the
 | Capability | Receptionist Admin | Receptionist | Doctor (and nurse) | Accountant | Owner | Release |
 |---|---|---|---|---|---|---|
 | Book, reschedule, cancel, check in | ✅ | ✅ | — | — | ✅ | R1 |
+| Mark No-show (provisional) during the day, move a waiting patient earlier | ✅ | ✅ | — | — | ✅ | R1 |
 | Record doctor lateness / absence | ✅ | ✅ | — | — | ✅ | R1 |
 | End-of-day review (complete forgotten visits, no-shows) | ✅ | ✅ | — | — | ✅ | R1 |
 | Second check and close the day | ✅ | — | — | — | ✅ | R1 |
@@ -99,7 +100,7 @@ Sources: BR-ACC-01, 02, 06 … 10, 12, BR-OVR-04, BR-ATT-06, BR-CMP-05, BR-INS-0
 | Item | Requirement |
 |---|---|
 | Clients | Reception computers (Windows), current Chrome or Edge. Doctors: the computer in their room (main), or their own phone |
-| Printer | An 80 mm receipt printer at reception (R2); a normal A4 printer for consent forms |
+| Printer | A normal A4 printer at reception for everything: receipts (R2), consent forms and the paper fallback list |
 | Internet outage | Paper until the internet is back; paper bookings and changes are then entered in the system (NFR-AVL-02) |
 | Network | Internet connection at the clinic (BRD A-01) |
 | Hosting | Cloud hosting; may be **outside Egypt** under the owner's PDPC approvals (BRD C-06, D-01) |
@@ -370,6 +371,8 @@ The Receptionist Admin can also do everything a Receptionist does. The Owner can
 **Alternate flows**
 - **A1 Very late patient:** the receptionist judges the patient very late (about 1 hour) and reschedules to the earliest free slot (BR-ATT-03, UC-06).
 - **A2 Late check-in:** a patient may be checked in at any time on the day until the end-of-day review (BR-ATT-04).
+- **A3 Patient hasn't come (provisional No-show):** the start time has passed and the patient isn't there; the receptionist marks the appointment **No-show (provisional)**. Its time is free at once for a walk-in (UC-05 A1) or a patient moved earlier (A4). It is confirmed at the end-of-day review (UC-10); if the patient turns up later, they are rescheduled to the earliest free slot (A1, BR-ATT-03).
+- **A4 Move a waiting patient earlier:** a checked-in patient is waiting for a later time and their doctor is free (e.g. after A3); the receptionist moves the appointment to now, with the same doctor, so they go in first (BR-ATT-07). Example: patients at 14:00, 14:30, 15:00, 15:30; the 14:00 patient hasn't come, the 14:30 patient arrived at 14:15 → 14:00 is marked No-show (provisional) and the 14:30 patient is moved to 14:15.
 
 **Exception flows**
 - **E1 No appointment found:** treat as a walk-in (UC-05 A1).
@@ -396,13 +399,13 @@ The Receptionist Admin can also do everything a Receptionist does. The Owner can
 |---|---|
 | **Actors** | Receptionist, then Receptionist Admin |
 | **Trigger** | End of the working day |
-| **Postcondition** | Every appointment of the day is Completed, Cancelled, rescheduled or No-show; the day is closed |
+| **Postcondition** | Every appointment of the day is Completed, Cancelled, rescheduled or a confirmed No-show; the day is closed |
 
 **Main flow**
 1. The system lists today's appointments still **Arrived** (not completed), grouped by doctor.
 2. The receptionist reviews them with each doctor; on the doctor's confirmation marks each one **Completed**. The system records that it was completed by the receptionist on the doctor's confirmation (BR-ATT-06).
-3. The system lists today's appointments still **Booked** (not checked in).
-4. The receptionist marks them **No-show** (BR-ATT-02). No fee, no restriction (BR-ATT-05).
+3. The system lists today's appointments still **Booked** (not checked in) and the provisional No-shows.
+4. The receptionist marks the Booked ones **No-show** and confirms the provisional ones (BR-ATT-02). No fee, no restriction (BR-ATT-05).
 5. The system shows any unresolved items from UC-04 ("not reached").
 6. The Receptionist Admin checks the day a second time and **closes** it (BR-ATT-06).
 
@@ -753,9 +756,10 @@ Only extra charges can be split. At least 50% now, the rest due at the next book
 | FR-ATT-02 | Check patients in, at any time on the appointment day until the day is closed. | UC-08 | BRQ-09 · BR-ATT-01, 04 | R1 | Must |
 | FR-ATT-03 | Show each doctor their own daily list with status. | UC-09 | BRQ-09 | R1 | Must |
 | FR-ATT-04 | Let the doctor (or nurse on the doctor's account) mark a visit completed and show the doctor as available to reception. Only the Receptionist Admin (or the Owner) can undo "Completed", with a reason. | UC-09 | BRQ-09 · BR-ACC-08 | R1 | Must |
-| FR-ATT-05 | At the end-of-day review, list visits not completed and appointments not checked in; let the receptionist complete visits on the doctor's confirmation and mark No-shows. | UC-10 | BRQ-10 · BR-ATT-02, 06 | R1 | Must |
+| FR-ATT-05 | At the end-of-day review, list visits not completed, appointments not checked in and provisional No-shows; let the receptionist complete visits on the doctor's confirmation, mark No-shows and confirm the provisional ones. | UC-10 | BRQ-10 · BR-ATT-02, 06 | R1 | Must |
 | FR-ATT-06 | Let only the Receptionist Admin (or the Owner) close the day, and only when no appointment is still Booked or Arrived; changes after closing need a reason. | UC-10 | BRQ-10 · BR-ATT-06 | R1 | Must |
-| FR-ATT-07 | Treat No-show as final, with no fee and no booking restriction. | UC-10 | BRQ-10 · BR-ATT-04, 05 | R1 | Must |
+| FR-ATT-07 | Treat a confirmed No-show as final, with no fee and no booking restriction. | UC-10 | BRQ-10 · BR-ATT-04, 05 | R1 | Must |
+| FR-ATT-08 | During the day, after the start time, let reception mark a patient who hasn't come as No-show (provisional) and free the time at once; let reception move a checked-in patient earlier with the same doctor into free time; reschedule a provisional No-show who arrives later to the earliest free slot. | UC-08 | BRQ-09, 10 · BR-ATT-02, 03, 07 | R1 | Must |
 
 ### 5.5 Prices and payments — `FR-PAY`
 
@@ -875,7 +879,12 @@ stateDiagram-v2
   Booked --> Booked: rescheduled / moved to another doctor
   Booked --> Cancelled
   Booked --> Arrived: check-in
+  state "No-show (provisional)" as Provisional
+  Booked --> Provisional: not here after the start time
+  Provisional --> Booked: arrives later, rescheduled
+  Provisional --> NoShow: confirmed at end-of-day review
   Booked --> NoShow: end-of-day review
+  Arrived --> Arrived: moved earlier (same doctor, same day)
   Arrived --> Completed: doctor, or receptionist at end-of-day review
   Completed --> Arrived: undo by Receptionist Admin, with reason
   Arrived --> Cancelled: left without being seen (fee refunded)
@@ -916,7 +925,7 @@ Each target is measurable; the **Test** column says how it is verified.
 | NFR-USE-03 | Usability | Every screen, message, report and export in Arabic (right-to-left) and English | 100% of texts | Review in both languages | R1 |
 | NFR-USE-04 | Usability | Readable on all devices used | Reception from 1366 × 768; doctor screens (daily list, complete visit, my earnings) also on phones from 360 px wide | Test | R1 |
 | NFR-CMP-01 | Compatibility | Browsers | Current and previous version of Chrome and Edge; on phones, Chrome (Android) and Safari (iPhone) | Test | R1 |
-| NFR-PRN-01 | Printing | Receipts and consent forms | Print correctly in Arabic and English: receipts on the 80 mm receipt printer at reception; consent forms on A4 | Test | R2 |
+| NFR-PRN-01 | Printing | Receipts and consent forms | Print correctly in Arabic and English on A4: receipts, consent forms and the paper fallback list | Test | R2 |
 | NFR-SCL-01 | Scalability | Growth without redesign | 5 branches, 25 doctors, 60 users, 300 appointments / day / branch with NFR-PRF targets met | Load test | R1 |
 | NFR-LOC-01 | Localization | Formats | Dates dd/mm/yyyy, 24-hour or 12-hour by language, EGP shown with 2 decimals, Africa/Cairo time | Review | R1 |
 | NFR-ACC-01 | Accuracy | Money calculations | Stored as integer piasters; 0 rounding differences between receipts, daily report and monthly reports for the same visits | Automated tests with the §4 examples | R2 |
@@ -943,7 +952,7 @@ Each target is measurable; the **Test** column says how it is verified.
 | **Extra charges** | Services or procedures charged after the visit, from the doctor's list. |
 | **Field** | Medical specialty, e.g. Internal Medicine, Orthopedics, Dentistry. |
 | **Insurance discount** | Fixed 30% off the price for insured patients, applied before coverage (BR-INS-04). |
-| **No-show** | A patient who did not come; set at the end-of-day review. |
+| **No-show** | A patient who did not come. Can be marked provisionally during the day, once the start time has passed, to free the time; final when confirmed at the end-of-day review. |
 | **Outstanding balance** | The unpaid part of a split payment, due at the next booked appointment. |
 | **PDPL / PDPC** | Egypt's Personal Data Protection Law No. 151 of 2020 / the Personal Data Protection Center that enforces it. |
 | **Receptionist Admin** | A receptionist who also manages settings: accounts, schedules, leave, price list. |
@@ -1048,3 +1057,4 @@ Consulted before approval: receptionists, doctors, accountant, designer, develop
 | 1.1 | 2026-12-07 | Branch management: new UC-22 (owner manages branches), FR-SCH-08, 09, FR-USR-06, 07; UC-01 branch list after sign-in; UC-02 add existing staff, role and deactivation per branch; FR-SCH-01, FR-USR-03, FR-PAY-01 updated; §2.2 roles per branch; §6.1 BRANCH_MEMBER, branch on shifts, appointments and prices | #42 | Clinic owner |
 | 1.2 | 2026-12-07 | Owner powers and profiles: §2.2 owner can do all Receptionist Admin tasks, new rows; UC-02 owner staff list, last Receptionist Admin, admins at the same level; UC-22 first Receptionist Admin; new UC-23 owner dashboard, UC-24 profile, UC-25 audit trail with filters (Receptionist Admin: own branch; Owner: all); new FR-USR-08 … 11, FR-RPT-07, 08, NFR-PRF-04; FR-AUD-02 activity per user; USER phone, photo, date joined | #44 | Clinic owner |
 | 1.3 | 2026-12-07 | No profile photo: removed from §2.2, UC-24, FR-USR-08, USER and the glossary. UC-02 set-password link valid 24 hours. UC-04 and §6.1: unavailability is recorded per branch (BR-ORG-07). §2.1 email service (Resend) for account emails. UC-22 A2: a deactivated branch's data is hidden, also from the owner, until reactivated | — | Clinic owner |
+| 1.4 | 2026-12-07 | Provisional No-show and moving a waiting patient earlier: §2.2 new row, UC-08 A3, A4, UC-10, FR-ATT-05, 07, new FR-ATT-08, §6.2, glossary. All printing on A4: §2.3, NFR-PRN-01 | #47 | Clinic owner |

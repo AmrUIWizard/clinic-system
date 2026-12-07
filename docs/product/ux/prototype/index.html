@@ -680,6 +680,7 @@ const check = (path, label, dflt = false, cls = '') => { const v = getUI(path); 
 const sel = (path, opts, attrs = '') => `<select id="${fid(path)}" data-in="${path}" ${attrs}>${opts.map(([v, l]) => `<option value="${esc(v)}" ${String(getUI(path)) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
 const field = (label, html, hint = '') => `<div class="field"><label>${label}</label>${html}${hint ? `<small>${hint}</small>` : ''}</div>`;
 const chip = st => `<span class="st ${st}">${T(STLABEL[st])}</span>`;
+const chipA = a => a.status === 'noshow' && a.prov ? `<span class="st noshow">${T('NO-SHOW (PROVISIONAL)')}</span>` : chip(a.status);
 const pname = p => esc(T(p.name));
 let toastTimer;
 function toast(msg){ S.toast = msg; clearTimeout(toastTimer); toastTimer = setTimeout(() => { S.toast = null; render(); }, 3200); }
@@ -1144,13 +1145,17 @@ function scAppointment(){
     acts = `<button class="btn primary" data-act="openCheckin" data-arg="${a.id}" ${a.day !== 0 ? 'disabled title="' + T('Only on the day of the visit') + '"' : ''}>${T('Check in')}</button>
       <button class="btn" data-act="resched" data-arg="${a.id}">${ic('calendar')}${T('Reschedule')}</button>
       <button class="btn danger" data-act="askCancel" data-arg="${a.id}" ${balHere ? 'disabled' : ''}>${T('Cancel')}</button>`;
+    if (a.day === 0 && a.t < NOW) acts = `<button class="btn" data-act="provNoShow" data-arg="${a.id}">${T('No-show (provisional)')}</button>` + acts;
+  } else if (a.status === 'noshow' && a.prov){
+    acts = `<button class="btn primary" data-act="resched" data-arg="${a.id}">${ic('calendar')}${T('Patient came — reschedule')}</button>`;
   } else if (a.status === 'arrived'){
-    acts = `<button class="btn" data-act="openFee" data-arg="${a.id}">${T('Visit fee')} <span class="r2tag">R2</span></button><button class="btn" data-act="openExtras" data-arg="${a.id}">${T('Extra charges')} <span class="r2tag">R2</span></button>`;
+    acts = (a.day === 0 && a.t > NOW && !D(a.doc).inRoom && docState(D(a.doc))[0] === 'free' ? `<button class="btn primary" data-act="moveEarlier" data-arg="${a.id}">${T('Move earlier')} (${tm(NOW)})</button>` : '') + `<button class="btn" data-act="openFee" data-arg="${a.id}">${T('Visit fee')} <span class="r2tag">R2</span></button><button class="btn" data-act="openExtras" data-arg="${a.id}">${T('Extra charges')} <span class="r2tag">R2</span></button>`;
   } else if (a.status === 'completed' && ADM()) acts = `<button class="btn danger" data-act="askUndo" data-arg="${a.id}">${T('Undo completed')}</button>`;
   const note = a.status === 'arrived' ? T('Checked in. Waiting for the doctor; the doctor marks the visit completed.')
     : a.status === 'completed' && !ADM() ? T('Only the Receptionist Admin can undo a completed visit (with a reason).')
+    : a.status === 'noshow' && a.prov ? T('Provisional: the time is free. Confirmed at the end-of-day review; if the patient comes, reschedule to the earliest free slot.')
     : DEAD(a) ? T('This appointment is closed.') : '';
-  return `<div class="card"><div class="profile"><span class="avatar">${initials(p.name)}</span><div class="grow"><h2>${pname(p)}</h2><span class="muted">${p.phone}</span></div>${chip(a.status)}</div>
+  return `<div class="card"><div class="profile"><span class="avatar">${initials(p.name)}</span><div class="grow"><h2>${pname(p)}</h2><span class="muted">${p.phone}</span></div>${chipA(a)}</div>
     <dl class="kv mt" style="margin-top:20px"><div><dt>${T('Doctor')}</dt><dd>${T(d.name)} · ${T(FIELDS[d.field])}</dd></div><div><dt>${T('Date and time')}</dt><dd>${T(DAYS[a.day])} · ${tm(a.t)}</dd></div>
       <div><dt>${T('Visit')}</dt><dd>${T(TYPES[a.type].label)} (${a.dur} ${T('min')})</dd></div><div><dt>${T('Paid')} <span class="r2tag">R2</span></dt><dd>${a.paid ? egp(a.paid) : '—'}</dd></div></dl>
     ${balHere ? `<div class="alert warn mt">${ic('alert')}R2 · ${T('Balance due at this appointment')}: ${egp(p.balance)}. ${T('Cancel is not possible — reschedule instead; the balance moves with it.')}</div>` : ''}
@@ -1232,7 +1237,7 @@ function scLate(){
 /* ---------- W-08 end of day ---------- */
 function eodCounts(){
   const today = S.appts.filter(a => a.day === 0);
-  const nc = today.filter(a => a.status === 'arrived'), nci = today.filter(a => a.status === 'booked'), oc = S.calls.filter(c => c.state !== 'resolved');
+  const nc = today.filter(a => a.status === 'arrived'), nci = today.filter(a => a.status === 'booked' || (a.status === 'noshow' && a.prov)), oc = S.calls.filter(c => c.state !== 'resolved');
   return {nc, nci, oc, total: nc.length + nci.length + oc.length};
 }
 function scEod(){
@@ -1241,7 +1246,7 @@ function scEod(){
   let h = howTo('eod', 'How to close the day', [
     'Work through the three tabs from left to right. The number on each tab is what is left.',
     'Not completed: ask the doctor, then press "Completed — confirmed by doctor", or "Left without being seen".',
-    'Not checked in: tick the patients who never came and press "Mark selected as No-show". If one did come, press Check in.',
+    'Not checked in: tick the patients who never came and press "Mark selected as No-show". Provisional no-shows are confirmed the same way. If one did come, press Check in.',
     'Open call list: finish these on the call list, or mark them Not reached.',
     'When all three tabs show 0, the Receptionist Admin presses "Close the day".']) + `<div class="alert info">${T('Prototype: the clock is moved to 22:00 for this review.')}</div>
     <div class="tabs" role="tablist">${tab('1', 'Not completed', c.nc.length)}${tab('2', 'Not checked in', c.nci.length)}${tab('3', 'Open call list', c.oc.length)}</div><div class="card">`;
@@ -1253,7 +1258,7 @@ function scEod(){
   } else if (S.ui.eodTab === '2'){
     if (!c.nci.length) h += `<p class="muted">${ic('circle-check')} ${T('Nothing left here.')}</p>`;
     h += c.nci.map(a => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)">${check('ns.' + a.id, `${tm(a.t)} <b>${pname(P(a.pid))}</b> · ${T(D(a.doc).name)}`, true, 'plain')}<span class="grow"></span>
-      <small class="muted">${T('Arrived late?')}</small><button class="btn" data-act="openCheckin" data-arg="${a.id}">${T('Check in')}</button></div>`).join('');
+      ${a.prov ? chipA(a) : `<small class="muted">${T('Arrived late?')}</small><button class="btn" data-act="openCheckin" data-arg="${a.id}">${T('Check in')}</button>`}</div>`).join('');
     const nSel = c.nci.filter(a => getUI('ns.' + a.id) !== false).length;
     if (c.nci.length) h += `<div class="row end mt"><button class="btn primary" data-act="markNoShow" ${nSel ? '' : 'disabled'}>${T('Mark selected as No-show')} (${nSel})</button></div>`;
   } else {
@@ -1876,7 +1881,7 @@ const ACT = {
   doResched: id => { const a = A(id), st = rsState(a), m = S.ui.mr; if (!st.ok) return;
     const was = `${D(a.doc).name} ${DAYS[a.day]} ${tm(a.t)}`;
     if (D(a.doc).inRoom === a.id) D(a.doc).inRoom = null;
-    Object.assign(a, {doc: m.slot.doc, t: m.slot.t, day: st.day, status: 'booked'});
+    Object.assign(a, {doc: m.slot.doc, t: m.slot.t, day: st.day, status: 'booked', prov: false});
     hist(a, `Rescheduled ${was} → ${D(a.doc).name} ${DAYS[a.day]} ${tm(a.t)} by ${ME()} (patient agreed)`);
     let msg = T('Saved') + ': ' + T(D(a.doc).name) + ' · ' + T(DAYS[a.day]) + ' · ' + tm(a.t);
     if (m.apo){ hist(a, `Apology discount ${m.pct}% agreed: ${String(m.reason).trim()}`);
@@ -1915,13 +1920,16 @@ const ACT = {
     a.doc = pick.doc; a.t = pick.t; a.apology = true; hist(a, `Moved from ${from} to ${D(pick.doc).name} ${tm(pick.t)} by ${ME()} (patient agreed)`);
     c.state = 'resolved'; c.text = `${T('Moved to')} ${T(D(pick.doc).name)} ${tm(pick.t)}`; toast(T('Moved. Tell the patient the new time.')); },
   notReached: cid => { S.calls.find(x => x.id === cid).state = 'notreached'; toast(T('Kept open. It shows again at the end of the day.')); },
+  /* provisional no-show and move earlier (CR #47) */
+  provNoShow: id => { const a = A(id); a.status = 'noshow'; a.prov = true; hist(a, 'Marked No-show (provisional) by ' + ME()); toast(T('The time is free for a walk-in or a waiting patient.')); },
+  moveEarlier: id => { const a = A(id), was = tm(a.t); a.t = NOW; hist(a, `Moved earlier ${was} → ${tm(a.t)} by ${ME()}`); toast(T('Moved earlier. Send the patient in.')); },
   /* end of day */
   eodTab: k => { S.ui.eodTab = k; },
   eodDone: id => { const a = A(id); a.status = 'completed'; hist(a, `Completed by ${ME()} on the doctor's confirmation`); if (D(a.doc).inRoom === id) D(a.doc).inRoom = null; },
   askLeft: id => { S.ui.mreason = 'Left without being seen'; openModal({title: T('Left without being seen?'), html: `<p class="sub">${T('The appointment is cancelled with this reason. R2: the visit fee is refunded.')}</p>`, ok: T('Confirm'), act:'doLeft', arg:id, need:'mreason', danger:true}); },
   doLeft: id => { const a = A(id); a.status = 'cancelled'; hist(a, `Cancelled by ${ME()}: ${S.ui.mreason}`); if (D(a.doc).inRoom === id) D(a.doc).inRoom = null; S.modal = null; },
   markNoShow: () => { const list = eodCounts().nci.filter(a => getUI('ns.' + a.id) !== false);
-    list.forEach(a => { a.status = 'noshow'; hist(a, 'Marked No-show by ' + ME()); const c = S.calls.find(x => x.appt === a.id && x.state !== 'resolved'); if (c){ c.state = 'resolved'; c.text = T('No-show'); } });
+    list.forEach(a => { const was = a.prov; a.status = 'noshow'; a.prov = false; hist(a, (was ? 'No-show confirmed by ' : 'Marked No-show by ') + ME()); const c = S.calls.find(x => x.appt === a.id && x.state !== 'resolved'); if (c){ c.state = 'resolved'; c.text = T('No-show'); } });
     toast(list.length + ' ' + T('marked as No-show.')); },
   closeDay: () => { S.closed = true; audit('day', 'status', 'Day 12 Dec', 'Open', 'Closed'); toast(T('The day is closed.')); },
   /* schedule */
@@ -2171,7 +2179,7 @@ const AR = {
   "How to close the day":"طريقة إغلاق اليوم",
   "Work through the three tabs from left to right. The number on each tab is what is left.":"اعمل على التبويبات الثلاثة بالترتيب. الرقم على كل تبويب هو المتبقي.",
   "Not completed: ask the doctor, then press \"Completed — confirmed by doctor\", or \"Left without being seen\".":"لم يكتمل: اسأل الطبيب، ثم اضغط «تم — بتأكيد الطبيب» أو «غادر دون كشف».",
-  "Not checked in: tick the patients who never came and press \"Mark selected as No-show\". If one did come, press Check in.":"لم يسجل حضور: علّم المرضى الذين لم يأتوا واضغط «تسجيل المحدد كعدم حضور». إن حضر أحدهم اضغط «تسجيل حضور».",
+  "Not checked in: tick the patients who never came and press \"Mark selected as No-show\". Provisional no-shows are confirmed the same way. If one did come, press Check in.":"لم يسجل حضور: علّم المرضى الذين لم يأتوا واضغط «تسجيل المحدد كعدم حضور». ويُؤكَّد «لم يحضر (مبدئي)» بنفس الطريقة. إن حضر أحدهم اضغط «تسجيل حضور».",
   "Open call list: finish these on the call list, or mark them Not reached.":"قائمة الاتصال المفتوحة: أنهِها في قائمة الاتصال أو علّمها «لم يتم الوصول».",
   "When all three tabs show 0, the Receptionist Admin presses \"Close the day\".":"عندما تُظهر التبويبات الثلاثة 0، يضغط مشرف الاستقبال «إغلاق اليوم».",
   "Home":"الرئيسية",
@@ -2456,7 +2464,10 @@ const AR = {
   'Not reached stays open and shows again at the end of the day. R2: moved patients get an apology discount at payment.':'«لم يتم الوصول» يبقى مفتوحاً ويظهر في نهاية اليوم. R2: المرضى المنقولون يحصلون على خصم اعتذار.',
   'Prototype: the clock is moved to 22:00 for this review.':'نموذج: الساعة مضبوطة على 22:00 لهذه المراجعة.','Not completed':'لم يكتمل','Not checked in':'لم يسجل حضور',
   'Nothing left here.':'لا شيء متبقٍ هنا.','Completed — confirmed by doctor':'تم الكشف — بتأكيد الطبيب','Left without being seen':'غادر دون كشف','Arrived late?':'حضر متأخراً؟',
-  'Mark selected as No-show':'تسجيل المحدد كـ «لم يحضر»','Second check by the Receptionist Admin':'المراجعة الثانية من مشرف الاستقبال','still ARRIVED':'ما زالوا «حضر»',
+  'Mark selected as No-show':'تسجيل المحدد كـ «لم يحضر»',
+  'NO-SHOW (PROVISIONAL)':'لم يحضر (مبدئي)','No-show (provisional)':'لم يحضر (مبدئي)','Patient came — reschedule':'حضر المريض — أعد الجدولة','Move earlier':'تقديم الموعد',
+  'Provisional: the time is free. Confirmed at the end-of-day review; if the patient comes, reschedule to the earliest free slot.':'مبدئي: الوقت متاح. يُؤكَّد في مراجعة نهاية اليوم؛ إن حضر المريض أعد جدولته لأقرب وقت متاح.',
+  'The time is free for a walk-in or a waiting patient.':'الوقت متاح لمريض بدون موعد أو لمريض ينتظر.','Moved earlier. Send the patient in.':'تم تقديم الموعد. أدخل المريض.','Second check by the Receptionist Admin':'المراجعة الثانية من مشرف الاستقبال','still ARRIVED':'ما زالوا «حضر»',
   'not checked in':'لم يسجلوا حضور','open call-list items':'بنود مفتوحة في قائمة الاتصال','Cannot close yet':'لا يمكن الإغلاق بعد',
   'Only the Receptionist Admin can close the day. Switch the role at the top to Salma.':'مشرف الاستقبال فقط يغلق اليوم. غيّر الدور في الأعلى إلى سلمى.',
   'Valid from':'ساري من','Total':'الإجمالي','h / week':'ساعة / أسبوع','OK':'مقبول','UNDER 8 h':'أقل من 8 ساعات','Day':'اليوم','Shift':'الوردية','Break (30 min)':'استراحة (30 د)','Remove':'حذف','off':'إجازة','Add shift':'إضافة وردية',
