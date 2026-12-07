@@ -52,7 +52,7 @@ Out of scope: see [BRD §4.2](04-business-requirements.md#42-out-of-scope).
 
 ### 2.1 Product perspective
 
-A new, stand-alone system that replaces the paper appointment sheet and payment list. It has **no integrations** in this project: no SMS / WhatsApp, no payment gateway (card payments are taken on the clinic's own card machine and only recorded), no insurer systems. Payment receipts are printed on a local printer (FR-PAY-12).
+A new, stand-alone system that replaces the paper appointment sheet and payment list. Its only integration is an **email service** (Resend) for account emails to staff: set-password links, password resets and email-change notices. There are no other integrations in this project: no SMS / WhatsApp, no payment gateway (card payments are taken on the clinic's own card machine and only recorded), no insurer systems. Payment receipts are printed on a local printer (FR-PAY-12).
 
 When the internet is down the system is not available; staff use paper until it is back (NFR-AVL-02). Offline working is not in this project.
 
@@ -1047,4 +1047,4 @@ Consulted before approval: receptionists, doctors, accountant, designer, develop
 | 1.0 | 2026-12-05 | Baselined: approved by the sponsor | #7 | Clinic owner |
 | 1.1 | 2026-12-07 | Branch management: new UC-22 (owner manages branches), FR-SCH-08, 09, FR-USR-06, 07; UC-01 branch list after sign-in; UC-02 add existing staff, role and deactivation per branch; FR-SCH-01, FR-USR-03, FR-PAY-01 updated; §2.2 roles per branch; §6.1 BRANCH_MEMBER, branch on shifts, appointments and prices | #42 | Clinic owner |
 | 1.2 | 2026-12-07 | Owner powers and profiles: §2.2 owner can do all Receptionist Admin tasks, new rows; UC-02 owner staff list, last Receptionist Admin, admins at the same level; UC-22 first Receptionist Admin; new UC-23 owner dashboard, UC-24 profile, UC-25 audit trail with filters (Receptionist Admin: own branch; Owner: all); new FR-USR-08 … 11, FR-RPT-07, 08, NFR-PRF-04; FR-AUD-02 activity per user; USER phone, photo, date joined | #44 | Clinic owner |
-| 1.3 | 2026-12-07 | No profile photo: removed from §2.2, UC-24, FR-USR-08, USER and the glossary. UC-02 set-password link valid 24 hours. UC-04 and §6.1: unavailability is recorded per branch (BR-ORG-07) | — | Clinic owner |
+| 1.3 | 2026-12-07 | No profile photo: removed from §2.2, UC-24, FR-USR-08, USER and the glossary. UC-02 set-password link valid 24 hours. UC-04 and §6.1: unavailability is recorded per branch (BR-ORG-07). §2.1 email service (Resend) for account emails | — | Clinic owner |

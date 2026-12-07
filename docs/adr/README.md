@@ -26,6 +26,7 @@ One file per architectural choice: the problem, the options, what we chose and w
 | 07 | [Real-time updates over WebSocket](07-real-time-updates.md) | ✅ Accepted |
 | 08 | [Application stack](08-application-stack.md) | ✅ Accepted |
 | 09 | [Redis for real-time events and rate limits](09-redis.md) | ✅ Accepted |
+| 10 | [Send account emails through Resend](10-email.md) | ✅ Accepted |
 
 **Status:** 🟡 Proposed (open for review) · ✅ Accepted (binding) · ⛔ Superseded (replaced, kept for history)
 
@@ -58,4 +59,4 @@ What we chose and why, in a few lines.
 
 | Version | Date | Change | Source |
 |---|---|---|---|
-| 1.0 | 2026-12-07 | Index, template; ADRs 01 … 09 accepted, checked against SRS v1.3 (branches, owner powers, audit trail filters, dashboard) | #10 |
+| 1.0 | 2026-12-07 | Index, template; ADRs 01 … 10 accepted, checked against SRS v1.3 (branches, owner powers, audit trail filters, dashboard) | #10 |

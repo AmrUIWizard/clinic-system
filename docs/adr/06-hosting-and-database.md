@@ -25,7 +25,7 @@
 | Environment | Setup |
 |---|---|
 | **Local** | **Docker Compose**: PostgreSQL 17 and Redis; `docker compose up`, then `bun dev` |
-| **Test production** | Frontend and backend on **Vercel**, database on **Neon**, Redis on Upstash — all free plans, **Frankfurt** region (closest free region to Egypt) |
+| **Test production** | Frontend and backend on **Vercel**, database on **Neon**, Redis on Upstash, email on Resend (ADR 10) — all free plans, **Frankfurt** region (closest free region to Egypt) |
 | **Production** | Decided later in a new ADR (server for the backend, paid plans, region in the PDPC permit) |
 
 - Migrations run with Drizzle (ADR 08) in every environment.
