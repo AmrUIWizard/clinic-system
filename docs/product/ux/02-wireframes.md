@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Phase** | 2 · UX |
-| **Version** | 1.2 (Baselined) |
+| **Version** | 1.3 (Baselined) |
 | **Author** | Business Analyst / Designer |
 | **Related issue** | #8 |
-| **Based on** | [User Journeys](01-user-journeys.md) v0.1 · [SRS](../analysis/05-software-requirements.md) v1.2 |
+| **Based on** | [User Journeys](01-user-journeys.md) v0.1 · [SRS](../analysis/05-software-requirements.md) v1.3 |
 
 [← Back to UX](README.md) · [User journeys](01-user-journeys.md)
 
@@ -99,7 +99,7 @@ Every screen after sign-in sits in the same frame: top bar (clinic, **open branc
 | W-10 | *Add person* dialog: choose **existing staff member** (search by name or email) or **new person**, then the role in this branch. Each row has *Deactivate in this branch*; a person deactivated here keeps their other branches | FR-USR-03, 07, BR-ORG-04, 05 |
 | W-22 | Lists only the branches the user is active in, also when there is one; each shows the user's role there. No branches → sign-in refused with a message | FR-USR-06, BR-ORG-06 |
 | W-23 | Owner only. Create branch (name AR / EN, address, phone) **with its first Receptionist Admin** (existing staff member or new person), then W-10 opens for that branch. Deactivate asks for confirmation and lists future appointments first; no delete | FR-SCH-08, BR-ORG-03 |
-| W-24 | Own profile: edit name, phone, photo, language; change password with the current password. Email is shown locked, with "Ask your Receptionist Admin to change it". The Owner and the branch's Receptionist Admin can change the email of staff. Owner only: *Activity* tab with the person's audit entries, filtered by period, branch and type | FR-USR-08, FR-AUD-02, BR-ACC-14, 15 |
+| W-24 | Own profile: edit name, phone, language; change password with the current password. Email is shown locked, with "Ask your Receptionist Admin to change it". The Owner and the branch's Receptionist Admin can change the email of staff. Owner only: *Activity* tab with the person's audit entries, filtered by period, branch and type | FR-USR-08, FR-AUD-02, BR-ACC-14, 15 |
 | W-25 | Period (today, week, month) and view (all branches, one branch, side by side). R1 cards: appointments, completed, no-shows, cancellations, utilisation, new patients, with change from the previous period; per-branch and per-doctor tables. R2 cards (revenue, discounts, balances) shown greyed until Release 2 | FR-RPT-07, 08 |
 | W-26 | Filters: from / to date, user, role, branch (Owner only), type, action, *Only with a reason*, free text; *Clear filters*; count of matching entries. Columns: when, who (role), branch, what, old → new, reason; a row opens all details. *Export PDF / Excel* is recorded. No edit or delete anywhere | FR-AUD-02, FR-DPR-05, BR-ACC-14 |
 | W-15 – W-19 | Original payments, prices and percentages are never overwritten; changes are new lines with a date | UC-13, 17, 21 |
@@ -158,3 +158,4 @@ flowchart LR
 | 1.0 | 2026-12-06 | Baselined after the usability check: instruction boxes on W-07 and W-08 (F-01, F-02), *Home* in the View as bar, open points 3 – 6 decided | #8 | Clinic owner |
 | 1.1 | 2026-12-07 | Branch management: new W-22 choose branch, W-23 branches (Owner); W-10 add existing staff and deactivate per branch; open branch and *Switch branch* in the top bar | #42 | Clinic owner |
 | 1.2 | 2026-12-07 | Owner powers and profiles: W-10 owner view of all branches with filters, last Receptionist Admin dialog, no actions on another Receptionist Admin; W-23 first Receptionist Admin on create; new W-24 profile, W-25 owner dashboard, W-26 audit trail with filters; owner menu includes the Receptionist Admin menu | #44 | Clinic owner |
+| 1.3 | 2026-12-07 | W-24: no profile photo | — | Clinic owner |

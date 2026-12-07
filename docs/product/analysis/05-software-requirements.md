@@ -3,12 +3,12 @@
 | | |
 |---|---|
 | **Phase** | 1 · Analysis |
-| **Version** | 1.2 (Baselined) |
+| **Version** | 1.3 (Baselined) |
 | **Author** | Business Analyst |
 | **Approver** | Clinic Owner (Sponsor) |
 | **Status** | Approved — changes now require a Change request issue |
 | **Related issue** | #7 |
-| **Based on** | [BRD](04-business-requirements.md) v1.1 · [Business Rules Catalog](03-business-rules-catalog.md) v1.4 · [TO-BE Process Models](02-to-be-processes.md) v1.0 |
+| **Based on** | [BRD](04-business-requirements.md) v1.1 · [Business Rules Catalog](03-business-rules-catalog.md) v1.5 · [TO-BE Process Models](02-to-be-processes.md) v1.0 |
 
 [← Back to Analysis](README.md)
 
@@ -46,7 +46,7 @@ Out of scope: see [BRD §4.2](04-business-requirements.md#42-out-of-scope).
 
 ### 1.4 References
 
-[Problem Statement](../discovery/01-problem-statement.md) v1.3 · [Stakeholder Register](../discovery/02-stakeholder-register.md) v1.1 · [AS-IS](01-as-is-processes.md) v1.0 · [TO-BE](02-to-be-processes.md) v1.0 · [Business Rules Catalog](03-business-rules-catalog.md) v1.4 · [BRD](04-business-requirements.md) v1.1 · Egypt Personal Data Protection Law No. 151 of 2020 (PDPL) and its Executive Regulations (2025).
+[Problem Statement](../discovery/01-problem-statement.md) v1.3 · [Stakeholder Register](../discovery/02-stakeholder-register.md) v1.1 · [AS-IS](01-as-is-processes.md) v1.0 · [TO-BE](02-to-be-processes.md) v1.0 · [Business Rules Catalog](03-business-rules-catalog.md) v1.5 · [BRD](04-business-requirements.md) v1.1 · Egypt Personal Data Protection Law No. 151 of 2020 (PDPL) and its Executive Regulations (2025).
 
 ## 2. Overall description
 
@@ -81,7 +81,7 @@ Roles are **per branch** (BR-ORG-04): a person works with the permissions of the
 | Deactivate or change the role of a Receptionist Admin (choosing a replacement if it is the last one) | — | — | — | — | ✅ | R1 |
 | List staff of all branches, with filters; open any staff profile and their activity log | — | — | — | — | ✅ | R1 |
 | Open profiles of their branch's staff | ✅ | — | — | — | ✅ | R1 |
-| View and edit own profile (name, phone, photo, language, password) | ✅ | ✅ | ✅ | ✅ | ✅ | R1 |
+| View and edit own profile (name, phone, language, password) | ✅ | ✅ | ✅ | ✅ | ✅ | R1 |
 | Owner dashboard (R1 scheduling figures; R2 adds money) | — | — | — | — | ✅ | R1 / R2 |
 | Record payments, discounts, insurance | ✅ | ✅ | — | — | ✅ | R2 |
 | Correct or cancel a saved payment | ✅ | — | — | — | ✅ | R2 |
@@ -487,8 +487,8 @@ The Receptionist Admin can also do everything a Receptionist does. The Owner can
 
 **Main flow**
 1. The user opens **My profile** from their name in the menu.
-2. The system shows name, email, phone, photo, date joined, and their branches with the role in each.
-3. The user edits their name, phone, photo or language, or changes their password (current password required), and saves.
+2. The system shows name, email, phone, date joined, and their branches with the role in each.
+3. The user edits their name, phone or language, or changes their password (current password required), and saves.
 
 **Alternate flows**
 - **A1 Staff profile:** the Receptionist Admin opens the profile of a member of their branch from Accounts (UC-02); the owner can open any user's profile. They can change the email (the user is emailed at the old and new address) and the role in the branch (UC-02).
@@ -710,7 +710,7 @@ Only extra charges can be split. At least 50% now, the rest due at the next book
 | FR-USR-04 | Let each user choose Arabic or English and remember the choice. | UC-01 | BRQ-26 | R1 | Must |
 | FR-USR-06 | After sign-in, show only the branches the user is active in (also when there is one), let the user open one and switch later; apply the user's role in the open branch and show only that branch's data. | UC-01 | BRQ-20, 23 · BR-ORG-04, 06 | R1 | Must |
 | FR-USR-07 | Let the Owner or the branch's Receptionist Admin deactivate and reactivate a person in that branch only; the person loses access to that branch at once. | UC-02 | BRQ-20, 23 · BR-ORG-05 | R1 | Must |
-| FR-USR-08 | Give every user a profile (name, email, phone, optional photo, date joined, branches and roles); let users edit their own name, phone, photo, language and password; let only the Owner or the branch's Receptionist Admin change the email. | UC-24 | BRQ-20 · BR-ACC-15 | R1 | Must |
+| FR-USR-08 | Give every user a profile (name, email, phone, date joined, branches and roles); let users edit their own name, phone, language and password; let only the Owner or the branch's Receptionist Admin change the email. | UC-24 | BRQ-20 · BR-ACC-15 | R1 | Must |
 | FR-USR-09 | Keep at least one active Receptionist Admin in every active branch: require a new branch's first Receptionist Admin, and require a replacement when the last one is deactivated or changes role. | UC-02, UC-22 | BRQ-20, 23 · BR-ORG-08 | R1 | Must |
 | FR-USR-10 | Refuse any change by a Receptionist Admin to another Receptionist Admin's membership, role or profile; only the Owner can make it. | UC-02 | BRQ-20 · BR-ORG-09 | R1 | Must |
 | FR-USR-11 | Show the Owner the staff of all branches, with each person's branches and roles, filters by branch and role, and search by name, email or phone. | UC-02 | BRQ-20, 23 · BR-ACC-13 | R1 | Must |
@@ -846,7 +846,7 @@ erDiagram
 |---|---|---|---|
 | BRANCH | A clinic location | name (AR / EN), address, phone, active | R1 |
 | FIELD | Medical specialty (shared by all branches) | name (AR / EN) | R1 |
-| USER | A person who signs in | name, email, phone, photo, date joined, language, active | R1 |
+| USER | A person who signs in | name, email, phone, date joined, language, active | R1 |
 | BRANCH_MEMBER | A person working in a branch | user, branch, role, active | R1 |
 | DOCTOR | A doctor | name, field, linked user | R1 |
 | WEEKLY_SHIFT | Repeating working time | branch, weekday, start, end, break start, valid from / to | R1 |
@@ -946,7 +946,7 @@ Each target is measurable; the **Test** column says how it is verified.
 | **Outstanding balance** | The unpaid part of a split payment, due at the next booked appointment. |
 | **PDPL / PDPC** | Egypt's Personal Data Protection Law No. 151 of 2020 / the Personal Data Protection Center that enforces it. |
 | **Receptionist Admin** | A receptionist who also manages settings: accounts, schedules, leave, price list. |
-| **Profile** | A user's personal details (name, email, phone, photo, date joined) with their branches and roles. |
+| **Profile** | A user's personal details (name, email, phone, date joined) with their branches and roles. |
 | **Release (R1, R2)** | A version of the system handed to users. R1 = scheduling, R2 = payments and reporting. |
 | **Shift** | A continuous working period of a doctor on a weekday. |
 | **Slot** | A free time period in a doctor's schedule long enough for the visit type. |
@@ -1046,3 +1046,4 @@ Consulted before approval: receptionists, doctors, accountant, designer, develop
 | 1.0 | 2026-12-05 | Baselined: approved by the sponsor | #7 | Clinic owner |
 | 1.1 | 2026-12-07 | Branch management: new UC-22 (owner manages branches), FR-SCH-08, 09, FR-USR-06, 07; UC-01 branch list after sign-in; UC-02 add existing staff, role and deactivation per branch; FR-SCH-01, FR-USR-03, FR-PAY-01 updated; §2.2 roles per branch; §6.1 BRANCH_MEMBER, branch on shifts, appointments and prices | #42 | Clinic owner |
 | 1.2 | 2026-12-07 | Owner powers and profiles: §2.2 owner can do all Receptionist Admin tasks, new rows; UC-02 owner staff list, last Receptionist Admin, admins at the same level; UC-22 first Receptionist Admin; new UC-23 owner dashboard, UC-24 profile, UC-25 audit trail with filters (Receptionist Admin: own branch; Owner: all); new FR-USR-08 … 11, FR-RPT-07, 08, NFR-PRF-04; FR-AUD-02 activity per user; USER phone, photo, date joined | #44 | Clinic owner |
+| 1.3 | 2026-12-07 | No profile photo: removed from §2.2, UC-24, FR-USR-08, USER and the glossary | — | Clinic owner |

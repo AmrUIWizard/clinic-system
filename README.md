@@ -44,10 +44,10 @@ Documents are added phase by phase. ✅ = baselined · 📝 = draft / working do
 | 0 · Discovery | [Interview Notes](docs/product/discovery/notes/README.md) | BA | 📝 Completed |
 | 0 · Planning | Milestones & Timeline | BA / PM | ⏳ |
 | 1 · Analysis | [AS-IS](docs/product/analysis/01-as-is-processes.md) / [TO-BE](docs/product/analysis/02-to-be-processes.md) Process Models | BA | ✅ v1.0 |
-| 1 · Analysis | [Business Rules Catalog](docs/product/analysis/03-business-rules-catalog.md) | BA | ✅ v1.4 |
+| 1 · Analysis | [Business Rules Catalog](docs/product/analysis/03-business-rules-catalog.md) | BA | ✅ v1.5 |
 | 1 · Analysis | [Business Requirements Document (BRD)](docs/product/analysis/04-business-requirements.md) | BA | ✅ v1.1 |
-| 1 · Analysis | [Software Requirements Specification (SRS)](docs/product/analysis/05-software-requirements.md) | BA | ✅ v1.2 |
-| 2 · UX | [User Journeys](docs/product/ux/01-user-journeys.md) & [Wireframes](docs/product/ux/02-wireframes.md) · [▶ clickable](https://amruiwizard.github.io/clinic-system/docs/product/ux/prototype/) · [Usability Check](docs/product/ux/03-usability-check.md) | Designer | ✅ v1.0 (Wireframes v1.2) |
+| 1 · Analysis | [Software Requirements Specification (SRS)](docs/product/analysis/05-software-requirements.md) | BA | ✅ v1.3 |
+| 2 · UX | [User Journeys](docs/product/ux/01-user-journeys.md) & [Wireframes](docs/product/ux/02-wireframes.md) · [▶ clickable](https://amruiwizard.github.io/clinic-system/docs/product/ux/prototype/) · [Usability Check](docs/product/ux/03-usability-check.md) | Designer | ✅ v1.0 (Wireframes v1.3) |
 | 3 · Design | Technical Design Doc | Tech Lead | ⏳ |
 | 3 · Design | [Architecture Decision Records](docs/adr/README.md) | Engineers | ✅ 01 – 09 |
 | 4 · Backlog | Epics, User Stories, MVP Slice | BA / PO | ⏳ |
