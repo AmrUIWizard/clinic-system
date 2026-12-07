@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Phase** | 1 · Analysis |
-| **Version** | 1.5 (Baselined) |
+| **Version** | 1.6 (Baselined) |
 | **Author** | Business Analyst |
 | **Approver** | Clinic Owner (Sponsor) |
 | **Status** | Approved — changes now require a Change request issue |
@@ -68,11 +68,12 @@ Business rules are the policies and constraints the clinic follows, independent 
 | ID | Rule | Status | Release | Source |
 |---|---|---|---|---|
 | BR-ATT-01 | Reception verifies the booking when the patient arrives (check-in). | ✅ | R1 | #20 |
-| BR-ATT-02 | Appointments not checked in by the end of the day are marked **No-show** during the end-of-day review. | ✅ | R1 | Receptionists (2026-12-05) |
-| BR-ATT-03 | A patient who arrives very late (e.g. about 1 hour) is rescheduled to the earliest free slot; reception judges what counts as very late. | ✅ | R1 | Receptionists (2026-12-05) |
-| BR-ATT-04 | No-show is decided only at the end-of-day review, so a patient who arrived is always checked in first, even late. A No-show is not reversed. | ✅ | R1 | Review (2026-12-05) |
+| BR-ATT-02 | Once an appointment's start time has passed and the patient hasn't come, reception may mark it **No-show (provisional)**; its time is freed at once for other bookings. At the end-of-day review reception confirms the provisional no-shows and marks the remaining appointments not checked in as No-show. | ✅ | R1 | Receptionists (2026-12-05), Owner (2026-12-07), #47 |
+| BR-ATT-03 | A patient who arrives very late (e.g. about 1 hour), or after being marked No-show (provisional), is rescheduled to the earliest free slot; reception judges what counts as very late. | ✅ | R1 | Receptionists (2026-12-05), Owner (2026-12-07), #47 |
+| BR-ATT-04 | No-show becomes **final** only when reception confirms it at the end-of-day review; a patient who arrived is always checked in first, even late. A confirmed No-show is not reversed. | ✅ | R1 | Review (2026-12-05), Owner (2026-12-07), #47 |
 | BR-ATT-05 | A no-show has no consequence: no fee and no limit on future bookings. | ✅ | R1 | Review (2026-12-05) |
 | BR-ATT-06 | At the end-of-day review, reception goes through the day's visits with each doctor. If the doctor forgot to mark a visit completed, the receptionist marks it completed with the doctor's confirmation. The Receptionist Admin then checks the day a second time. | ✅ | R1 | Owner (2026-12-05), #34 |
+| BR-ATT-07 | A patient who has checked in early can be **moved earlier** with the same doctor, the same day, into free time when the doctor is free (e.g. after a provisional No-show), so they go in first. | ✅ | R1 | Owner (2026-12-07), #47 |
 
 ## 6. Pricing & payment
 
@@ -211,3 +212,4 @@ Rules added from process modelling (#4) trace to the [TO-BE process models](02-t
 | 1.3 | 2026-12-07 | Branch management: BR-ORG-01 staff in several branches; added BR-ORG-03 … 07 (owner manages branches, role per branch, deactivate per branch, branch list after sign-in, shared vs per-branch data); BR-ACC-06, BR-ACC-09 and BR-PAY-01 per branch | #42 | Clinic owner |
 | 1.4 | 2026-12-07 | Added BR-ORG-08 (at least one Receptionist Admin per branch), BR-ORG-09 (admins at the same level), BR-ACC-13 (owner can do all admin tasks), BR-ACC-14 (audit trail of all users for Owner and Receptionist Admin, activity per user), BR-ACC-15 (profiles); BR-ACC-06 and BR-OVR-04 include the Owner | #44 | Clinic owner |
 | 1.5 | 2026-12-07 | BR-ACC-15: no profile photo | — | Clinic owner |
+| 1.6 | 2026-12-07 | BR-ATT-02, 03, 04: provisional No-show during the day, confirmed at the end-of-day review; added BR-ATT-07 (move a waiting patient earlier) | #47 | Clinic owner |
