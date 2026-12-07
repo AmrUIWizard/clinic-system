@@ -50,7 +50,8 @@ Documents are added phase by phase. ✅ = baselined · 📝 = draft / working do
 | 2 · UX | [User Journeys](docs/product/ux/01-user-journeys.md) & [Wireframes](docs/product/ux/02-wireframes.md) · [▶ clickable](https://amruiwizard.github.io/clinic-system/docs/product/ux/prototype/) · [Usability Check](docs/product/ux/03-usability-check.md) | Designer | ✅ v1.0 (User Journeys v1.1, Wireframes v1.5) |
 | 3 · Design | [Technical Design Doc](docs/architecture/01-technical-design.md) | Tech Lead | ✅ v1.1 |
 | 3 · Design | [Architecture Decision Records](docs/adr/README.md) | Engineers | ✅ 01 – 14 |
-| 4 · Backlog | Epics, User Stories, MVP Slice | BA / PO | ⏳ |
+| 4 · Backlog | [Epics & User Stories](docs/product/backlog/01-epics-and-stories.md) | BA / PO | 📝 v1.0 for review |
+| 4 · Backlog | MVP Slice, Definition of Ready / Done, Release Plan | BA / PO | ⏳ |
 
 ---
 
