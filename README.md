@@ -62,11 +62,11 @@ This is a [Turborepo](https://turborepo.com) monorepo. Product docs, frontend an
 ```
 .
 ├── apps/
-│   ├── web/              ← frontend app (+ apps/web/docs for frontend-only docs)
-│   └── api/              ← backend app (planned)
+│   ├── web/              ← frontend: TanStack Start (+ apps/web/docs for frontend-only docs)
+│   └── api/              ← backend: Fastify; src/modules, src/platform, drizzle
 ├── packages/
+│   ├── sdk/              ← API contract shared by web and api
 │   ├── ui/               ← shared UI components
-│   ├── eslint-config/    ← shared lint config
 │   └── typescript-config/← shared TS config
 └── docs/
     ├── product/          ← BA docs: discovery, BRD, rules, SRS
