@@ -2,7 +2,7 @@
 
 > Replacing paper-and-phone appointment handling with a single digital source of truth for doctor schedules, appointments, visits and payments.
 
-**Status:** 🟡 Phase 4 — Backlog
+**Status:** 🟢 Phase 5 — Build · R1 in progress ([board](https://github.com/users/AmrUIWizard/projects/5) · [release plan](docs/planning/03-release-plan.md))
 
 ---
 
@@ -81,18 +81,17 @@ This is a [Turborepo](https://turborepo.com) monorepo. Product docs, frontend an
 
 ## Getting started
 
+Needs [Bun](https://bun.sh) 1.4 and Node 24+.
+
 ```bash
-# install dependencies
-pnpm install
-
-# run all apps in dev mode
-pnpm dev
-
-# build everything
-pnpm build
+bun install          # install dependencies
+bun dev              # web on http://localhost:3000, api on http://localhost:3001
+bun run check        # Biome: lint and format check (check:fix to fix)
+bun run check-types  # TypeScript in every package
+bun run test         # tests
 ```
 
-> Replace `pnpm` with the package manager you chose when creating the repo.
+> The database, Redis and `.env` set-up are added with FND-02 (#55).
 
 ---
 
@@ -110,6 +109,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for commit, branch, issue and pull reques
 | M1 · Analysis | Processes, business rules, BRD, SRS | ✅ Done |
 | M2 · UX | Journeys, wireframes, prototype | ✅ Done |
 | M3 · Design | Technical design, ADRs | ✅ Done |
-| M4 · Backlog Ready | Stories, MVP slice, release plan | 🟡 In progress |
-| R1 · MVP | Scheduling release: increments I1 … I7 ([Release Plan](docs/planning/03-release-plan.md#3-increments)), forecast 2027-04-25 | ⏳ |
+| M4 · Backlog Ready | Stories, MVP slice, release plan | ✅ Done |
+| R1 · MVP | Scheduling release: increments I1 … I7 ([Release Plan](docs/planning/03-release-plan.md#3-increments)), forecast 2027-04-25 | 🟡 In progress |
 | R2 | Payments and reports, forecast 2027-06-06 (6 months, BRD C-02) | ⏳ |
