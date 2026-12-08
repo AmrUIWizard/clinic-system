@@ -42,7 +42,7 @@ Documents are added phase by phase. ✅ = baselined · 📝 = draft / working do
 | 0 · Discovery | [Stakeholder Register](docs/product/discovery/02-stakeholder-register.md) | BA | ✅ v1.2 |
 | 0 · Discovery | [Elicitation Plan & Interview Guides](docs/product/discovery/03-elicitation-plan.md) | BA | 📝 Completed |
 | 0 · Discovery | [Interview Notes](docs/product/discovery/notes/README.md) | BA | 📝 Completed |
-| 0 · Planning | Milestones & Timeline | BA / PM | ⏳ |
+| 0 · Planning | [Milestones & Timeline](docs/planning/03-release-plan.md#3-increments) | BA / PM | 📝 v1.0 for review |
 | 1 · Analysis | [AS-IS](docs/product/analysis/01-as-is-processes.md) / [TO-BE](docs/product/analysis/02-to-be-processes.md) Process Models | BA | ✅ v1.0 (TO-BE v1.1) |
 | 1 · Analysis | [Business Rules Catalog](docs/product/analysis/03-business-rules-catalog.md) | BA | ✅ v1.7 |
 | 1 · Analysis | [Business Requirements Document (BRD)](docs/product/analysis/04-business-requirements.md) | BA | ✅ v1.2 |
@@ -50,8 +50,8 @@ Documents are added phase by phase. ✅ = baselined · 📝 = draft / working do
 | 2 · UX | [User Journeys](docs/product/ux/01-user-journeys.md) & [Wireframes](docs/product/ux/02-wireframes.md) · [▶ clickable](https://amruiwizard.github.io/clinic-system/docs/product/ux/prototype/) · [Usability Check](docs/product/ux/03-usability-check.md) | Designer | ✅ v1.0 (User Journeys v1.1, Wireframes v1.5) |
 | 3 · Design | [Technical Design Doc](docs/architecture/01-technical-design.md) | Tech Lead | ✅ v1.1 |
 | 3 · Design | [Architecture Decision Records](docs/adr/README.md) | Engineers | ✅ 01 – 14 |
-| 4 · Backlog | [Epics & User Stories](docs/product/backlog/01-epics-and-stories.md) | BA / PO | 📝 v1.0 for review |
-| 4 · Backlog | MVP Slice, Definition of Ready / Done, Release Plan | BA / PO | ⏳ |
+| 4 · Backlog | [Epics & User Stories](docs/product/backlog/01-epics-and-stories.md) | BA / PO | ✅ v1.1 |
+| 4 · Backlog | [Story Map & MVP](docs/planning/01-story-map-and-mvp.md) · [Definition of Ready / Done](docs/planning/02-definition-of-ready-and-done.md) · [Release Plan](docs/planning/03-release-plan.md) | PO / Team lead | 📝 v1.0 for review |
 
 ---
 
@@ -111,4 +111,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for commit, branch, issue and pull reques
 | M2 · UX | Journeys, wireframes, prototype | ✅ Done |
 | M3 · Design | Technical design, ADRs | ✅ Done |
 | M4 · Backlog Ready | Stories, MVP slice, release plan | 🟡 In progress |
-| R1 · MVP | Scheduling release | ⏳ |
+| R1 · MVP | Scheduling release: increments I1 … I7 ([Release Plan](docs/planning/03-release-plan.md#3-increments)), forecast 2027-04-25 | ⏳ |
+| R2 | Payments and reports, forecast 2027-06-06 (6 months, BRD C-02) | ⏳ |

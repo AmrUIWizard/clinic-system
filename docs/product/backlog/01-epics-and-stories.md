@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Phase** | 4 · Backlog |
-| **Version** | 1.0 (For review) |
+| **Version** | 1.1 (Approved) |
 | **Author** | Business Analyst / Product Owner |
 | **Related issue** | #11 |
 | **Based on** | [SRS](../analysis/05-software-requirements.md) v1.5 · [Business Rules](../analysis/03-business-rules-catalog.md) v1.6 · [Wireframes](../ux/02-wireframes.md) v1.5 · [User Journeys](../ux/01-user-journeys.md) v1.1 · [Usability Check](../ux/03-usability-check.md) v1.0 · [Technical Design](../../architecture/01-technical-design.md) v1.0 · [ADRs](../../adr/README.md) 01 – 13 |
@@ -43,9 +43,9 @@
 | [E10 Reports](epics/E10-reports.md) | RPT | Daily, visits, revenue per doctor, balances, insured visits, my earnings, dashboard money | R2 (rough) | 7 | |
 | **Total** | | | | **103** (83 R1 · 20 R2) | |
 
-**Walking skeleton** (end of the first sprint): FND-01 … 07 + ACC-01 + ACC-03 — sign in, choose a branch, see the empty home screen for the role, in Arabic and English, deployed from `main` with CI green.
+**Walking skeleton** (first increment, I1): sign in, choose a branch, see the empty home screen for the role, in Arabic and English, deployed from `main` with CI green.
 
-**Suggested order** (sprints and sizes are set in #12): E01 → E02 → E03 with E04 (they depend on each other: free times need schedules, the call list needs reschedule) → E05 → E06 → E07 → E08.
+**Order, sizes and increments:** [Story Map and MVP](../../planning/01-story-map-and-mvp.md) and [Release Plan](../../planning/03-release-plan.md).
 
 ## 3. Where the NFRs go
 
@@ -166,4 +166,5 @@ Decisions made while writing the stories (E02 D1 – D4, E03 D5, D6), a consent-
 |---|---|---|---|---|
 | 0.1 | 2026-12-08 | Draft: structure, epic list, E01 and E02 stories, NFR placement, open questions | #11 | — |
 | 0.2 | 2026-12-08 | Story tables moved into each epic file with links; D1 – D4 decided (E02); FND-14 docs site; E03 stories | #11 | — |
-| 1.0 | 2026-12-08 | E04 – E10 written; D5, D6 decided; full traceability; changes to baselined documents raised as #51 | #11 | — |
+| 1.0 | 2026-12-08 | E04 – E10 written; D5, D6 decided; full traceability; changes to baselined documents raised as #51 | #11 | Clinic owner |
+| 1.1 | 2026-12-08 | Walking skeleton is the first increment (I1), not the first sprint; order and sizes moved to the planning documents | #12 | — |
