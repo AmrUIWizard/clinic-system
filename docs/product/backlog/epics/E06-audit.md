@@ -14,16 +14,18 @@
 <!-- stories:start -->
 ## Stories
 
+Epic issue: [#144](https://github.com/AmrUIWizard/clinic-system/issues/144)
+
 | ID | Story | Depends on | Issue |
 |---|---|---|---|
-| [AUD-01](#aud-01-audit-trail-with-filters) | Audit trail with filters | FND-09 | |
-| [AUD-02](#aud-02-export-the-audit-trail) | Export the audit trail | AUD-01, FND-13 | |
-| [AUD-03](#aud-03-activity-tab-on-a-profile) | Activity tab on a profile | AUD-01, ACC-15 | |
-| [AUD-04](#aud-04-export-a-patients-data-on-request) | Export a patient's data on request | BKG-03, FND-13 | |
-| [AUD-05](#aud-05-correct-a-patients-data-on-request) | Correct a patient's data on request | BKG-03 | |
-| [AUD-06](#aud-06-anonymize-a-patient-on-request) | Anonymize a patient on request | BKG-03 | |
-| [AUD-07](#aud-07-monthly-anonymization-after-10-years) | Monthly anonymization after 10 years | AUD-06 | |
-| [AUD-08](#aud-08-record-who-viewed-patient-lists) | Record who viewed patient lists | FND-09, BKG-01 | |
+| [AUD-01](#aud-01-audit-trail-with-filters) | Audit trail with filters | FND-09 | [#123](https://github.com/AmrUIWizard/clinic-system/issues/123) |
+| [AUD-02](#aud-02-export-the-audit-trail) | Export the audit trail | AUD-01, FND-13 | [#124](https://github.com/AmrUIWizard/clinic-system/issues/124) |
+| [AUD-03](#aud-03-activity-tab-on-a-profile) | Activity tab on a profile | AUD-01, ACC-15 | [#125](https://github.com/AmrUIWizard/clinic-system/issues/125) |
+| [AUD-04](#aud-04-export-a-patients-data-on-request) | Export a patient's data on request | BKG-03, FND-13 | [#126](https://github.com/AmrUIWizard/clinic-system/issues/126) |
+| [AUD-05](#aud-05-correct-a-patients-data-on-request) | Correct a patient's data on request | BKG-03 | [#127](https://github.com/AmrUIWizard/clinic-system/issues/127) |
+| [AUD-06](#aud-06-anonymize-a-patient-on-request) | Anonymize a patient on request | BKG-03 | [#128](https://github.com/AmrUIWizard/clinic-system/issues/128) |
+| [AUD-07](#aud-07-monthly-anonymization-after-10-years) | Monthly anonymization after 10 years | AUD-06 | [#129](https://github.com/AmrUIWizard/clinic-system/issues/129) |
+| [AUD-08](#aud-08-record-who-viewed-patient-lists) | Record who viewed patient lists | FND-09, BKG-01 | [#130](https://github.com/AmrUIWizard/clinic-system/issues/130) |
 <!-- stories:end -->
 
 ---

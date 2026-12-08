@@ -14,11 +14,13 @@
 <!-- stories:start -->
 ## Stories
 
+Epic issue: [#145](https://github.com/AmrUIWizard/clinic-system/issues/145)
+
 | ID | Story | Depends on | Issue |
 |---|---|---|---|
-| [DSH-01](#dsh-01-dashboard-figures-for-all-branches) | Dashboard figures for all branches | ATT-13, ORG-05 | |
-| [DSH-02](#dsh-02-choose-the-period-and-the-view) | Choose the period and the view | DSH-01 | |
-| [DSH-03](#dsh-03-open-the-details-behind-a-figure) | Open the details behind a figure | DSH-02 | |
+| [DSH-01](#dsh-01-dashboard-figures-for-all-branches) | Dashboard figures for all branches | ATT-13, ORG-05 | [#131](https://github.com/AmrUIWizard/clinic-system/issues/131) |
+| [DSH-02](#dsh-02-choose-the-period-and-the-view) | Choose the period and the view | DSH-01 | [#132](https://github.com/AmrUIWizard/clinic-system/issues/132) |
+| [DSH-03](#dsh-03-open-the-details-behind-a-figure) | Open the details behind a figure | DSH-02 | [#133](https://github.com/AmrUIWizard/clinic-system/issues/133) |
 <!-- stories:end -->
 
 ---

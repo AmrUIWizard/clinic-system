@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Phase** | 4 · Backlog |
-| **Version** | 1.0 (For review) |
+| **Version** | 1.0 (Approved) |
 | **Author** | Team lead |
 | **Related issue** | #12 |
 | **Based on** | [User story template](../../.github/ISSUE_TEMPLATE/05-user-story.yml) · [Technical Design](../architecture/01-technical-design.md) v1.1 §7.5, §7.6 · [ADR 13](../adr/13-ci-and-pre-push-checks.md) |
@@ -51,4 +51,4 @@
 
 | Version | Date | Change | Issue | Approved by |
 |---|---|---|---|---|
-| 1.0 | 2026-12-08 | Definition of Ready, Definition of Done, done for an increment and a release | #12 | — |
+| 1.0 | 2026-12-08 | Definition of Ready, Definition of Done, done for an increment and a release | #12 | Clinic owner |

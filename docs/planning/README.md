@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Milestone** | M4 · Backlog Ready |
-| **Input** | [Epics and User Stories](../product/backlog/01-epics-and-stories.md) v1.0 · [BRD](../product/analysis/04-business-requirements.md) v1.2 §8 – 10 · MVP decision #16 |
+| **Input** | [Epics and User Stories](../product/backlog/01-epics-and-stories.md) v1.1 · [BRD](../product/analysis/04-business-requirements.md) v1.2 §8 – 10 · MVP decision #16 |
 | **Output** | What is in the MVP, when a story is ready and done, and when each part ships |
 | **Exit criterion** | Enough Ready stories for the first 2 sprints |
 

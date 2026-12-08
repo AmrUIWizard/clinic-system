@@ -14,20 +14,22 @@
 <!-- stories:start -->
 ## Stories
 
+Epic issue: [#141](https://github.com/AmrUIWizard/clinic-system/issues/141)
+
 | ID | Story | Depends on | Issue |
 |---|---|---|---|
-| [ORG-01](#org-01-branch-list-and-create-a-branch-with-its-first-receptionist-admin) | Branch list and create a branch with its first Receptionist Admin | ACC-06, ACC-08 | |
-| [ORG-02](#org-02-edit-a-branch) | Edit a branch | ORG-01 | |
-| [ORG-03](#org-03-deactivate-or-reactivate-a-branch) | Deactivate or reactivate a branch | ORG-01, ORG-10, FND-10 | |
-| [ORG-04](#org-04-fields-and-visit-types) | Fields and visit types | FND-03, FND-08 | |
-| [ORG-05](#org-05-set-a-doctors-weekly-schedule) | Set a doctor's weekly schedule | ORG-04, ACC-06 | |
-| [ORG-06](#org-06-schedule-change-that-affects-booked-appointments) | Schedule change that affects booked appointments | ORG-05 | |
-| [ORG-07](#org-07-reduced-hours-for-one-week) | Reduced hours for one week | ORG-05, ORG-06 | |
-| [ORG-08](#org-08-record-that-a-doctor-is-late-or-absent-or-leaves-early) | Record that a doctor is late or absent or leaves early | ORG-05, FND-10 | |
-| [ORG-09](#org-09-record-planned-leave) | Record planned leave | ORG-08 | |
-| [ORG-10](#org-10-work-through-the-call-list) | Work through the call list | ORG-06, ORG-08, BKG-09, BKG-10, FND-10 | |
-| [ORG-11](#org-11-suggest-a-free-doctor-or-the-earliest-free-times) | Suggest a free doctor or the earliest free times | ORG-10, BKG-04 | |
-| [ORG-12](#org-12-doctor-leaves-with-future-appointments) | Doctor leaves with future appointments | ACC-10, ACC-12, ORG-10 | |
+| [ORG-01](#org-01-branch-list-and-create-a-branch-with-its-first-receptionist-admin) | Branch list and create a branch with its first Receptionist Admin | ACC-06, ACC-08 | [#83](https://github.com/AmrUIWizard/clinic-system/issues/83) |
+| [ORG-02](#org-02-edit-a-branch) | Edit a branch | ORG-01 | [#84](https://github.com/AmrUIWizard/clinic-system/issues/84) |
+| [ORG-03](#org-03-deactivate-or-reactivate-a-branch) | Deactivate or reactivate a branch | ORG-01, ORG-10, FND-10 | [#85](https://github.com/AmrUIWizard/clinic-system/issues/85) |
+| [ORG-04](#org-04-fields-and-visit-types) | Fields and visit types | FND-03, FND-08 | [#86](https://github.com/AmrUIWizard/clinic-system/issues/86) |
+| [ORG-05](#org-05-set-a-doctors-weekly-schedule) | Set a doctor's weekly schedule | ORG-04, ACC-06 | [#87](https://github.com/AmrUIWizard/clinic-system/issues/87) |
+| [ORG-06](#org-06-schedule-change-that-affects-booked-appointments) | Schedule change that affects booked appointments | ORG-05 | [#88](https://github.com/AmrUIWizard/clinic-system/issues/88) |
+| [ORG-07](#org-07-reduced-hours-for-one-week) | Reduced hours for one week | ORG-05, ORG-06 | [#89](https://github.com/AmrUIWizard/clinic-system/issues/89) |
+| [ORG-08](#org-08-record-that-a-doctor-is-late-or-absent-or-leaves-early) | Record that a doctor is late or absent or leaves early | ORG-05, FND-10 | [#90](https://github.com/AmrUIWizard/clinic-system/issues/90) |
+| [ORG-09](#org-09-record-planned-leave) | Record planned leave | ORG-08 | [#91](https://github.com/AmrUIWizard/clinic-system/issues/91) |
+| [ORG-10](#org-10-work-through-the-call-list) | Work through the call list | ORG-06, ORG-08, BKG-09, BKG-10, FND-10 | [#92](https://github.com/AmrUIWizard/clinic-system/issues/92) |
+| [ORG-11](#org-11-suggest-a-free-doctor-or-the-earliest-free-times) | Suggest a free doctor or the earliest free times | ORG-10, BKG-04 | [#93](https://github.com/AmrUIWizard/clinic-system/issues/93) |
+| [ORG-12](#org-12-doctor-leaves-with-future-appointments) | Doctor leaves with future appointments | ACC-10, ACC-12, ORG-10 | [#94](https://github.com/AmrUIWizard/clinic-system/issues/94) |
 <!-- stories:end -->
 
 ---

@@ -14,21 +14,23 @@
 <!-- stories:start -->
 ## Stories
 
+Epic issue: [#147](https://github.com/AmrUIWizard/clinic-system/issues/147) · stories are opened at the start of R2
+
 | ID | Story | Depends on | Issue |
 |---|---|---|---|
-| [PAY-01](#pay-01-price-list-per-branch) | Price list per branch | — | |
-| [PAY-02](#pay-02-price-kept-with-the-appointment) | Price kept with the appointment | — | |
-| [PAY-03](#pay-03-visit-fee-at-check-in) | Visit fee at check-in | — | |
-| [PAY-04](#pay-04-extras-and-split-payment) | Extras and split payment | — | |
-| [PAY-05](#pay-05-outstanding-balances) | Outstanding balances | — | |
-| [PAY-06](#pay-06-refund-or-correct-a-payment) | Refund or correct a payment | — | |
-| [PAY-07](#pay-07-receipts-on-a4) | Receipts on A4 | — | |
-| [PAY-08](#pay-08-daily-cash-reconciliation) | Daily cash reconciliation | — | |
-| [PAY-09](#pay-09-unpaid-balance-after-one-year) | Unpaid balance after one year | — | |
-| [PAY-10](#pay-10-apology-discount-for-moved-appointments) | Apology discount for moved appointments | — | |
-| [PAY-11](#pay-11-doctors-share-percentage) | Doctors share percentage | — | |
-| [PAY-12](#pay-12-insurance-companies-and-coverage) | Insurance companies and coverage | — | |
-| [PAY-13](#pay-13-enter-the-price-list-before-r2-goes-live) | Enter the price list before R2 goes live | — | |
+| [PAY-01](#pay-01-price-list-per-branch) | Price list per branch | — |  |
+| [PAY-02](#pay-02-price-kept-with-the-appointment) | Price kept with the appointment | — |  |
+| [PAY-03](#pay-03-visit-fee-at-check-in) | Visit fee at check-in | — |  |
+| [PAY-04](#pay-04-extras-and-split-payment) | Extras and split payment | — |  |
+| [PAY-05](#pay-05-outstanding-balances) | Outstanding balances | — |  |
+| [PAY-06](#pay-06-refund-or-correct-a-payment) | Refund or correct a payment | — |  |
+| [PAY-07](#pay-07-receipts-on-a4) | Receipts on A4 | — |  |
+| [PAY-08](#pay-08-daily-cash-reconciliation) | Daily cash reconciliation | — |  |
+| [PAY-09](#pay-09-unpaid-balance-after-one-year) | Unpaid balance after one year | — |  |
+| [PAY-10](#pay-10-apology-discount-for-moved-appointments) | Apology discount for moved appointments | — |  |
+| [PAY-11](#pay-11-doctors-share-percentage) | Doctors share percentage | — |  |
+| [PAY-12](#pay-12-insurance-companies-and-coverage) | Insurance companies and coverage | — |  |
+| [PAY-13](#pay-13-enter-the-price-list-before-r2-goes-live) | Enter the price list before R2 goes live | — |  |
 <!-- stories:end -->
 
 ---

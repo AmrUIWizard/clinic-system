@@ -12,22 +12,24 @@
 <!-- stories:start -->
 ## Stories
 
+Epic issue: [#139](https://github.com/AmrUIWizard/clinic-system/issues/139)
+
 | ID | Story | Depends on | Issue |
 |---|---|---|---|
-| [FND-01](#fnd-01-monorepo-with-the-web-and-api-apps-the-sdk-package-and-biome) | Monorepo with the web and api apps the sdk package and Biome | — | |
-| [FND-02](#fnd-02-local-environment-with-docker-compose-and-a-health-check) | Local environment with Docker Compose and a health check | FND-01 | |
-| [FND-03](#fnd-03-database-migrations-database-roles-and-dev-seed) | Database migrations database roles and dev seed | FND-02 | |
-| [FND-04](#fnd-04-pre-push-checks-and-required-ci-checks) | Pre-push checks and required CI checks | FND-01, 03 | |
-| [FND-05](#fnd-05-api-contract-from-zod-to-openapi-to-a-generated-client) | API contract from Zod to OpenAPI to a generated client | FND-01 | |
-| [FND-06](#fnd-06-test-production-and-previews-on-vercel-neon-and-upstash) | Test production and previews on Vercel Neon and Upstash | FND-03, 05 | |
-| [FND-07](#fnd-07-web-app-frame-in-arabic-and-english-with-right-to-left-layout) | Web app frame in Arabic and English with right-to-left layout | FND-01 | |
-| [FND-08](#fnd-08-permission-table-branch-scope-and-rate-limits) | Permission table branch scope and rate limits | FND-03, 05 | |
-| [FND-09](#fnd-09-audit-helper-and-append-only-audit-table) | Audit helper and append-only audit table | FND-03 | |
-| [FND-10](#fnd-10-real-time-updates-over-websocket-and-redis) | Real-time updates over WebSocket and Redis | FND-08, ACC-01 | |
-| [FND-11](#fnd-11-error-tracking-logs-and-uptime-with-sentry) | Error tracking logs and uptime with Sentry | FND-06 | |
-| [FND-12](#fnd-12-mailer-for-account-emails) | Mailer for account emails | FND-02 | |
-| [FND-13](#fnd-13-server-side-pdf-and-excel-export-helper) | Server-side PDF and Excel export helper | FND-05, 09 | |
-| [FND-14](#fnd-14-docs-site-for-reading-the-project-documents) | Docs site for reading the project documents | FND-01, 04 | |
+| [FND-01](#fnd-01-monorepo-with-the-web-and-api-apps-the-sdk-package-and-biome) | Monorepo with the web and api apps the sdk package and Biome | — | [#54](https://github.com/AmrUIWizard/clinic-system/issues/54) |
+| [FND-02](#fnd-02-local-environment-with-docker-compose-and-a-health-check) | Local environment with Docker Compose and a health check | FND-01 | [#55](https://github.com/AmrUIWizard/clinic-system/issues/55) |
+| [FND-03](#fnd-03-database-migrations-database-roles-and-dev-seed) | Database migrations database roles and dev seed | FND-02 | [#56](https://github.com/AmrUIWizard/clinic-system/issues/56) |
+| [FND-04](#fnd-04-pre-push-checks-and-required-ci-checks) | Pre-push checks and required CI checks | FND-01, 03 | [#57](https://github.com/AmrUIWizard/clinic-system/issues/57) |
+| [FND-05](#fnd-05-api-contract-from-zod-to-openapi-to-a-generated-client) | API contract from Zod to OpenAPI to a generated client | FND-01 | [#58](https://github.com/AmrUIWizard/clinic-system/issues/58) |
+| [FND-06](#fnd-06-test-production-and-previews-on-vercel-neon-and-upstash) | Test production and previews on Vercel Neon and Upstash | FND-03, 05 | [#59](https://github.com/AmrUIWizard/clinic-system/issues/59) |
+| [FND-07](#fnd-07-web-app-frame-in-arabic-and-english-with-right-to-left-layout) | Web app frame in Arabic and English with right-to-left layout | FND-01 | [#60](https://github.com/AmrUIWizard/clinic-system/issues/60) |
+| [FND-08](#fnd-08-permission-table-branch-scope-and-rate-limits) | Permission table branch scope and rate limits | FND-03, 05 | [#61](https://github.com/AmrUIWizard/clinic-system/issues/61) |
+| [FND-09](#fnd-09-audit-helper-and-append-only-audit-table) | Audit helper and append-only audit table | FND-03 | [#62](https://github.com/AmrUIWizard/clinic-system/issues/62) |
+| [FND-10](#fnd-10-real-time-updates-over-websocket-and-redis) | Real-time updates over WebSocket and Redis | FND-08, ACC-01 | [#63](https://github.com/AmrUIWizard/clinic-system/issues/63) |
+| [FND-11](#fnd-11-error-tracking-logs-and-uptime-with-sentry) | Error tracking logs and uptime with Sentry | FND-06 | [#64](https://github.com/AmrUIWizard/clinic-system/issues/64) |
+| [FND-12](#fnd-12-mailer-for-account-emails) | Mailer for account emails | FND-02 | [#65](https://github.com/AmrUIWizard/clinic-system/issues/65) |
+| [FND-13](#fnd-13-server-side-pdf-and-excel-export-helper) | Server-side PDF and Excel export helper | FND-05, 09 | [#66](https://github.com/AmrUIWizard/clinic-system/issues/66) |
+| [FND-14](#fnd-14-docs-site-for-reading-the-project-documents) | Docs site for reading the project documents | FND-01, 04 | [#67](https://github.com/AmrUIWizard/clinic-system/issues/67) |
 <!-- stories:end -->
 
 ---

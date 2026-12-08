@@ -14,20 +14,22 @@
 <!-- stories:start -->
 ## Stories
 
+Epic issue: [#142](https://github.com/AmrUIWizard/clinic-system/issues/142)
+
 | ID | Story | Depends on | Issue |
 |---|---|---|---|
-| [BKG-01](#bkg-01-find-a-patient-by-phone-or-name) | Find a patient by phone or name | ACC-03 | |
-| [BKG-02](#bkg-02-add-a-new-patient-with-verbal-consent) | Add a new patient with verbal consent | BKG-01 | |
-| [BKG-03](#bkg-03-patient-profile) | Patient profile | BKG-01, BKG-08 | |
-| [BKG-04](#bkg-04-free-times-for-a-doctor-or-a-field) | Free times for a doctor or a field | ORG-04, ORG-05, ORG-08 | |
-| [BKG-05](#bkg-05-book-an-appointment) | Book an appointment | BKG-02, BKG-04, FND-09 | |
-| [BKG-06](#bkg-06-walk-in-sees-today-first) | Walk-in sees today first | BKG-05 | |
-| [BKG-07](#bkg-07-longer-procedure) | Longer procedure | BKG-05 | |
-| [BKG-08](#bkg-08-appointment-details-and-the-status-rules) | Appointment details and the status rules | BKG-05 | |
-| [BKG-09](#bkg-09-reschedule-an-appointment) | Reschedule an appointment | BKG-08 | |
-| [BKG-10](#bkg-10-move-to-another-doctor-of-the-same-field) | Move to another doctor of the same field | BKG-09 | |
-| [BKG-11](#bkg-11-cancel-an-appointment) | Cancel an appointment | BKG-08 | |
-| [BKG-12](#bkg-12-changes-appear-on-every-screen-within-5-seconds) | Changes appear on every screen within 5 seconds | BKG-05, FND-10 | |
+| [BKG-01](#bkg-01-find-a-patient-by-phone-or-name) | Find a patient by phone or name | ACC-03 | [#97](https://github.com/AmrUIWizard/clinic-system/issues/97) |
+| [BKG-02](#bkg-02-add-a-new-patient-with-verbal-consent) | Add a new patient with verbal consent | BKG-01 | [#98](https://github.com/AmrUIWizard/clinic-system/issues/98) |
+| [BKG-03](#bkg-03-patient-profile) | Patient profile | BKG-01, BKG-08 | [#99](https://github.com/AmrUIWizard/clinic-system/issues/99) |
+| [BKG-04](#bkg-04-free-times-for-a-doctor-or-a-field) | Free times for a doctor or a field | ORG-04, ORG-05, ORG-08 | [#100](https://github.com/AmrUIWizard/clinic-system/issues/100) |
+| [BKG-05](#bkg-05-book-an-appointment) | Book an appointment | BKG-02, BKG-04, FND-09 | [#101](https://github.com/AmrUIWizard/clinic-system/issues/101) |
+| [BKG-06](#bkg-06-walk-in-sees-today-first) | Walk-in sees today first | BKG-05 | [#102](https://github.com/AmrUIWizard/clinic-system/issues/102) |
+| [BKG-07](#bkg-07-longer-procedure) | Longer procedure | BKG-05 | [#103](https://github.com/AmrUIWizard/clinic-system/issues/103) |
+| [BKG-08](#bkg-08-appointment-details-and-the-status-rules) | Appointment details and the status rules | BKG-05 | [#104](https://github.com/AmrUIWizard/clinic-system/issues/104) |
+| [BKG-09](#bkg-09-reschedule-an-appointment) | Reschedule an appointment | BKG-08 | [#105](https://github.com/AmrUIWizard/clinic-system/issues/105) |
+| [BKG-10](#bkg-10-move-to-another-doctor-of-the-same-field) | Move to another doctor of the same field | BKG-09 | [#106](https://github.com/AmrUIWizard/clinic-system/issues/106) |
+| [BKG-11](#bkg-11-cancel-an-appointment) | Cancel an appointment | BKG-08 | [#107](https://github.com/AmrUIWizard/clinic-system/issues/107) |
+| [BKG-12](#bkg-12-changes-appear-on-every-screen-within-5-seconds) | Changes appear on every screen within 5 seconds | BKG-05, FND-10 | [#108](https://github.com/AmrUIWizard/clinic-system/issues/108) |
 <!-- stories:end -->
 
 ---
