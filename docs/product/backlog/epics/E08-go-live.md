@@ -14,13 +14,15 @@
 <!-- stories:start -->
 ## Stories
 
+Epic issue: [#146](https://github.com/AmrUIWizard/clinic-system/issues/146)
+
 | ID | Story | Depends on | Issue |
 |---|---|---|---|
-| [GOL-01](#gol-01-production-seed-and-first-setup) | Production seed and first setup | FND-03, ORG-01 | |
-| [GOL-02](#gol-02-enter-future-paper-appointments-before-go-live) | Enter future paper appointments before go-live | BKG-05 | |
-| [GOL-03](#gol-03-paper-fallback-list-each-morning) | Paper fallback list each morning | BKG-05 | |
-| [GOL-04](#gol-04-production-hosting) | Production hosting | a production-hosting ADR (not written yet) | |
-| [GOL-05](#gol-05-load-test-before-release) | Load test before release | BKG-05, DSH-01 | |
+| [GOL-01](#gol-01-production-seed-and-first-setup) | Production seed and first setup | FND-03, ORG-01 | [#134](https://github.com/AmrUIWizard/clinic-system/issues/134) |
+| [GOL-02](#gol-02-enter-future-paper-appointments-before-go-live) | Enter future paper appointments before go-live | BKG-05 | [#135](https://github.com/AmrUIWizard/clinic-system/issues/135) |
+| [GOL-03](#gol-03-paper-fallback-list-each-morning) | Paper fallback list each morning | BKG-05 | [#136](https://github.com/AmrUIWizard/clinic-system/issues/136) |
+| [GOL-04](#gol-04-production-hosting) | Production hosting | a production-hosting ADR (not written yet) | [#137](https://github.com/AmrUIWizard/clinic-system/issues/137) |
+| [GOL-05](#gol-05-load-test-before-release) | Load test before release | BKG-05, DSH-01 | [#138](https://github.com/AmrUIWizard/clinic-system/issues/138) |
 <!-- stories:end -->
 
 ---

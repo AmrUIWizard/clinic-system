@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Phase** | 4 · Backlog |
-| **Version** | 1.0 (For review) |
+| **Version** | 1.0 (Approved) |
 | **Author** | Product Owner / Team lead |
 | **Related issue** | #12 |
 | **Based on** | [Epics and User Stories](../product/backlog/01-epics-and-stories.md) v1.0 · [User Journeys](../product/ux/01-user-journeys.md) v1.1 · MVP decision #16 |
@@ -62,4 +62,4 @@ Columns follow the work in the clinic (the journeys); rows are slices. Read acro
 
 | Version | Date | Change | Issue | Approved by |
 |---|---|---|---|---|
-| 1.0 | 2026-12-08 | MVP slice, story map, sizes of R1 stories, rough R2 sizes | #12 | — |
+| 1.0 | 2026-12-08 | MVP slice, story map, sizes of R1 stories, rough R2 sizes | #12 | Clinic owner |

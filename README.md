@@ -42,7 +42,7 @@ Documents are added phase by phase. ✅ = baselined · 📝 = draft / working do
 | 0 · Discovery | [Stakeholder Register](docs/product/discovery/02-stakeholder-register.md) | BA | ✅ v1.2 |
 | 0 · Discovery | [Elicitation Plan & Interview Guides](docs/product/discovery/03-elicitation-plan.md) | BA | 📝 Completed |
 | 0 · Discovery | [Interview Notes](docs/product/discovery/notes/README.md) | BA | 📝 Completed |
-| 0 · Planning | [Milestones & Timeline](docs/planning/03-release-plan.md#3-increments) | BA / PM | 📝 v1.0 for review |
+| 0 · Planning | [Milestones & Timeline](docs/planning/03-release-plan.md#3-increments) | BA / PM | ✅ v1.1 |
 | 1 · Analysis | [AS-IS](docs/product/analysis/01-as-is-processes.md) / [TO-BE](docs/product/analysis/02-to-be-processes.md) Process Models | BA | ✅ v1.0 (TO-BE v1.1) |
 | 1 · Analysis | [Business Rules Catalog](docs/product/analysis/03-business-rules-catalog.md) | BA | ✅ v1.7 |
 | 1 · Analysis | [Business Requirements Document (BRD)](docs/product/analysis/04-business-requirements.md) | BA | ✅ v1.2 |
@@ -51,7 +51,7 @@ Documents are added phase by phase. ✅ = baselined · 📝 = draft / working do
 | 3 · Design | [Technical Design Doc](docs/architecture/01-technical-design.md) | Tech Lead | ✅ v1.1 |
 | 3 · Design | [Architecture Decision Records](docs/adr/README.md) | Engineers | ✅ 01 – 14 |
 | 4 · Backlog | [Epics & User Stories](docs/product/backlog/01-epics-and-stories.md) | BA / PO | ✅ v1.1 |
-| 4 · Backlog | [Story Map & MVP](docs/planning/01-story-map-and-mvp.md) · [Definition of Ready / Done](docs/planning/02-definition-of-ready-and-done.md) · [Release Plan](docs/planning/03-release-plan.md) | PO / Team lead | 📝 v1.0 for review |
+| 4 · Backlog | [Story Map & MVP](docs/planning/01-story-map-and-mvp.md) · [Definition of Ready / Done](docs/planning/02-definition-of-ready-and-done.md) · [Release Plan](docs/planning/03-release-plan.md) | PO / Team lead | ✅ v1.0 – 1.1 |
 
 ---
 

@@ -14,23 +14,25 @@
 <!-- stories:start -->
 ## Stories
 
+Epic issue: [#140](https://github.com/AmrUIWizard/clinic-system/issues/140)
+
 | ID | Story | Depends on | Issue |
 |---|---|---|---|
-| [ACC-01](#acc-01-sign-in-with-email-and-password) | Sign in with email and password | FND-03, 05, 07, 08 | |
-| [ACC-02](#acc-02-session-expiry-and-sign-out) | Session expiry and sign-out | ACC-01 | |
-| [ACC-03](#acc-03-choose-and-switch-branch) | Choose and switch branch | ACC-01 | |
-| [ACC-04](#acc-04-choose-the-language-and-keep-it) | Choose the language and keep it | ACC-01 | |
-| [ACC-05](#acc-05-reset-a-forgotten-password) | Reset a forgotten password | ACC-01, FND-12 | |
-| [ACC-06](#acc-06-branch-staff-list-and-add-a-new-person) | Branch staff list and add a new person | ACC-03, FND-09, 12 | |
-| [ACC-07](#acc-07-set-the-first-password-from-the-emailed-link) | Set the first password from the emailed link | ACC-06 | |
-| [ACC-08](#acc-08-add-an-existing-staff-member-to-the-branch) | Add an existing staff member to the branch | ACC-06 | |
-| [ACC-09](#acc-09-change-a-persons-role-in-the-branch) | Change a person's role in the branch | ACC-06 | |
-| [ACC-10](#acc-10-deactivate-or-reactivate-a-person-in-the-branch) | Deactivate or reactivate a person in the branch | ACC-06, FND-10 | |
-| [ACC-11](#acc-11-replace-the-last-receptionist-admin) | Replace the last Receptionist Admin | ACC-09, 10 | |
-| [ACC-12](#acc-12-deactivate-or-reactivate-a-whole-account) | Deactivate or reactivate a whole account | ACC-10 | |
-| [ACC-13](#acc-13-owners-staff-list-of-all-branches) | Owner's staff list of all branches | ACC-06 | |
-| [ACC-14](#acc-14-my-profile-and-password-change) | My profile and password change | ACC-01 | |
-| [ACC-15](#acc-15-staff-profile-and-email-change) | Staff profile and email change | ACC-13, 14 | |
+| [ACC-01](#acc-01-sign-in-with-email-and-password) | Sign in with email and password | FND-03, 05, 07, 08 | [#68](https://github.com/AmrUIWizard/clinic-system/issues/68) |
+| [ACC-02](#acc-02-session-expiry-and-sign-out) | Session expiry and sign-out | ACC-01 | [#69](https://github.com/AmrUIWizard/clinic-system/issues/69) |
+| [ACC-03](#acc-03-choose-and-switch-branch) | Choose and switch branch | ACC-01 | [#70](https://github.com/AmrUIWizard/clinic-system/issues/70) |
+| [ACC-04](#acc-04-choose-the-language-and-keep-it) | Choose the language and keep it | ACC-01 | [#71](https://github.com/AmrUIWizard/clinic-system/issues/71) |
+| [ACC-05](#acc-05-reset-a-forgotten-password) | Reset a forgotten password | ACC-01, FND-12 | [#72](https://github.com/AmrUIWizard/clinic-system/issues/72) |
+| [ACC-06](#acc-06-branch-staff-list-and-add-a-new-person) | Branch staff list and add a new person | ACC-03, FND-09, 12 | [#73](https://github.com/AmrUIWizard/clinic-system/issues/73) |
+| [ACC-07](#acc-07-set-the-first-password-from-the-emailed-link) | Set the first password from the emailed link | ACC-06 | [#74](https://github.com/AmrUIWizard/clinic-system/issues/74) |
+| [ACC-08](#acc-08-add-an-existing-staff-member-to-the-branch) | Add an existing staff member to the branch | ACC-06 | [#75](https://github.com/AmrUIWizard/clinic-system/issues/75) |
+| [ACC-09](#acc-09-change-a-persons-role-in-the-branch) | Change a person's role in the branch | ACC-06 | [#76](https://github.com/AmrUIWizard/clinic-system/issues/76) |
+| [ACC-10](#acc-10-deactivate-or-reactivate-a-person-in-the-branch) | Deactivate or reactivate a person in the branch | ACC-06, FND-10 | [#77](https://github.com/AmrUIWizard/clinic-system/issues/77) |
+| [ACC-11](#acc-11-replace-the-last-receptionist-admin) | Replace the last Receptionist Admin | ACC-09, 10 | [#78](https://github.com/AmrUIWizard/clinic-system/issues/78) |
+| [ACC-12](#acc-12-deactivate-or-reactivate-a-whole-account) | Deactivate or reactivate a whole account | ACC-10 | [#79](https://github.com/AmrUIWizard/clinic-system/issues/79) |
+| [ACC-13](#acc-13-owners-staff-list-of-all-branches) | Owner's staff list of all branches | ACC-06 | [#80](https://github.com/AmrUIWizard/clinic-system/issues/80) |
+| [ACC-14](#acc-14-my-profile-and-password-change) | My profile and password change | ACC-01 | [#81](https://github.com/AmrUIWizard/clinic-system/issues/81) |
+| [ACC-15](#acc-15-staff-profile-and-email-change) | Staff profile and email change | ACC-13, 14 | [#82](https://github.com/AmrUIWizard/clinic-system/issues/82) |
 <!-- stories:end -->
 
 ---

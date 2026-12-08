@@ -14,22 +14,24 @@
 <!-- stories:start -->
 ## Stories
 
+Epic issue: [#143](https://github.com/AmrUIWizard/clinic-system/issues/143)
+
 | ID | Story | Depends on | Issue |
 |---|---|---|---|
-| [ATT-01](#att-01-today-board-for-reception) | Today board for reception | BKG-08, BKG-12 | |
-| [ATT-02](#att-02-check-a-patient-in) | Check a patient in | BKG-08 | |
-| [ATT-03](#att-03-consent-form-at-the-first-visit) | Consent form at the first visit | ATT-02 | |
-| [ATT-04](#att-04-doctors-day) | Doctor's day | ATT-02 | |
-| [ATT-05](#att-05-mark-a-visit-completed) | Mark a visit completed | ATT-04 | |
-| [ATT-06](#att-06-ready-switch) | Ready switch | ATT-05 | |
-| [ATT-07](#att-07-sound-when-a-doctor-becomes-free) | Sound when a doctor becomes free | ATT-05, ATT-06, FND-10 | |
-| [ATT-08](#att-08-undo-completed) | Undo Completed | ATT-05 | |
-| [ATT-09](#att-09-mark-no-show-provisional-during-the-day) | Mark No-show provisional during the day | ATT-01 | |
-| [ATT-10](#att-10-patient-arrives-very-late-or-after-no-show) | Patient arrives very late or after No-show | ATT-09, BKG-09 | |
-| [ATT-11](#att-11-move-a-waiting-patient-earlier) | Move a waiting patient earlier | ATT-07, ATT-09 | |
-| [ATT-12](#att-12-end-of-day-review) | End-of-day review | ATT-05, ATT-09, ORG-10 | |
-| [ATT-13](#att-13-close-the-day) | Close the day | ATT-12 | |
-| [ATT-14](#att-14-change-a-closed-day) | Change a closed day | ATT-13 | |
+| [ATT-01](#att-01-today-board-for-reception) | Today board for reception | BKG-08, BKG-12 | [#109](https://github.com/AmrUIWizard/clinic-system/issues/109) |
+| [ATT-02](#att-02-check-a-patient-in) | Check a patient in | BKG-08 | [#110](https://github.com/AmrUIWizard/clinic-system/issues/110) |
+| [ATT-03](#att-03-consent-form-at-the-first-visit) | Consent form at the first visit | ATT-02 | [#111](https://github.com/AmrUIWizard/clinic-system/issues/111) |
+| [ATT-04](#att-04-doctors-day) | Doctor's day | ATT-02 | [#112](https://github.com/AmrUIWizard/clinic-system/issues/112) |
+| [ATT-05](#att-05-mark-a-visit-completed) | Mark a visit completed | ATT-04 | [#113](https://github.com/AmrUIWizard/clinic-system/issues/113) |
+| [ATT-06](#att-06-ready-switch) | Ready switch | ATT-05 | [#114](https://github.com/AmrUIWizard/clinic-system/issues/114) |
+| [ATT-07](#att-07-sound-when-a-doctor-becomes-free) | Sound when a doctor becomes free | ATT-05, ATT-06, FND-10 | [#115](https://github.com/AmrUIWizard/clinic-system/issues/115) |
+| [ATT-08](#att-08-undo-completed) | Undo Completed | ATT-05 | [#116](https://github.com/AmrUIWizard/clinic-system/issues/116) |
+| [ATT-09](#att-09-mark-no-show-provisional-during-the-day) | Mark No-show provisional during the day | ATT-01 | [#117](https://github.com/AmrUIWizard/clinic-system/issues/117) |
+| [ATT-10](#att-10-patient-arrives-very-late-or-after-no-show) | Patient arrives very late or after No-show | ATT-09, BKG-09 | [#118](https://github.com/AmrUIWizard/clinic-system/issues/118) |
+| [ATT-11](#att-11-move-a-waiting-patient-earlier) | Move a waiting patient earlier | ATT-07, ATT-09 | [#119](https://github.com/AmrUIWizard/clinic-system/issues/119) |
+| [ATT-12](#att-12-end-of-day-review) | End-of-day review | ATT-05, ATT-09, ORG-10 | [#120](https://github.com/AmrUIWizard/clinic-system/issues/120) |
+| [ATT-13](#att-13-close-the-day) | Close the day | ATT-12 | [#121](https://github.com/AmrUIWizard/clinic-system/issues/121) |
+| [ATT-14](#att-14-change-a-closed-day) | Change a closed day | ATT-13 | [#122](https://github.com/AmrUIWizard/clinic-system/issues/122) |
 <!-- stories:end -->
 
 ---

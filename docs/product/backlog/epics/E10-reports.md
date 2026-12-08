@@ -14,15 +14,17 @@
 <!-- stories:start -->
 ## Stories
 
+Epic issue: [#148](https://github.com/AmrUIWizard/clinic-system/issues/148) · stories are opened at the start of R2
+
 | ID | Story | Depends on | Issue |
 |---|---|---|---|
-| [RPT-01](#rpt-01-daily-report) | Daily report | — | |
-| [RPT-02](#rpt-02-visits-report) | Visits report | — | |
-| [RPT-03](#rpt-03-revenue-per-doctor) | Revenue per doctor | — | |
-| [RPT-04](#rpt-04-outstanding-balances-report) | Outstanding balances report | — | |
-| [RPT-05](#rpt-05-insured-visits-report) | Insured visits report | — | |
-| [RPT-06](#rpt-06-my-earnings-behind-a-pin) | My earnings behind a PIN | — | |
-| [RPT-07](#rpt-07-money-on-the-owner-dashboard) | Money on the owner dashboard | — | |
+| [RPT-01](#rpt-01-daily-report) | Daily report | — |  |
+| [RPT-02](#rpt-02-visits-report) | Visits report | — |  |
+| [RPT-03](#rpt-03-revenue-per-doctor) | Revenue per doctor | — |  |
+| [RPT-04](#rpt-04-outstanding-balances-report) | Outstanding balances report | — |  |
+| [RPT-05](#rpt-05-insured-visits-report) | Insured visits report | — |  |
+| [RPT-06](#rpt-06-my-earnings-behind-a-pin) | My earnings behind a PIN | — |  |
+| [RPT-07](#rpt-07-money-on-the-owner-dashboard) | Money on the owner dashboard | — |  |
 <!-- stories:end -->
 
 ---

@@ -167,4 +167,4 @@ Decisions made while writing the stories (E02 D1 – D4, E03 D5, D6), a consent-
 | 0.1 | 2026-12-08 | Draft: structure, epic list, E01 and E02 stories, NFR placement, open questions | #11 | — |
 | 0.2 | 2026-12-08 | Story tables moved into each epic file with links; D1 – D4 decided (E02); FND-14 docs site; E03 stories | #11 | — |
 | 1.0 | 2026-12-08 | E04 – E10 written; D5, D6 decided; full traceability; changes to baselined documents raised as #51 | #11 | Clinic owner |
-| 1.1 | 2026-12-08 | Walking skeleton is the first increment (I1), not the first sprint; order and sizes moved to the planning documents | #12 | — |
+| 1.1 | 2026-12-08 | Walking skeleton is the first increment (I1), not the first sprint; order and sizes moved to the planning documents | #12, #96 | Clinic owner |

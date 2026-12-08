@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Phase** | 4 · Backlog |
-| **Version** | 1.0 (For review) |
+| **Version** | 1.1 (For review) |
 | **Author** | Product Owner / Team lead |
 | **Related issue** | #12 |
 | **Based on** | [Story Map and MVP](01-story-map-and-mvp.md) v1.0 · [BRD](../product/analysis/04-business-requirements.md) v1.2 §8 – 10 · [Technical Design](../architecture/01-technical-design.md) v1.1 §7.5, §8 · [Wireframes](../product/ux/02-wireframes.md) v1.5 §5 |
@@ -98,15 +98,18 @@ The plan fits only if the velocity is about **15**. It is checked after sprint 4
 | Feature | Used for |
 |---|---|
 | **Milestones** | The increments I1 … I7 and R2, with the due dates of §3; M0 … M4 stay for the documentation phases |
-| **Project board** "Clinic backlog" | The product backlog in order. Fields: *Status* (Backlog, Ready, In progress, In review, Done), *Size* (points), *Iteration* (1-week sprints) |
+| **Project board** "Clinic System" | The product backlog in order. Fields: *Status* (Backlog, Todo = Ready, In progress, In Review, Done), *Estimate* (points), *Iteration* (1-week sprints S1, S2 … from 2026-12-14) |
 | **Epic issues** | One per epic, with its stories as **sub-issues** |
-| **Story issues** | One per R1 story, from the story files; R2 stories are opened at the start of R2 |
+| **Story issues** | One per R1 story, from the story files, with its size and increment; R2 stories are opened at the start of R2 |
+| **Blocked by** | Each story's *Depends on* is linked as GitHub "blocked by" |
+| **Task sub-issues** | `[API]`, `[SDK]`, `[Web]`, `[Test]` under a story, created at sprint planning (§1) |
 | **Iteration** | Set only at sprint planning, for the coming week |
 
-Existing story issues #54 – #94 (FND, ACC, ORG) are kept; the remaining R1 stories and the epics are opened after this plan is approved.
+Story issues: #54 – #94 (FND, ACC, ORG) and #97 – #138 (BKG, ATT, AUD, DSH, GOL). Epic issues: #139 – #148. Each epic file's *Stories* table links them.
 
 ## Revision history
 
 | Version | Date | Change | Issue | Approved by |
 |---|---|---|---|---|
-| 1.0 | 2026-12-08 | Team and rhythm, velocity and forecast inside 6 months with an AI assistant, increments, first two sprints, re-forecast and cut rules, go-live activities, tracking on GitHub | #12 | — |
+| 1.0 | 2026-12-08 | Team and rhythm, velocity and forecast inside 6 months with an AI assistant, increments, first two sprints, re-forecast and cut rules, go-live activities, tracking on GitHub | #12 | Clinic owner |
+| 1.1 | 2026-12-08 | §7: tracking set up on the existing board "Clinic System" (points in *Estimate*, *Todo* = Ready), blocked-by links, issue numbers | — | — |
