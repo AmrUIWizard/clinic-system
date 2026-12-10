@@ -63,11 +63,13 @@ This is a [Turborepo](https://turborepo.com) monorepo. Product docs, frontend an
 .
 ├── apps/
 │   ├── web/              ← frontend: TanStack Start (+ apps/web/docs for frontend-only docs)
-│   └── api/              ← backend: Fastify; src/modules, src/platform, drizzle
+│   └── api/              ← backend: Fastify; src/common, src/infrastructure, src/modules
 ├── packages/
+│   ├── db/               ← Drizzle tables, migrations, seed
 │   ├── sdk/              ← API contract shared by web and api
-│   ├── ui/               ← shared UI components
-│   └── typescript-config/← shared TS config
+│   └── ui/               ← shared UI components
+├── tooling/
+│   └── typescript/       ← shared TS config
 └── docs/
     ├── product/          ← BA docs: discovery, BRD, rules, SRS
     ├── architecture/     ← system-wide technical docs
@@ -75,7 +77,7 @@ This is a [Turborepo](https://turborepo.com) monorepo. Product docs, frontend an
     └── planning/         ← milestones, timeline
 ```
 
-**Rule of thumb:** cross-cutting docs live in `/docs`; docs about one app live inside that app.
+**Rule of thumb:** cross-cutting docs live in `/docs`; docs about one app live inside that app. Where code goes: [Modules](docs/architecture/02-modules.md) · [TypeScript conventions](docs/architecture/03-typescript-conventions.md).
 
 ---
 

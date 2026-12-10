@@ -31,6 +31,7 @@ One file per architectural choice: the problem, the options, what we chose and w
 | 12 | [Error tracking and monitoring with Sentry](12-monitoring-with-sentry.md) | ✅ Accepted |
 | 13 | [CI and pre-push checks required before merge](13-ci-and-pre-push-checks.md) | ✅ Accepted |
 | 14 | [Docs site with VitePress](14-docs-site.md) | ✅ Accepted |
+| 15 | [Folder structure for the repo, the apps and the modules](15-folder-structure.md) | 🟡 Proposed |
 
 **Status:** 🟡 Proposed (open for review) · ✅ Accepted (binding) · ⛔ Superseded (replaced, kept for history)
 
@@ -66,3 +67,4 @@ What we chose and why, in a few lines.
 | 1.0 | 2026-12-07 | Index, template; ADRs 01 … 10 accepted, checked against SRS v1.3 (branches, owner powers, audit trail filters, dashboard) | #10 |
 | 1.1 | 2026-12-07 | ADRs 11 – 13 accepted: server-side exports, Sentry, CI and pre-push checks | #9 |
 | 1.2 | 2026-12-08 | ADR 14 accepted (docs site); ADR 03 amended: all sessions end after a password reset or change | #51 |
+| 1.3 | 2026-12-10 | ADR 15 proposed: folder structure, tables in `packages/db`, module-prefixed error codes | — |

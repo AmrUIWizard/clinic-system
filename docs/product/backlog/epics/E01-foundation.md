@@ -116,7 +116,7 @@ Epic issue: [#139](https://github.com/AmrUIWizard/clinic-system/issues/139)
 | 1 | A route with Zod schemas in `packages/sdk` | I run `bun sdk:generate` | The OpenAPI spec and the client are generated into `packages/sdk` |
 | 2 | A schema changed, client not regenerated | CI `sdk` job runs | It fails |
 | 3 | A request with an unknown or invalid field | The API receives it | 400 `application/problem+json` with `code` and `errors[]`; the handler never runs |
-| 4 | Any error | The API answers | The body is `{ type, title, status, code, detail, errors[] }`; `code` is a stable key, e.g. `slot_taken` |
+| 4 | Any error | The API answers | The body is `{ type, title, status, code, detail, errors[] }`; `code` is a stable key, e.g. `booking_slot_taken` (ADR 15) |
 | 5 | A request without a valid `X-Internal-Key` | It reaches any route except `/health` and `/ws` | 401, compared in constant time (ADR 03) |
 | 6 | A list endpoint | Called with `?cursor=&limit=` | Returns `{ items, nextCursor }`; `limit` above 100 is refused |
 | 7 | Any schema | It has free text | Only reason fields take free text, up to 500 characters; there is no field for medical notes (FR-DPR-02) |
