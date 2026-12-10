@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.3 (Draft) |
+| **Version** | 0.4 (Draft) |
 | **Decision** | [ADR 15](../adr/15-folder-structure.md) · builds on [ADR 01](../adr/01-modular-monolith.md), [ADR 08](../adr/08-application-stack.md) |
 | **See also** | [TypeScript conventions](03-typescript-conventions.md) |
 
@@ -38,7 +38,9 @@ docker/ · docs/ · .github/
 
 - **An app never imports another app.** Code two apps need moves into a package.
 - Packages export `src/*.ts` directly; there is no build step.
-- One version per dependency: packages write `"catalog:"`, and the root `package.json` holds the number.
+- **Every external dependency goes through the catalog**, even one used by a single workspace. The workspace that imports it lists it as `"catalog:"`, and the root `package.json` `catalog` holds the exact version. Add one with `bun add --catalog --exact <pkg>`, run in that workspace.
+  - Never add app libraries to the root `dependencies`. Node would find them by walking up the folders, so an app could import a package it never declared (a phantom dependency).
+  - **Exception:** `tooling/sdk-generator` pins `typescript` `6.0.3`, because `@hey-api/openapi-ts` crashes on TypeScript 7 and the catalog holds 7.
 - Add `packages/core` (pure helpers: money, Cairo dates) or `packages/testing` only when the second copy of the code appears.
 
 ## 2. Modules
@@ -254,3 +256,4 @@ Checks that cover the whole app (module boundaries, database roles) stay in `app
 | 0.1 | 2026-12-10 | First draft | ADR 15 |
 | 0.2 | 2026-12-10 | Matches the refactor: module function instead of plugin, `AppDeps` in infrastructure, folder depth, tooling/vitest and tooling/biome | ADR 15 |
 | 0.3 | 2026-12-10 | sdk layout, generated client, how to write a route (FND-05) | #58 |
+| 0.4 | 2026-12-11 | Every external dependency goes through the catalog; TypeScript 6 exception for sdk-generator | Repo maintenance |
