@@ -7,6 +7,9 @@ import { createRedis } from "../src/infrastructure/redis.ts";
 /** Settings of the test environment (root .env, loaded by @repo/vitest-config). */
 export const testEnv = loadEnv();
 
+/** The header the web server sends on every API call (ADR 03). */
+export const internalKey = { "x-internal-key": testEnv.internalApiKey };
+
 /** A URL on the same host where nothing listens, to stand in for a stopped service. */
 export function stopped(url: string): string {
   const u = new URL(url);
@@ -17,6 +20,7 @@ export function stopped(url: string): string {
 /**
  * Builds the app with real connections from the test environment (docker compose up -d).
  * Pass `databaseUrl` / `redisUrl` to point one of them somewhere else.
+ * Routes can still be added before the first request, e.g. a test-only route.
  */
 export function testApp(urls: { databaseUrl?: string; redisUrl?: string } = {}) {
   const deps: AppDeps = {
@@ -24,7 +28,7 @@ export function testApp(urls: { databaseUrl?: string; redisUrl?: string } = {}) 
     redis: createRedis(urls.redisUrl ?? testEnv.redisUrl),
   };
   deps.redis.on("error", () => {}); // expected when pointing at a stopped Redis
-  const app = buildApp(deps);
+  const app = buildApp(deps, testEnv);
   app.addHook("onClose", async () => {
     await Promise.allSettled([deps.db.end({ timeout: 1 }), deps.redis.quit()]);
     deps.redis.disconnect();

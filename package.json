@@ -10,7 +10,9 @@
     "check:fix": "biome check --write .",
     "db:generate": "bun run --filter @repo/db db:generate",
     "db:migrate": "bun run --filter @repo/db db:migrate",
-    "db:seed": "bun run --filter @repo/db db:seed"
+    "db:seed": "bun run --filter @repo/db db:seed",
+    "sdk:generate": "bun run --filter @repo/sdk-generator generate",
+    "sdk:check": "bun run --filter @repo/sdk-generator check"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
@@ -40,7 +42,8 @@
       "react": "19.3.1",
       "react-dom": "19.3.1",
       "typescript": "7.0.2",
-      "vitest": "5.1.2"
+      "vitest": "5.1.2",
+      "zod": "4.6.7"
     }
   }
 }

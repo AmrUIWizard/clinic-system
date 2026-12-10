@@ -106,6 +106,7 @@ bun dev                   # web: http://localhost:3000 · api: http://localhost:
 | `bun run check-types` | TypeScript in every package |
 | `bun run test` | Tests (needs `docker compose up -d` and `bun db:migrate`) |
 | `bun db:generate` | After changing a table in `packages/db/src/schema/`: write the migration for it (`bun run check` fails until you do) |
+| `bun sdk:generate` · `bun sdk:check` | After changing a route or a schema: regenerate the OpenAPI spec and client in `packages/sdk` · check they are up to date |
 | `bun db:migrate` · `bun db:seed` | Apply migrations · add the dev data (safe to run again; sign in as `owner@clinic.local` or `admin@clinic.local` with `SEED_PASSWORD`) |
 | `docker compose down` | Stop the database and Redis; add `-v` to delete their data too |
 

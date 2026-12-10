@@ -1,4 +1,8 @@
 {
   "extends": "@repo/typescript-config/node.json",
+  "compilerOptions": {
+    // The generated client uses fetch types (BodyInit, Response) from the DOM library.
+    "lib": ["es2024", "DOM", "DOM.Iterable"]
+  },
   "include": ["src"]
 }

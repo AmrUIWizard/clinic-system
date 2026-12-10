@@ -6,7 +6,15 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!**/*.md", "!**/routeTree.gen.ts", "!docs", "!packages/db/migrations"]
+    "includes": [
+      "**",
+      "!**/*.md",
+      "!**/routeTree.gen.ts",
+      "!docs",
+      "!packages/db/migrations",
+      "!packages/sdk/src/generated",
+      "!packages/sdk/openapi.json"
+    ]
   },
   "plugins": ["./tooling/biome/no-type-assertion.grit"],
   "formatter": {

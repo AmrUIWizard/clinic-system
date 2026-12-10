@@ -1,18 +1,16 @@
-import type { HelloResponse } from "@repo/sdk";
+import { getHello } from "@repo/sdk/client";
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
+import { getApi } from "../providers/sdk.ts";
 
 // Runs on the web server only: the browser talks to apps/web, never to the API directly (Technical Design §2.2).
-const getHello = createServerFn({ method: "GET" }).handler(async () => {
-  const apiUrl = process.env.API_URL ?? "http://localhost:3001";
-  const response = await fetch(`${apiUrl}/hello`);
-  if (!response.ok) throw new Error(`API responded ${response.status}`);
-  const body: HelloResponse = await response.json();
-  return body.message;
+const fetchHello = createServerFn({ method: "GET" }).handler(async () => {
+  const { data } = await getHello({ client: getApi(), throwOnError: true });
+  return data.message;
 });
 
 export const Route = createFileRoute("/")({
-  loader: () => getHello(),
+  loader: () => fetchHello(),
   component: HomePage,
 });
 
