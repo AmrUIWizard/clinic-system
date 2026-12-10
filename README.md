@@ -81,17 +81,27 @@ This is a [Turborepo](https://turborepo.com) monorepo. Product docs, frontend an
 
 ## Getting started
 
-Needs [Bun](https://bun.sh) 1.4 and Node 24+.
+**You need:** [Bun](https://bun.sh) 1.4, [Node.js](https://nodejs.org) 24 or later, and [Docker](https://docs.docker.com/get-docker/) with Docker Compose.
 
 ```bash
-bun install          # install dependencies
-bun dev              # web on http://localhost:3000, api on http://localhost:3001
-bun run check        # Biome: lint and format check (check:fix to fix)
-bun run check-types  # TypeScript in every package
-bun run test         # tests
+git clone https://github.com/AmrUIWizard/clinic-system.git
+cd clinic-system
+cp .env.example .env      # local settings; change a port here if it is taken
+docker compose up -d      # PostgreSQL 18 and Redis
+bun install
+bun dev                   # web: http://localhost:3000 · api: http://localhost:3001
 ```
 
-> The database, Redis and `.env` set-up are added with FND-02 (#55).
+**Check it works:** open http://localhost:3000 (it shows a message from the API), and http://localhost:3001/health should return `{"status":"ok","database":"ok","redis":"ok"}`.
+
+| Command | Does |
+|---|---|
+| `bun run check` | Biome: lint and format check (`bun run check:fix` to fix) |
+| `bun run check-types` | TypeScript in every package |
+| `bun run test` | Tests (needs `docker compose up -d`) |
+| `docker compose down` | Stop the database and Redis; add `-v` to delete their data too |
+
+**If something fails:** `/health` names the part that is down (503). `docker compose ps` shows whether both containers are *healthy*. A port in use → change it in `.env` (e.g. `POSTGRES_PORT=5433` and the port in `DATABASE_URL`).
 
 ---
 
