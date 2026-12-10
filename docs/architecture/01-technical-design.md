@@ -3,12 +3,12 @@
 | | |
 |---|---|
 | **Phase** | 3 · Design |
-| **Version** | 1.2 (Baselined) |
+| **Version** | 1.3 (Baselined) |
 | **Author** | Tech Lead |
 | **Approver** | Clinic Owner (Sponsor) |
 | **Status** | Approved — changes now require a Change request issue |
 | **Related issue** | #9 |
-| **Based on** | [SRS](../product/analysis/05-software-requirements.md) v1.6 · [Business Rules Catalog](../product/analysis/03-business-rules-catalog.md) v1.7 · [BRD](../product/analysis/04-business-requirements.md) v1.2 · [Wireframes](../product/ux/02-wireframes.md) v1.5 · [ADRs](../adr/README.md) 01 – 14 |
+| **Based on** | [SRS](../product/analysis/05-software-requirements.md) v1.6 · [Business Rules Catalog](../product/analysis/03-business-rules-catalog.md) v1.7 · [BRD](../product/analysis/04-business-requirements.md) v1.2 · [Wireframes](../product/ux/02-wireframes.md) v1.5 · [ADRs](../adr/README.md) 01 – 15 |
 
 [← Back to Architecture](README.md)
 
@@ -136,21 +136,24 @@ flowchart LR
 ### 2.4 Repository layout
 
 ```
-apps/
+apps/                  deployed
   docs/                VitePress: reads ../../docs in place; static docs site (ADR 14)
-  web/                 TanStack Start: routes, components, server functions, Lingui catalogs
+  web/                 TanStack Start: routes (thin), modules/<module>, components, providers, Lingui catalogs
   api/                 Fastify
-    src/modules/<module>/   routes.ts · service.ts · schema.ts (Drizzle tables) · *.test.ts
-    src/platform/           db, redis, auth, permissions, branch scope, audit helper, mailer, export, realtime
-    drizzle/                migrations (SQL), incl. hand-written constraints
-packages/
-  sdk/                 Zod schemas (hand-written) + generated OpenAPI spec and client
-  typescript-config/   shared tsconfig
+    src/common/             errors, logging, request context, auth hooks, permissions, branch scope
+    src/infrastructure/     database, Redis, mailer, export, real-time
+    src/modules/<module>/   <module>.module.ts · .lib.ts · .constants.ts · <surface>/ routes + service · __tests__/
+packages/              shared code
+  db/                  Drizzle tables (one file per module), migrations incl. hand-written constraints, seed
+  sdk/                 Zod schemas and error codes per module (hand-written) + generated OpenAPI spec and client
   ui/                  shared UI components (shadcn/ui based)
+tooling/
+  typescript/          shared tsconfig
 ```
 
 - A module imports another module only through its `index.ts`; Biome's import rules block reaching into another module's files.
-- `packages/eslint-config` and Prettier are removed when code starts ([ADR 08](../adr/08-application-stack.md)).
+- A module writes only its own tables (its file in `packages/db`); a read may join another module's table.
+- File names, surfaces and rules: [Modules](02-modules.md); types: [TypeScript conventions](03-typescript-conventions.md) ([ADR 15](../adr/15-folder-structure.md)).
 
 ---
 
@@ -486,7 +489,7 @@ FR-RPT-07 · NFR-PRF-04 · UC-23 · W-25
 | Auth | `Authorization: Bearer <session token>` + `X-Internal-Key` from the web server; `/ws` by one-time ticket; cron by secret ([ADR 03](../adr/03-authentication.md)) |
 | Branch | The open branch comes from the session, never from the request; Owner-only cross-branch endpoints take `branchIds` |
 | Validation | Every body, query and path validated with Zod; unknown fields refused |
-| Errors | `application/problem+json`: `{ type, title, status, code, detail, errors[] }`; `code` is a stable key the web translates (e.g. `slot_taken`) |
+| Errors | `application/problem+json`: `{ type, title, status, code, detail, errors[] }`; `code` is a stable key the web translates: lowercase, prefixed with the owning module (e.g. `booking_slot_taken`); codes shared by every module have no prefix ([ADR 15](../adr/15-folder-structure.md)) |
 | Status codes | 400 invalid input · 401 not signed in · 403 not allowed / `branch_access_revoked` · 404 not found · **409** conflict (slot taken, overlap, stale version, rule broken) · 429 rate limit |
 | Pagination | Cursor-based: `?cursor=&limit=` (max 100) → `{ items, nextCursor }`; the audit trail also returns `total` (UC-25) |
 | Repeated saves | `POST` that creates (booking, R2 payment) accepts `Idempotency-Key`; the first response is kept 24 h in Redis and returned for repeats, so a double click books once |
@@ -738,3 +741,4 @@ Every R1 requirement → where this document covers it. R2 items are listed in �
 | 1.0 | 2026-12-07 | Baselined: approved by the sponsor | #9 |
 | 1.1 | 2026-12-08 | §2.4, §3, §7.5, §9: docs site (`apps/docs`, ADR 14); §4.5 consent channels match SRS UC-05 A3; header based on SRS 1.6, Business Rules 1.7, BRD 1.2, Wireframes 1.5, ADRs 01 – 14 | #51 |
 | 1.2 | 2026-12-10 | §2.2, §3, §7.5: PostgreSQL 18 instead of 17 | #165 |
+| 1.3 | 2026-12-10 | §2.4: folder structure, tables in `packages/db`, `tooling/`; §6.1: module-prefixed error codes (ADR 15) | ADR 15 |
