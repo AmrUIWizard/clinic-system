@@ -59,7 +59,7 @@ Epic issue: [#139](https://github.com/AmrUIWizard/clinic-system/issues/139)
 
 | # | Given | When | Then |
 |---|---|---|---|
-| 1 | Docker is installed | I run `docker compose up -d` | PostgreSQL 17 and Redis run with the settings from `.env.example` |
+| 1 | Docker is installed | I run `docker compose up -d` | PostgreSQL 18 and Redis run with the settings from `.env.example` |
 | 2 | Both are up | I call `GET /health` | 200 with `database: ok`, `redis: ok` |
 | 3 | Redis is stopped | I call `GET /health` | 503 naming Redis |
 | 4 | The README | A new developer follows "Getting started" | They run the system without asking anyone |
@@ -97,7 +97,7 @@ Epic issue: [#139](https://github.com/AmrUIWizard/clinic-system/issues/139)
 | # | Given | When | Then |
 |---|---|---|---|
 | 1 | `bun install` ran | I push | Lefthook runs Biome, the type check and unit tests of the changed packages; a failure stops the push |
-| 2 | A pull request | CI runs | Jobs `check`, `build`, `sdk`, `db`, `test`, `e2e` run, with PostgreSQL 17 and Redis as services |
+| 2 | A pull request | CI runs | Jobs `check`, `build`, `sdk`, `db`, `test`, `e2e` run, with PostgreSQL 18 and Redis as services |
 | 3 | Any job fails | I try to merge | GitHub refuses: the jobs are **required checks** on `main` |
 | 4 | Nothing changed in a package | CI runs again | Turborepo's cache skips its tasks |
 

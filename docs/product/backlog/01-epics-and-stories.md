@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Phase** | 4 · Backlog |
-| **Version** | 1.1 (Approved) |
+| **Version** | 1.2 (Approved) |
 | **Author** | Business Analyst / Product Owner |
 | **Related issue** | #11 |
 | **Based on** | [SRS](../analysis/05-software-requirements.md) v1.5 · [Business Rules](../analysis/03-business-rules-catalog.md) v1.6 · [Wireframes](../ux/02-wireframes.md) v1.5 · [User Journeys](../ux/01-user-journeys.md) v1.1 · [Usability Check](../ux/03-usability-check.md) v1.0 · [Technical Design](../../architecture/01-technical-design.md) v1.0 · [ADRs](../../adr/README.md) 01 – 13 |
@@ -168,3 +168,4 @@ Decisions made while writing the stories (E02 D1 – D4, E03 D5, D6), a consent-
 | 0.2 | 2026-12-08 | Story tables moved into each epic file with links; D1 – D4 decided (E02); FND-14 docs site; E03 stories | #11 | — |
 | 1.0 | 2026-12-08 | E04 – E10 written; D5, D6 decided; full traceability; changes to baselined documents raised as #51 | #11 | Clinic owner |
 | 1.1 | 2026-12-08 | Walking skeleton is the first increment (I1), not the first sprint; order and sizes moved to the planning documents | #12, #96 | Clinic owner |
+| 1.2 | 2026-12-10 | E01: FND-02 and FND-04 use PostgreSQL 18 instead of 17 | #165 | Clinic owner |

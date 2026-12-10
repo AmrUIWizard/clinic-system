@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Phase** | 3 · Design |
-| **Version** | 1.1 (Baselined) |
+| **Version** | 1.2 (Baselined) |
 | **Author** | Tech Lead |
 | **Approver** | Clinic Owner (Sponsor) |
 | **Status** | Approved — changes now require a Change request issue |
@@ -87,7 +87,7 @@ flowchart TB
     A["apps/api<br/>Fastify<br/>REST + /ws"]
     C["Vercel Cron<br/>monthly anonymization"]
   end
-  P[("PostgreSQL 17<br/>Neon")]
+  P[("PostgreSQL 18<br/>Neon")]
   RD[("Redis<br/>Upstash")]
   M["Resend"]
   S["Sentry"]
@@ -162,7 +162,7 @@ packages/
 | Frontend | TanStack Start, TanStack Router, TanStack Query | Typed routes and server functions; data refetch after real-time events | 08 |
 | UI | Tailwind CSS, shadcn/ui (Radix) | Matches the prototype's design tokens; accessible components; RTL with logical properties | — |
 | Backend | Fastify on Node 24 | Fast, plugin ecosystem (WebSocket, rate limit, OpenAPI) | 08 |
-| Database | PostgreSQL 17 (Neon in test production) | Exclusion constraints, `pg_trgm`, transactions | 02, 06 |
+| Database | PostgreSQL 18 (Neon in test production) | Exclusion constraints, `pg_trgm`, transactions | 02, 06 |
 | Database access | Drizzle ORM and migrations; raw SQL for constraints | Typed queries close to SQL | 08 |
 | Validation and API contract | Zod → OpenAPI → generated client (`@hey-api/openapi-ts`) | One source of truth; frontend fails to compile on API change | 08 |
 | Real-time | `@fastify/websocket` + Redis pub/sub | Instant push across API instances | 07, 09 |
@@ -601,7 +601,7 @@ NFR-USE-03 · NFR-LOC-01 · FR-USR-04
 
 | Environment | Web and API | Database | Redis | Email | Errors |
 |---|---|---|---|---|---|
-| **Local** | `bun dev` | PostgreSQL 17 in Docker Compose | Redis in Docker Compose | Console | Off |
+| **Local** | `bun dev` | PostgreSQL 18 in Docker Compose | Redis in Docker Compose | Console | Off |
 | **Preview** (each pull request) | Vercel preview | Neon branch per preview | Upstash | Resend test sender | Sentry `preview` |
 | **Test production** (`main`) | Vercel, Frankfurt | Neon main branch | Upstash | Resend | Sentry `production` |
 | **Production** | Decided in a later ADR before go-live | | | | |
@@ -737,3 +737,4 @@ Every R1 requirement → where this document covers it. R2 items are listed in �
 | 0.2 | 2026-12-07 | Owner's answers Q1 – Q4; provisional No-show and move earlier (state machine, day close, endpoints, events); based on SRS 1.4 | #9, #47 |
 | 1.0 | 2026-12-07 | Baselined: approved by the sponsor | #9 |
 | 1.1 | 2026-12-08 | §2.4, §3, §7.5, §9: docs site (`apps/docs`, ADR 14); §4.5 consent channels match SRS UC-05 A3; header based on SRS 1.6, Business Rules 1.7, BRD 1.2, Wireframes 1.5, ADRs 01 – 14 | #51 |
+| 1.2 | 2026-12-10 | §2.2, §3, §7.5: PostgreSQL 18 instead of 17 | #165 |

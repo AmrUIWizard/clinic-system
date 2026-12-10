@@ -23,7 +23,7 @@
 
 **Before push** (Git hook with Lefthook, installed by `bun install`): Biome check, type check and unit tests of the changed packages, through Turborepo's cache.
 
-**CI** (GitHub Actions, on every pull request and on `main`), with PostgreSQL 17 and Redis as service containers:
+**CI** (GitHub Actions, on every pull request and on `main`), with PostgreSQL 18 (amended 2026-12-10, #165; was 17) and Redis as service containers:
 
 | Job | What it checks |
 |---|---|

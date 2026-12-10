@@ -24,7 +24,7 @@
 
 | Environment | Setup |
 |---|---|
-| **Local** | **Docker Compose**: PostgreSQL 17 and Redis; `docker compose up`, then `bun dev` |
+| **Local** | **Docker Compose**: PostgreSQL 18 (amended 2026-12-10, #165; was 17) and Redis; `docker compose up`, then `bun dev` |
 | **Test production** | Frontend and backend on **Vercel**, database on **Neon**, Redis on Upstash, email on Resend (ADR 10) — all free plans, **Frankfurt** region (closest free region to Egypt) |
 | **Production** | Decided later in a new ADR (server for the backend, paid plans, region in the PDPC permit) |
 
