@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!**/*.md", "!**/routeTree.gen.ts", "!docs"]
+    "includes": ["**", "!**/*.md", "!**/routeTree.gen.ts", "!docs", "!apps/api/drizzle"]
   },
   "formatter": {
     "indentStyle": "space",
@@ -36,7 +36,7 @@
               "options": {
                 "patterns": [
                   {
-                    "group": ["../*/**", "!../*/index.ts"],
+                    "group": ["../*/**", "!../*/index.ts", "!../../platform/**"],
                     "message": "Import another module only through its index.ts (ADR 01)."
                   }
                 ]
