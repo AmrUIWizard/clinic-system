@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.3 (Draft) |
+| **Version** | 0.4 (Draft) |
 | **Decision** | [ADR 15](../adr/15-folder-structure.md) · builds on [ADR 01](../adr/01-modular-monolith.md), [ADR 08](../adr/08-application-stack.md) |
 | **See also** | [TypeScript conventions](03-typescript-conventions.md) |
 
@@ -256,3 +256,4 @@ Checks that cover the whole app (module boundaries, database roles) stay in `app
 | 0.1 | 2026-12-10 | First draft | ADR 15 |
 | 0.2 | 2026-12-10 | Matches the refactor: module function instead of plugin, `AppDeps` in infrastructure, folder depth, tooling/vitest and tooling/biome | ADR 15 |
 | 0.3 | 2026-12-10 | sdk layout, generated client, how to write a route (FND-05) | #58 |
+| 0.4 | 2026-12-11 | Every external dependency goes through the catalog; TypeScript 6 exception for sdk-generator | Repo maintenance |
