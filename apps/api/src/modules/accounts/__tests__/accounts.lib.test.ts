@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hashPassword, verifyPassword } from "../src/modules/accounts/index.ts";
+import { hashPassword, verifyPassword } from "../index.ts";
 
 describe("password hashing (ADR 03)", () => {
   it("uses Argon2id and verifies the right password only", async () => {

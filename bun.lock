@@ -14,20 +14,18 @@
       "name": "api",
       "version": "0.0.0",
       "dependencies": {
-        "@node-rs/argon2": "2.2.2",
+        "@node-rs/argon2": "catalog:",
+        "@repo/db": "workspace:*",
         "@repo/sdk": "workspace:*",
-        "drizzle-orm": "0.45.4",
         "fastify": "5.12.8",
         "ioredis": "6.1.1",
-        "postgres": "4.3.0",
-        "uuid": "14.0.3",
       },
       "devDependencies": {
         "@repo/typescript-config": "workspace:*",
+        "@repo/vitest-config": "workspace:*",
         "@types/node": "catalog:",
-        "drizzle-kit": "0.31.11",
         "typescript": "catalog:",
-        "vitest": "5.1.2",
+        "vitest": "catalog:",
       },
     },
     "apps/web": {
@@ -49,6 +47,24 @@
         "@vitejs/plugin-react": "6.3.1",
         "typescript": "catalog:",
         "vite": "8.4.2",
+      },
+    },
+    "packages/db": {
+      "name": "@repo/db",
+      "version": "0.0.0",
+      "dependencies": {
+        "@node-rs/argon2": "catalog:",
+        "drizzle-orm": "0.45.4",
+        "postgres": "4.3.0",
+        "uuid": "14.0.3",
+      },
+      "devDependencies": {
+        "@repo/typescript-config": "workspace:*",
+        "@repo/vitest-config": "workspace:*",
+        "@types/node": "catalog:",
+        "drizzle-kit": "0.31.11",
+        "typescript": "catalog:",
+        "vitest": "catalog:",
       },
     },
     "packages/sdk": {
@@ -75,18 +91,34 @@
         "typescript": "catalog:",
       },
     },
+    "tooling/biome": {
+      "name": "@repo/biome-config",
+      "version": "0.0.0",
+    },
     "tooling/typescript": {
       "name": "@repo/typescript-config",
       "version": "0.0.0",
     },
+    "tooling/vitest": {
+      "name": "@repo/vitest-config",
+      "version": "0.0.0",
+      "devDependencies": {
+        "@repo/typescript-config": "workspace:*",
+        "@types/node": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:",
+      },
+    },
   },
   "catalog": {
+    "@node-rs/argon2": "2.2.2",
     "@types/node": "24.19.4",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.5",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "typescript": "7.0.2",
+    "vitest": "5.1.2",
   },
   "packages": {
     "@babel/code-frame": ["@babel/code-frame@7.29.7", "", { "dependencies": { "@babel/helper-validator-identifier": "^7.29.7", "js-tokens": "^4.0.0", "picocolors": "^1.1.1" } }, "sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw=="],
@@ -267,11 +299,17 @@
 
     "@pinojs/redact": ["@pinojs/redact@0.4.0", "", {}, "sha512-k2ENnmBugE/rzQfEcdWHcCY+/FM3VLzH9cYEsbdsoqrvzAKRhUZeRNhAZvB8OitQJ1TBed3yqWtdjzS6wJKBwg=="],
 
+    "@repo/biome-config": ["@repo/biome-config@workspace:tooling/biome"],
+
+    "@repo/db": ["@repo/db@workspace:packages/db"],
+
     "@repo/sdk": ["@repo/sdk@workspace:packages/sdk"],
 
     "@repo/typescript-config": ["@repo/typescript-config@workspace:tooling/typescript"],
 
     "@repo/ui": ["@repo/ui@workspace:packages/ui"],
+
+    "@repo/vitest-config": ["@repo/vitest-config@workspace:tooling/vitest"],
 
     "@rolldown/binding-android-arm-eabi": ["@rolldown/binding-android-arm-eabi@1.4.0", "", { "os": "android", "cpu": "arm" }, "sha512-XvouOmCwiV6erLhn4u3gtzT3RE/tXmtG+0HS4r7t1sbUmSLzK4ZUsi8/dexfb/jGEgmjdh+9vWjsOz6pjpHw0Q=="],
 

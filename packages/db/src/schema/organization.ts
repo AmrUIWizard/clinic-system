@@ -1,8 +1,8 @@
 import { sql } from "drizzle-orm";
 import { check, pgTable, smallint, text, uniqueIndex } from "drizzle-orm/pg-core";
-import { activeFlag, id, timestamps, version } from "../../platform/columns.ts";
+import { activeFlag, id, timestamps, version } from "../columns.ts";
 
-// Technical Design §4.4. Weekly shifts, unavailability and the call list come with ORG-05 … ORG-10.
+// Organization & Schedules module (ADR 01) · Technical Design §4.4. Weekly shifts, unavailability and the call list come with ORG-05 … ORG-10.
 
 export const branch = pgTable(
   "branch",

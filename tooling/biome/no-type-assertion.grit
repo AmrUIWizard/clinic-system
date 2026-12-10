@@ -1,0 +1,9 @@
+language js
+
+or {
+  TsAsExpression(expression=$value, ty=$type),
+  TsTypeAssertionExpression(expression=$value, ty=$type)
+} where {
+  not $type <: TsReferenceType(name=`const`),
+  register_diagnostic(span=$value, message="Avoid `as`: check the value instead (docs/architecture/03-typescript-conventions.md).")
+}

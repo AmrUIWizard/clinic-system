@@ -25,6 +25,7 @@
 | Folder | Holds |
 |---|---|
 | `tooling/typescript` | shared tsconfig (moved from `packages/typescript-config`) |
+| `tooling/vitest`, `tooling/biome` | shared Vitest config; Biome plugins |
 | `packages/db` | Drizzle tables, one file per module (`src/schema/<module>.ts`), column helpers, migrations, seed, connection factory |
 | `packages/sdk` | Zod contract per module, error codes per module, generated OpenAPI spec and client |
 | `packages/ui` | design-system components, no business logic |

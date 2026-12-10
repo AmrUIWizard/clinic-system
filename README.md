@@ -69,7 +69,9 @@ This is a [Turborepo](https://turborepo.com) monorepo. Product docs, frontend an
 │   ├── sdk/              ← API contract shared by web and api
 │   └── ui/               ← shared UI components
 ├── tooling/
-│   └── typescript/       ← shared TS config
+│   ├── typescript/       ← shared TS config
+│   ├── vitest/           ← shared test config
+│   └── biome/            ← lint plugins
 └── docs/
     ├── product/          ← BA docs: discovery, BRD, rules, SRS
     ├── architecture/     ← system-wide technical docs
@@ -103,7 +105,7 @@ bun dev                   # web: http://localhost:3000 · api: http://localhost:
 | `bun run check` | Biome: lint and format check (`bun run check:fix` to fix) |
 | `bun run check-types` | TypeScript in every package |
 | `bun run test` | Tests (needs `docker compose up -d` and `bun db:migrate`) |
-| `bun db:generate` | After changing a `schema.ts`: write the migration for it (`bun run check` fails until you do) |
+| `bun db:generate` | After changing a table in `packages/db/src/schema/`: write the migration for it (`bun run check` fails until you do) |
 | `bun db:migrate` · `bun db:seed` | Apply migrations · add the dev data (safe to run again; sign in as `owner@clinic.local` or `admin@clinic.local` with `SEED_PASSWORD`) |
 | `docker compose down` | Stop the database and Redis; add `-v` to delete their data too |
 

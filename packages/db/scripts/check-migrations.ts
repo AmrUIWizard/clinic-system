@@ -1,19 +1,19 @@
 // FND-03 AC 2: fails when the Drizzle schema has changes that no migration covers.
-// Runs `drizzle-kit generate` on a copy of the migrations, so nothing in drizzle/ is touched.
+// Runs `drizzle-kit generate` on a copy of the migrations, so nothing in migrations/ is touched.
 import { spawnSync } from "node:child_process";
 import { cpSync, rmSync } from "node:fs";
 
-const copy = ".migration-check"; // relative: drizzle-kit only accepts paths inside apps/api
+const copy = ".migration-check"; // relative: drizzle-kit only accepts paths inside packages/db
 rmSync(copy, { recursive: true, force: true });
-cpSync("drizzle", `${copy}/drizzle`, { recursive: true });
+cpSync("migrations", `${copy}/migrations`, { recursive: true });
 
 const result = spawnSync(
   "drizzle-kit",
   [
     "generate",
     "--dialect=postgresql",
-    "--schema=./src/modules/*/schema.ts",
-    `--out=./${copy}/drizzle`,
+    "--schema=./src/schema/index.ts",
+    `--out=./${copy}/migrations`,
   ],
   { encoding: "utf8", shell: false },
 );
