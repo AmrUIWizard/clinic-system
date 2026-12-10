@@ -89,6 +89,8 @@ cd clinic-system
 cp .env.example .env      # local settings; change a port here if it is taken
 docker compose up -d      # PostgreSQL 18 and Redis
 bun install
+bun db:migrate            # create the tables
+bun db:seed               # dev data: Owner, fields, visit types, a sample branch
 bun dev                   # web: http://localhost:3000 · api: http://localhost:3001
 ```
 
@@ -98,10 +100,14 @@ bun dev                   # web: http://localhost:3000 · api: http://localhost:
 |---|---|
 | `bun run check` | Biome: lint and format check (`bun run check:fix` to fix) |
 | `bun run check-types` | TypeScript in every package |
-| `bun run test` | Tests (needs `docker compose up -d`) |
+| `bun run test` | Tests (needs `docker compose up -d` and `bun db:migrate`) |
+| `bun db:generate` | After changing a `schema.ts`: write the migration for it (`bun run check` fails until you do) |
+| `bun db:migrate` · `bun db:seed` | Apply migrations · add the dev data (safe to run again; sign in as `owner@clinic.local` or `admin@clinic.local` with `SEED_PASSWORD`) |
 | `docker compose down` | Stop the database and Redis; add `-v` to delete their data too |
 
-**If something fails:** `/health` names the part that is down (503). `docker compose ps` shows whether both containers are *healthy*. A port in use → change it in `.env` (e.g. `POSTGRES_PORT=5433` and the port in `DATABASE_URL`).
+**If something fails:** `/health` names the part that is down (503). `docker compose ps` shows whether both containers are *healthy*. A port in use → change it in `.env` (e.g. `POSTGRES_PORT=5433` and the port in both database URLs). Database roles missing (`role "clinic_app" does not exist`) → the database was created before they existed: `docker compose down -v`, then start again from `docker compose up -d`.
+
+**Database roles:** the API connects as `clinic_app` (read and write rows only) and migrations run as `clinic_migration` (owns the tables), see [`docker/postgres/01-roles.sh`](docker/postgres/01-roles.sh).
 
 ---
 

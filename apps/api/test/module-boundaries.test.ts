@@ -34,6 +34,14 @@ beforeAll(() => {
     'import { s } from "../zz-boundary-test-b/index.ts";\n\nexport const x = s;\n',
   );
   writeFileSync(join(a, "own.ts"), 'import { x } from "./public.ts";\n\nexport const y = x;\n');
+  writeFileSync(
+    join(a, "platform.ts"),
+    'import { id } from "../../platform/columns.ts";\n\nexport const x = id;\n',
+  );
+  writeFileSync(
+    join(a, "around.ts"),
+    'import { s } from "../../modules/zz-boundary-test-b/service.ts";\n\nexport const x = s;\n',
+  );
 });
 
 afterAll(() => {
@@ -48,6 +56,14 @@ describe("module boundaries (ADR 01)", () => {
 
   it("allows importing another module through its index.ts", () => {
     expect(lint("public.ts")).not.toContain("lint/style/noRestrictedImports");
+  });
+
+  it("fails when the deep import goes round through ../../modules", () => {
+    expect(lint("around.ts")).toContain("lint/style/noRestrictedImports");
+  });
+
+  it("allows the shared platform code", () => {
+    expect(lint("platform.ts")).not.toContain("lint/style/noRestrictedImports");
   });
 
   it("allows imports inside the same module", () => {

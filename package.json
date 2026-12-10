@@ -6,8 +6,11 @@
     "build": "turbo run build",
     "test": "turbo run test",
     "check-types": "turbo run check-types",
-    "check": "biome check .",
-    "check:fix": "biome check --write ."
+    "check": "biome check . && bun run --filter api db:check",
+    "check:fix": "biome check --write .",
+    "db:generate": "bun run --filter api db:generate",
+    "db:migrate": "bun run --filter api db:migrate",
+    "db:seed": "bun run --filter api db:seed"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
