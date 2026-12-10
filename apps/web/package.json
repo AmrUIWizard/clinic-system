@@ -11,8 +11,8 @@
   "dependencies": {
     "@repo/sdk": "workspace:*",
     "@repo/ui": "workspace:*",
-    "@tanstack/react-router": "1.171.0",
-    "@tanstack/react-start": "1.170.1",
+    "@tanstack/react-router": "catalog:",
+    "@tanstack/react-start": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:"
   },
@@ -21,8 +21,8 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "@vitejs/plugin-react": "6.3.1",
-    "typescript": "catalog:",
-    "vite": "8.4.2"
+    "@vitejs/plugin-react": "catalog:",
+    "vite": "catalog:",
+    "typescript": "catalog:"
   }
 }

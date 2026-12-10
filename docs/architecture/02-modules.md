@@ -38,7 +38,9 @@ docker/ · docs/ · .github/
 
 - **An app never imports another app.** Code two apps need moves into a package.
 - Packages export `src/*.ts` directly; there is no build step.
-- One version per dependency: packages write `"catalog:"`, and the root `package.json` holds the number.
+- **Every external dependency goes through the catalog**, even one used by a single workspace. The workspace that imports it lists it as `"catalog:"`, and the root `package.json` `catalog` holds the exact version. Add one with `bun add --catalog --exact <pkg>`, run in that workspace.
+  - Never add app libraries to the root `dependencies`. Node would find them by walking up the folders, so an app could import a package it never declared (a phantom dependency).
+  - **Exception:** `tooling/sdk-generator` pins `typescript` `6.0.3`, because `@hey-api/openapi-ts` crashes on TypeScript 7 and the catalog holds 7.
 - Add `packages/core` (pure helpers: money, Cairo dates) or `packages/testing` only when the second copy of the code appears.
 
 ## 2. Modules

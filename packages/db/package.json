@@ -18,15 +18,15 @@
   },
   "dependencies": {
     "@node-rs/argon2": "catalog:",
-    "drizzle-orm": "0.45.4",
-    "postgres": "4.3.0",
-    "uuid": "14.0.3"
+    "drizzle-orm": "catalog:",
+    "postgres": "catalog:",
+    "uuid": "catalog:"
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",
     "@repo/vitest-config": "workspace:*",
     "@types/node": "catalog:",
-    "drizzle-kit": "0.31.11",
+    "drizzle-kit": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   }
