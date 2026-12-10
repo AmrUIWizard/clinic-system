@@ -7,7 +7,7 @@ const env = loadEnv();
 const db = createDatabase(env.databaseUrl);
 const redis = createRedis(env.redisUrl);
 
-const app = buildApp({ db, redis }, { logger: true });
+const app = buildApp({ db, redis }, env, { logger: true });
 redis.on("error", (error) => app.log.warn({ err: error }, "redis connection error"));
 
 app.addHook("onClose", async () => {
