@@ -8,3 +8,13 @@
 export type HelloResponse = {
   message: string;
 };
+
+/** State of one dependency in `GET /health`. */
+export type HealthState = "ok" | "error";
+
+/** Response of `GET /health`: 200 when every dependency is ok, 503 otherwise. */
+export type HealthResponse = {
+  status: HealthState;
+  database: HealthState;
+  redis: HealthState;
+};
