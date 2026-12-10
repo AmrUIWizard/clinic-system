@@ -1,5 +1,5 @@
-/** Settings read from the environment (see .env.example). Fails fast when one is missing. */
-export type Config = {
+/** Settings read from the environment once at start (see .env.example). Fails fast when one is missing. */
+export type Env = {
   port: number;
   host: string;
   databaseUrl: string;
@@ -12,7 +12,7 @@ function required(name: string): string {
   return value;
 }
 
-export function loadConfig(): Config {
+export function loadEnv(): Env {
   return {
     port: Number(process.env.PORT ?? 3001),
     host: process.env.HOST ?? "localhost",

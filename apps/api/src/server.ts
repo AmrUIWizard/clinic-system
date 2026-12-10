@@ -1,11 +1,11 @@
+import { createDatabase } from "@repo/db";
 import { buildApp } from "./app.ts";
-import { loadConfig } from "./platform/config.ts";
-import { createDatabase } from "./platform/db.ts";
-import { createRedis } from "./platform/redis.ts";
+import { loadEnv } from "./env.ts";
+import { createRedis } from "./infrastructure/redis.ts";
 
-const config = loadConfig();
-const db = createDatabase(config.databaseUrl);
-const redis = createRedis(config.redisUrl);
+const env = loadEnv();
+const db = createDatabase(env.databaseUrl);
+const redis = createRedis(env.redisUrl);
 
 const app = buildApp({ db, redis }, { logger: true });
 redis.on("error", (error) => app.log.warn({ err: error }, "redis connection error"));
@@ -21,7 +21,7 @@ for (const signal of ["SIGINT", "SIGTERM"] as const) {
 }
 
 try {
-  await app.listen({ port: config.port, host: config.host });
+  await app.listen({ port: env.port, host: env.host });
 } catch (error) {
   app.log.error(error);
   process.exit(1);

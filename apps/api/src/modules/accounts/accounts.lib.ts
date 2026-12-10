@@ -1,7 +1,7 @@
 import { hash, verify } from "@node-rs/argon2";
+import { MIN_PASSWORD_LENGTH } from "./accounts.constants.ts";
 
 // ADR 03: Argon2id, password at least 10 characters (NFR-SEC-02).
-export const MIN_PASSWORD_LENGTH = 10;
 
 export async function hashPassword(password: string): Promise<string> {
   if (password.length < MIN_PASSWORD_LENGTH) {

@@ -6,11 +6,11 @@
     "build": "turbo run build",
     "test": "turbo run test",
     "check-types": "turbo run check-types",
-    "check": "biome check . && bun run --filter api db:check",
+    "check": "biome check . && bun run --filter @repo/db db:check",
     "check:fix": "biome check --write .",
-    "db:generate": "bun run --filter api db:generate",
-    "db:migrate": "bun run --filter api db:migrate",
-    "db:seed": "bun run --filter api db:seed"
+    "db:generate": "bun run --filter @repo/db db:generate",
+    "db:migrate": "bun run --filter @repo/db db:migrate",
+    "db:seed": "bun run --filter @repo/db db:seed"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
@@ -33,12 +33,14 @@
       "tooling/*"
     ],
     "catalog": {
+      "@node-rs/argon2": "2.2.2",
       "@types/node": "24.19.4",
       "@types/react": "19.2.18",
       "@types/react-dom": "19.2.5",
       "react": "19.3.1",
       "react-dom": "19.3.1",
-      "typescript": "7.0.2"
+      "typescript": "7.0.2",
+      "vitest": "5.1.2"
     }
   }
 }

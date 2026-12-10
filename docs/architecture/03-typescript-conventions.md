@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.1 (Draft) |
+| **Version** | 0.2 (Draft) |
 | **Decision** | [ADR 15](../adr/15-folder-structure.md) |
 | **See also** | [Modules](02-modules.md) |
 
@@ -49,7 +49,12 @@ An assertion tells TypeScript "trust me". It is checked by nobody, so a wrong on
 | `// @ts-ignore` | Fix the error. In tests only: `// @ts-expect-error <reason>` |
 | `const x: T = { … }` to check an object | `const x = { … } satisfies T`: checks the object and keeps its exact type |
 
-**Allowed:** `as const`. A plain `as T` is allowed only where narrowing can't follow (for example a generic library type), on its own line with a comment saying why: `// cast: drizzle returns the column as string`.
+**Allowed:** `as const`. A plain `as T` is allowed only where narrowing can't follow (for example a generic library type), with a suppression comment on the line above saying why:
+
+```ts
+// biome-ignore lint/plugin/no-type-assertion: drizzle types the column as string
+const code = row.code as VisitTypeCode;
+```
 
 ### Check values at the edges
 
@@ -66,7 +71,7 @@ Anything that comes from outside the code is `unknown` until it is checked:
 // Don't
 const url = process.env.DATABASE_URL as string;
 
-// Do: env.ts
+// Do: env.ts (with Zod from FND-05; until then it checks each variable by hand)
 const Env = z.object({ DATABASE_URL: z.url(), PORT: z.coerce.number().default(3001) });
 export const env = Env.parse(process.env);
 ```
@@ -110,12 +115,13 @@ switch (appointment.status) {
 | `type`, not `interface` | Biome `useConsistentTypeDefinitions` |
 | No `enum` | `erasableSyntaxOnly` · Biome `noEnum` |
 | Every `switch` case handled | Biome `useExhaustiveSwitchCases` · `assertNever` |
-| No `as T` without `// cast:` | Biome plugin (GritQL) |
+| No `as T` without a reason | Biome plugin `tooling/biome/no-type-assertion.grit` |
 
-The rules missing from the recommended set and the plugin are turned on in `biome.json` with the folder-structure refactor; existing code is fixed in the same pull request.
+All of these are on in the root `biome.json`, so `bun run check` and the editor report them.
 
 ## Revision history
 
 | Version | Date | Change | Source |
 |---|---|---|---|
 | 0.1 | 2026-12-10 | First draft | ADR 15 |
+| 0.2 | 2026-12-10 | Rules turned on; `as` suppressed with `biome-ignore` and a reason | ADR 15 |

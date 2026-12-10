@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { stopped, testApp } from "./helpers.ts";
+import { stopped, testApp, testEnv } from "../../../../test/helpers.ts";
 
 // FND-02: needs `docker compose up -d` (PostgreSQL and Redis from .env).
 describe("GET /health", () => {
@@ -15,7 +15,7 @@ describe("GET /health", () => {
   });
 
   it("returns 503 naming Redis when Redis is stopped (AC 3)", async () => {
-    app = testApp({ redisUrl: stopped(process.env.REDIS_URL as string) });
+    app = testApp({ redisUrl: stopped(testEnv.redisUrl) });
     const response = await app.inject({ method: "GET", url: "/health" });
 
     expect(response.statusCode).toBe(503);
@@ -23,7 +23,7 @@ describe("GET /health", () => {
   });
 
   it("returns 503 naming the database when it is stopped", async () => {
-    app = testApp({ databaseUrl: stopped(process.env.DATABASE_URL as string) });
+    app = testApp({ databaseUrl: stopped(testEnv.databaseUrl) });
     const response = await app.inject({ method: "GET", url: "/health" });
 
     expect(response.statusCode).toBe(503);

@@ -2,19 +2,17 @@
 // and one sample branch with a Receptionist Admin, so you can sign in once ACC-01 is built.
 // Safe to run again: existing rows are kept, nothing is duplicated.
 // The go-live seed for real data comes with GOL-01.
+import { hash } from "@node-rs/argon2";
 import { eq } from "drizzle-orm";
-import { appUser, branchMember, credential, hashPassword } from "./modules/accounts/index.ts";
-import { branch, field, visitType } from "./modules/organization/index.ts";
-import { createDatabase } from "./platform/db.ts";
-import { createDrizzle, type Drizzle } from "./platform/drizzle.ts";
+import { createDatabase, createDrizzle, type Drizzle, type Transaction } from "../client.ts";
+import { appUser, branchMember, credential } from "../schema/accounts.ts";
+import { branch, field, visitType } from "../schema/organization.ts";
 
 export const SEED_OWNER_EMAIL = "owner@clinic.local";
 export const SEED_ADMIN_EMAIL = "admin@clinic.local";
 
-type Tx = Parameters<Parameters<Drizzle["transaction"]>[0]>[0];
-
 async function ensureUser(
-  tx: Tx,
+  tx: Transaction,
   user: { name: string; email: string; isOwner?: boolean },
   passwordHash: string,
 ) {
@@ -29,7 +27,8 @@ async function ensureUser(
 }
 
 export async function seed(orm: Drizzle, password: string) {
-  const passwordHash = await hashPassword(password);
+  // Argon2id with the library defaults, like the Accounts module (ADR 03); the hash carries its settings.
+  const passwordHash = await hash(password);
 
   await orm.transaction(async (tx) => {
     await tx

@@ -1,15 +1,21 @@
+import { verify } from "@node-rs/argon2";
 import { eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { appUser, credential, verifyPassword } from "../src/modules/accounts/index.ts";
-import { field, visitType } from "../src/modules/organization/index.ts";
-import { createDatabase } from "../src/platform/db.ts";
-import { createDrizzle } from "../src/platform/drizzle.ts";
-import { SEED_OWNER_EMAIL, seed } from "../src/seed.ts";
+import { createDatabase, createDrizzle } from "../src/client.ts";
+import { appUser, credential } from "../src/schema/accounts.ts";
+import { field, visitType } from "../src/schema/organization.ts";
+import { SEED_OWNER_EMAIL, seed } from "../src/seed/index.ts";
 
 // FND-03: needs `docker compose up -d` and `bun db:migrate`.
-const db = createDatabase(process.env.DATABASE_URL as string);
+function env(name: string): string {
+  const value = process.env[name];
+  if (!value) throw new Error(`${name} is missing (see .env.example)`);
+  return value;
+}
+
+const db = createDatabase(env("DATABASE_URL"));
 const orm = createDrizzle(db);
-const password = process.env.SEED_PASSWORD as string;
+const password = env("SEED_PASSWORD");
 
 afterAll(() => db.end());
 
@@ -65,7 +71,7 @@ describe("dev seed (AC 4, 5)", () => {
       .from(credential)
       .where(eq(credential.userId, owner?.id ?? ""));
     expect(cred?.passwordHash).toMatch(/^\$argon2id\$/);
-    expect(await verifyPassword(cred?.passwordHash ?? "", password)).toBe(true);
+    expect(await verify(cred?.passwordHash ?? "", password)).toBe(true);
 
     const fields = await orm.select({ nameEn: field.nameEn }).from(field);
     expect(fields.map((f) => f.nameEn)).toEqual(

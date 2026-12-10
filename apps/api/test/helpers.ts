@@ -1,6 +1,11 @@
-import { type AppDeps, buildApp } from "../src/app.ts";
-import { createDatabase } from "../src/platform/db.ts";
-import { createRedis } from "../src/platform/redis.ts";
+import { createDatabase } from "@repo/db";
+import { buildApp } from "../src/app.ts";
+import { loadEnv } from "../src/env.ts";
+import type { AppDeps } from "../src/infrastructure/deps.ts";
+import { createRedis } from "../src/infrastructure/redis.ts";
+
+/** Settings of the test environment (root .env, loaded by @repo/vitest-config). */
+export const testEnv = loadEnv();
 
 /** A URL on the same host where nothing listens, to stand in for a stopped service. */
 export function stopped(url: string): string {
@@ -15,8 +20,8 @@ export function stopped(url: string): string {
  */
 export function testApp(urls: { databaseUrl?: string; redisUrl?: string } = {}) {
   const deps: AppDeps = {
-    db: createDatabase(urls.databaseUrl ?? (process.env.DATABASE_URL as string)),
-    redis: createRedis(urls.redisUrl ?? (process.env.REDIS_URL as string)),
+    db: createDatabase(urls.databaseUrl ?? testEnv.databaseUrl),
+    redis: createRedis(urls.redisUrl ?? testEnv.redisUrl),
   };
   deps.redis.on("error", () => {}); // expected when pointing at a stopped Redis
   const app = buildApp(deps);

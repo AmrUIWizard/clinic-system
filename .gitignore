@@ -40,5 +40,5 @@ yarn-error.log*
 # TanStack Start
 .tanstack
 
-# Migration check copy (apps/api/scripts/check-migrations.ts)
+# Migration check copy (packages/db/scripts/check-migrations.ts)
 .migration-check

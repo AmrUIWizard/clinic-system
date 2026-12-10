@@ -1,16 +1,9 @@
 import { sql } from "drizzle-orm";
 import { boolean, check, date, index, pgTable, text, uniqueIndex, uuid } from "drizzle-orm/pg-core";
-import {
-  activeFlag,
-  citext,
-  id,
-  timestamps,
-  timestamptz,
-  version,
-} from "../../platform/columns.ts";
-import { branch } from "../organization/index.ts";
+import { activeFlag, citext, id, timestamps, timestamptz, version } from "../columns.ts";
+import { branch } from "./organization.ts";
 
-// Technical Design §4.3. Sessions and email tokens come with ACC-01 / ACC-05.
+// Accounts module (ADR 01) · Technical Design §4.3. Sessions and email tokens come with ACC-01 / ACC-05.
 
 export const languages = ["ar", "en"] as const;
 

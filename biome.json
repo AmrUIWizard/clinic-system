@@ -6,8 +6,9 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!**/*.md", "!**/routeTree.gen.ts", "!docs", "!apps/api/drizzle"]
+    "includes": ["**", "!**/*.md", "!**/routeTree.gen.ts", "!docs", "!packages/db/migrations"]
   },
+  "plugins": ["./tooling/biome/no-type-assertion.grit"],
   "formatter": {
     "indentStyle": "space",
     "indentWidth": 2,
@@ -15,7 +16,25 @@
   },
   "linter": {
     "rules": {
-      "preset": "recommended"
+      "preset": "recommended",
+      "style": {
+        "noNonNullAssertion": "error",
+        "useImportType": "error",
+        "useExportType": "error",
+        "useConsistentTypeDefinitions": {
+          "level": "error",
+          "options": {
+            "style": "type"
+          }
+        },
+        "noEnum": "error"
+      },
+      "suspicious": {
+        "noTsIgnore": "error"
+      },
+      "nursery": {
+        "useExhaustiveSwitchCases": "error"
+      }
     }
   },
   "assist": {
@@ -27,7 +46,7 @@
   },
   "overrides": [
     {
-      "includes": ["apps/api/src/modules/**"],
+      "includes": ["apps/api/src/modules/*/*.ts"],
       "linter": {
         "rules": {
           "style": {
@@ -36,8 +55,59 @@
               "options": {
                 "patterns": [
                   {
-                    "group": ["../*/**", "!../*/index.ts", "!../../platform/**"],
+                    "group": [
+                      "../*/**",
+                      "!../*/index.ts",
+                      "!../../common/**",
+                      "!../../infrastructure/**"
+                    ],
                     "message": "Import another module only through its index.ts (ADR 01)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/api/src/modules/*/*/*.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "../../*/**",
+                      "!../../*/index.ts",
+                      "!../../../common/**",
+                      "!../../../infrastructure/**",
+                      "!../../../../test/**"
+                    ],
+                    "message": "Import another module only through its index.ts (ADR 01)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/api/src/common/**", "apps/api/src/infrastructure/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["**/modules/**"],
+                    "message": "common/ and infrastructure/ never import a module (ADR 15)."
                   }
                 ]
               }
