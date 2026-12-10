@@ -18,7 +18,7 @@
     "@node-rs/argon2": "catalog:",
     "@repo/db": "workspace:*",
     "@repo/sdk": "workspace:*",
-    "fastify": "5.12.8",
+    "fastify": "catalog:",
     "fastify-type-provider-zod": "catalog:",
     "ioredis": "catalog:",
     "zod": "catalog:"
