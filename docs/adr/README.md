@@ -31,7 +31,7 @@ One file per architectural choice: the problem, the options, what we chose and w
 | 12 | [Error tracking and monitoring with Sentry](12-monitoring-with-sentry.md) | ✅ Accepted |
 | 13 | [CI and pre-push checks required before merge](13-ci-and-pre-push-checks.md) | ✅ Accepted |
 | 14 | [Docs site with VitePress](14-docs-site.md) | ✅ Accepted |
-| 15 | [Folder structure for the repo, the apps and the modules](15-folder-structure.md) | 🟡 Proposed |
+| 15 | [Folder structure for the repo, the apps and the modules](15-folder-structure.md) | ✅ Accepted |
 
 **Status:** 🟡 Proposed (open for review) · ✅ Accepted (binding) · ⛔ Superseded (replaced, kept for history)
 

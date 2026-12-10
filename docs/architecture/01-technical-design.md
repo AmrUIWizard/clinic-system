@@ -741,4 +741,4 @@ Every R1 requirement → where this document covers it. R2 items are listed in �
 | 1.0 | 2026-12-07 | Baselined: approved by the sponsor | #9 |
 | 1.1 | 2026-12-08 | §2.4, §3, §7.5, §9: docs site (`apps/docs`, ADR 14); §4.5 consent channels match SRS UC-05 A3; header based on SRS 1.6, Business Rules 1.7, BRD 1.2, Wireframes 1.5, ADRs 01 – 14 | #51 |
 | 1.2 | 2026-12-10 | §2.2, §3, §7.5: PostgreSQL 18 instead of 17 | #165 |
-| 1.3 | 2026-12-10 | §2.4: folder structure, tables in `packages/db`, `tooling/`; §6.1: module-prefixed error codes (ADR 15) | ADR 15 |
+| 1.3 | 2026-12-10 | §2.4: folder structure, tables in `packages/db`, `tooling/`; §6.1: module-prefixed error codes (ADR 15) | #174 |

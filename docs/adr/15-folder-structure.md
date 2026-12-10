@@ -1,6 +1,6 @@
 # 15. Folder structure for the repo, the apps and the modules
 
-**Status:** Proposed · **Date:** 2026-12-10 · **Drivers:** ADR 01, 08 · Technical Design §2.4 · NFR-SEC-06
+**Status:** ✅ Accepted · **Date:** 2026-12-10 · **Drivers:** ADR 01, 08 · Technical Design §2.4 · NFR-SEC-06
 
 [← Back to ADRs](README.md)
 
